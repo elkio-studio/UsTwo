@@ -260,6 +260,16 @@ continuar.
 
 ### Compartir documentación de una especificación
 
+Por instrucción expresa de Ángel, solicitar el cierre de una spec incluye
+autorización para trasladar sus artefactos de documentación a `documentation`,
+crear el commit documental y hacer push a `origin/documentation` como parte
+automática del cierre, sin esperar otro recordatorio ni una autorización de
+push adicional. Conservar identificadores, estados y contenido aprobado.
+Esta autorización permanente se limita a la documentación de la spec cerrada;
+no autoriza push a `dev` o `main`, integraciones, borrado de ramas, resolución
+de conflictos ni sobrescribir ediciones ajenas. Si hay divergencias o cambios
+concurrentes, detener la parte afectada y consultarlo con Ángel.
+
 1. Actualiza `dev` e integra la rama de la spec con todos sus cambios.
 2. Identifica el diff de `docs/` entre el commit base y el commit final
    de la spec antes de borrar su rama.
