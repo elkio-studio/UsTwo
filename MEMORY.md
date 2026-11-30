@@ -2,15 +2,9 @@
 
 ## Foco actual
 
-US #54 (EP-05), spec 040 completada y validada por Ángel en local, móvil y
-teclado. Auditoría final PASS. Inicio 30/11/2026, 10:42 CET; fin 11:45 CET.
-Documentación publicada en origin/documentation, commit 4688510, con los tres
-artefactos cerrados. Evidencias y cálculo de GitHub Projects en spec/tasks 040.
-Ángel autoriza el commit final de #54 en feat/confirmaciones-eliminacion.
-Tras ese commit quedan pendientes publicación de la rama, integración/publicación
-en dev, confirmación de CI y borrado de la rama. Esas operaciones todavía no
-están autorizadas. Conservar servidores locales y datos existentes.
-Retirar invitaciones pendientes permanece fuera del alcance confirmado por Ángel.
+Sin pendientes de la #54: integrada en origin/dev (e6aa816), documentación
+publicada en origin/documentation (4688510), CI verde confirmado por Ángel y
+rama feat/confirmaciones-eliminacion borrada en local y origin.
 Ángel revisa los resultados en navegador y comprueba el CI de GitHub; el agente
 no usa navegador ni consulta CI. Trabaja en código y en Git con su consentimiento.
 Para el cierre documental, consultar también «Compartir documentación de una

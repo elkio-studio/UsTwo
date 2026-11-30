@@ -123,11 +123,17 @@ BROADCAST_CONNECTION=log
 MAIL_MAILER=log
 ```
 
-Deja `DB_URL` vacía para que Laravel use `database/database.sqlite`. Compila
-los recursos con `npm.cmd run build`. El controlador SQLite se habilita en
-los siguientes comandos solo para el proceso de UsTwo.
+Para usar SQLite local sin modificar valores guardados en `.env`, configura
+la conexión solo en el proceso de arranque. La cadena `null` en la variable
+de proceso `DB_URL` se interpreta como nulo por Laravel y evita cargar la URL
+de despliegue del archivo. No borres ni vacíes esa URL en `.env`; consulta la
+norma de protección en `AGENTS.md`. Compila los recursos con `npm.cmd run build`.
+El controlador SQLite se habilita solo para el proceso de UsTwo.
 
 ```powershell
+$env:DB_CONNECTION = 'sqlite'
+$env:DB_URL = 'null'
+$env:DB_DATABASE = Join-Path (Get-Location) 'database/database.sqlite'
 if (-not (Test-Path -LiteralPath 'database/database.sqlite')) {
     New-Item -ItemType File -Path 'database/database.sqlite' | Out-Null
 }

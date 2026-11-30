@@ -92,6 +92,12 @@ Los commits autorizados se escriben en español con el formato
 
 ## Calidad, documentación y seguridad
 
+Por instrucción expresa de Ángel, los agentes no pueden eliminar, vaciar ni
+sobrescribir valores existentes de `.env`. Solo pueden añadir claves o completar
+valores vacíos dentro de una tarea autorizada, sin mostrar secretos. Para arrancar
+local o ejecutar pruebas, configura las diferencias mediante variables exclusivas
+del proceso; conserva el archivo y la conexión de despliegue guardada en él.
+
 En CSS propio nunca uses `!important`. Resuelve la cascada mediante el orden,
 la especificidad y el alcance de los selectores, respetando los estados y temas.
 
