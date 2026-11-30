@@ -1,0 +1,92 @@
+.stack {
+  position: fixed;
+  z-index: 1000;
+  right: 24px;
+  bottom: 24px;
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-notice-success-border)
+    var(--color-notice-success-surface);
+  padding: 4px;
+}
+
+.notice {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--color-notice-success-border);
+  border-radius: var(--radius-control);
+  background: var(--color-notice-success-surface);
+  color: var(--color-notice-success-text);
+  font: 400 16px/1.5 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.notice + .notice {
+  margin-top: 12px;
+}
+
+.notice[data-kind="error"] {
+  border-color: var(--color-notice-error-border);
+  background: var(--color-notice-error-surface);
+  color: var(--color-notice-error-text);
+}
+
+.notice p {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.notice button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: var(--cursor-interactive);
+}
+
+.notice button:hover {
+  text-decoration: underline;
+}
+.notice button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .stack {
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: auto;
+    left: calc(16px + env(safe-area-inset-left, 0px));
+    width: auto;
+    max-height: calc(
+      100dvh - 32px - env(safe-area-inset-top, 0px) -
+        env(safe-area-inset-bottom, 0px)
+    );
+  }
+}

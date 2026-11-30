@@ -2,6 +2,17 @@
 
 ## Foco actual
 
+Spec 039 (US #53), incluido ajuste de pila T-06–T-10, verificada y cerrada
+documentalmente en feat/confirmar-invitaciones, base b5e4813. Auditoría final
+PASS; evidencias y límites en tasks.md. Ángel valida el resultado en local y
+autoriza el commit final propuesto; publicación e integración pendientes, sin
+push autorizado. #54/#55 fuera del alcance.
+PHP 8.5 recuperado sin instalar nada; ruta y override de extensiones en README.
+Entorno de prueba eliminado, sin tocar .env, SQLite local ni Supabase.
+Local 8000 y Vite 5173 siguen activos y con HTTP 200 al terminar las pruebas.
+Ángel revisa los resultados en navegador y comprueba el CI de GitHub; el agente
+no usa navegador ni consulta CI. Trabaja en código y en Git con su consentimiento.
+
 Spec 038 implementada en refactor/layouts-movimiento-cajones, base c6a9751.
 Inicio: 27/11/2026, 12:52 CET. Especificación y plan aprobados expresamente
 por Ángel como refactor técnico sin US; implementación solicitada.

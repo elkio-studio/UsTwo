@@ -59,6 +59,15 @@ Estas comprobaciones no prueban todas las aplicaciones de XAMPP. La instalación
 del stack comprobó después las descargas de dependencias y el intérprete usado
 por los subprocesos `@php`, conservando el entorno anterior.
 
+En la sesión de Codex del 30/11/2026, PHP 8.5.12 se localizó en
+`%USERPROFILE%\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\UsTwo\php\8.5`.
+Si no existe la ruta habitual, usar esta instalación comprobando primero su
+versión. Su `php.ini` conserva la ruta anterior de extensiones: indicar
+`-d "extension_dir=$php85Dir/ext"` en cada invocación, además de
+`-d extension=pdo_sqlite` cuando corresponda. No es necesario modificar PHP,
+XAMPP, el PATH ni el `php.ini`. Desde el sandbox de Codex, el acceso de PHP
+al autoload del proyecto puede requerir ejecutar el comando con permiso elevado.
+
 ## Instalación de la base local
 
 Desde la raíz, con PHP 8.5, Composer 2.11.1 y Node compatible con
@@ -135,6 +144,16 @@ En El recibidor puedes iniciar sesión o crear una cuenta con un nombre de
 usuario único. **Tus estanterías** muestra tus estanterías y permite crear
 otra al final de la lista. Dentro de cada una, el propietario puede
 renombrarla, invitar por nombre de usuario, retirar accesos o borrarla.
+Al invitar, un aviso confirma el envío o indica que ya hay una invitación
+pendiente; los fallos conservan el usuario escrito y explican el resultado.
+Los avisos de invitación aparecen abajo a la derecha en escritorio y arriba
+en móvil, con cierre manual y pausa al leerlos con puntero o teclado, o al
+dejar la pestaña en segundo plano. Éxito: 6/4 segundos; fallo: 10/8 segundos,
+respectivamente. Los avisos activos se apilan: antiguos arriba y nuevos abajo,
+con reloj y cierre independientes. Puntero/teclado pausan solo el aviso leído;
+la pestaña oculta pausa todos. Si no caben, se pueden recorrer con desplazamiento
+vertical sin descartar avisos. Esta entrega no sustituye los demás avisos o
+confirmaciones.
 Los invitados pueden salir de ella. La persona invitada responde desde el
 botón circular de la esquina inferior izquierda. El menú de tu `@usuario`
 abre **Mi cuenta**, donde puedes cambiar tus credenciales y consultar tu rol

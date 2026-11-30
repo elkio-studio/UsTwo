@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -36,6 +37,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [HandleInertiaRequests::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(function (AuthenticationException $exception, Request $request) {
+            if ($request->isMethod('post') && $request->is('espacios/*/invitaciones')
+                && $request->header('X-Inertia')) {
+                return response()->json(['message' => 'Tu sesión ha caducado. Vuelve a iniciar sesión para invitar.'], 401);
+            }
+        });
         $exceptions->render(function (QueryException $exception, Request $request) {
             if ($request->is('espacios/*/peliculas', 'espacios/*/peliculas/*', 'espacios/*/series', 'espacios/*/series/*')
                 && ! $request->isMethodSafe() && ! $request->expectsJson()) {

@@ -3,7 +3,14 @@
 import { useId } from "react";
 import styles from "./Field.module.css";
 
-export default function Field({ label, error, multiline, action, ...props }) {
+export default function Field({
+  label,
+  error,
+  multiline,
+  action,
+  announceError = true,
+  ...props
+}) {
   const id = useId();
   const Input = multiline ? "textarea" : "input";
   const control = (
@@ -27,7 +34,11 @@ export default function Field({ label, error, multiline, action, ...props }) {
         control
       )}
       {error && (
-        <span id={id + "-error"} role="alert" className={styles.error}>
+        <span
+          id={id + "-error"}
+          role={announceError ? "alert" : undefined}
+          className={styles.error}
+        >
           {error}
         </span>
       )}

@@ -21,6 +21,7 @@ export default function JournalLayout({
     if (!privatePage) return;
 
     function closeOutside(event) {
+      if (event.target.closest?.("[data-invitation-notice]")) return;
       const openPanel = journal.current?.querySelector(
         'details[name="ustwo-panels"][open]',
       );

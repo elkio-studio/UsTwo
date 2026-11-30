@@ -18,6 +18,12 @@
   --color-brand: #24564f;
   --color-divider: #a4b8ae;
   --color-error: #9b242b;
+  --color-notice-success-border: #15803d;
+  --color-notice-success-surface: #86efac;
+  --color-notice-success-text: #064e3b;
+  --color-notice-error-border: #b91c1c;
+  --color-notice-error-surface: #fca5a5;
+  --color-notice-error-text: #7f1d1d;
   --color-danger: #8e2828;
   --color-warm-linen: #f2e4cf;
   --color-warm-ink: #3e2218;

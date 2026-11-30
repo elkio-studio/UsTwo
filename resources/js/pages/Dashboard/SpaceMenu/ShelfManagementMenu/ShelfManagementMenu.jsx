@@ -67,9 +67,7 @@ export default function ShelfManagementMenu({
           </button>
         )}
         {isOwner && (
-          <details
-            open={editing || rename.hasErrors || invite.hasErrors || undefined}
-          >
+          <details open={editing || rename.hasErrors || undefined}>
             <summary>Editar estantería</summary>
             <div className={styles.management}>
               <RenameShelf {...{ spaceUrl, rename }} />

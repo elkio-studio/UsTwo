@@ -13,6 +13,41 @@ class SharedSpacesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_invitation_results_distinguish_creation_and_pending_without_duplicates(): void
+    {
+        $this->withoutVite();
+        $owner = $this->account('owner');
+        $guest = $this->account('guest');
+        $space = $this->space($owner, 'Casa');
+        $url = '/espacios/'.$space->id.'/invitaciones';
+        $this->actingAs($owner)->from('/casa')->post($url, ['username' => 'GUEST'])
+            ->assertRedirect('/casa')->assertInertiaFlash('invitationResult', [
+                'spaceId' => $space->id, 'username' => $guest->username, 'outcome' => 'created',
+            ]);
+        $this->get('/casa')->assertInertia(fn (Assert $page) => $page
+            ->has('outgoing', 1));
+        $first = SpaceInvitation::sole()->id;
+        $this->from('/casa')->post($url, ['username' => 'guest'])
+            ->assertInertiaFlash('invitationResult.outcome', 'already_pending');
+        $this->assertDatabaseCount('space_invitations', 1);
+        $this->assertSame($first, SpaceInvitation::sole()->id);
+        $this->get('/casa');
+        $this->get('/casa')->assertInertia(fn (Assert $page) => $page->missingFlash('invitationResult'));
+        $this->post($url, ['username' => 'missing'])->assertSessionHasErrors('username')
+            ->assertInertiaFlashMissing('invitationResult');
+        $this->post($url, ['username' => 'owner'])->assertSessionHasErrors('username')
+            ->assertInertiaFlashMissing('invitationResult');
+        $this->actingAs($guest)->post($url, ['username' => 'owner'])->assertNotFound()
+            ->assertInertiaFlashMissing('invitationResult');
+        $space->members()->attach($guest);
+        $this->post($url, ['username' => 'owner'])->assertForbidden()
+            ->assertInertiaFlashMissing('invitationResult');
+        $this->post('/salir');
+        $this->withHeader('X-Inertia', 'true')->post($url, ['username' => 'guest'])
+            ->assertUnauthorized()->assertJsonPath('message', 'Tu sesión ha caducado. Vuelve a iniciar sesión para invitar.')
+            ->assertInertiaFlashMissing('invitationResult');
+    }
+
     public function test_registration_starts_a_session_without_granting_membership(): void
     {
         $this->withoutVite();

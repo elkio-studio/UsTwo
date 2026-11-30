@@ -207,15 +207,21 @@ class SpaceController extends Controller
         $data = $request->validate(['username' => ['required', 'string', User::USERNAME_PATTERN]]);
         $recipient = User::where('username_key', strtolower($data['username']))->first();
 
-        DB::transaction(function () use ($space, $recipient) {
+        $invitation = DB::transaction(function () use ($space, $recipient) {
             $lockedSpace = Space::whereKey($space->id)->lockForUpdate()->firstOrFail();
             if (! $recipient || $lockedSpace->members()->whereKey($recipient->id)->exists()) {
                 throw ValidationException::withMessages(['username' => 'No se puede invitar a ese nombre de usuario.']);
             }
 
             $lockedSpace->invitations()->where('user_id', $recipient->id)->where('status', '!=', 'pending')->delete();
-            $lockedSpace->invitations()->firstOrCreate(['user_id' => $recipient->id], ['status' => 'pending']);
+            return $lockedSpace->invitations()->firstOrCreate(['user_id' => $recipient->id], ['status' => 'pending']);
         }, 3);
+
+        Inertia::flash('invitationResult', [
+            'spaceId' => $space->id,
+            'username' => $recipient->username,
+            'outcome' => $invitation->wasRecentlyCreated ? 'created' : 'already_pending',
+        ]);
 
         return back();
     }
