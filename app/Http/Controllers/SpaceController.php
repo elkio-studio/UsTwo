@@ -9,6 +9,7 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
@@ -69,6 +70,7 @@ class SpaceController extends Controller
         abort_unless($space->owner_id === $request->user()->id, 403);
         $request->validate(['confirmed' => 'accepted']);
         $space->delete();
+        $this->flashShelfAction($space, 'deleted');
 
         return to_route('dashboard');
     }
@@ -184,7 +186,13 @@ class SpaceController extends Controller
     {
         abort_unless($space->owner_id === $request->user()->id, 403);
         abort_if($member === (string) $space->owner_id, 403);
-        $space->members()->wherePivot('user_id', '!=', $space->owner_id)->detach($member);
+        $username = $space->members()->whereKey($member)->value('username');
+        $removed = $space->members()->wherePivot('user_id', '!=', $space->owner_id)->detach($member);
+        $this->flashShelfAction($space, 'member_removed', [
+            'memberId' => (int) $member,
+            'username' => $username,
+            'outcome' => $removed ? 'completed' : 'already_absent',
+        ]);
 
         return to_route('spaces.show', $space->slug);
     }
@@ -193,12 +201,24 @@ class SpaceController extends Controller
     {
         abort_if($space->owner_id === $request->user()->id, 403);
         $space->members()->detach($request->user()->id);
+        $this->flashShelfAction($space, 'left');
 
         if ($request->session()->get('active_space') === $space->id) {
             $request->session()->forget('active_space');
         }
 
         return to_route($request->boolean('from_account') ? 'account.show' : 'dashboard');
+    }
+
+    private function flashShelfAction(Space $space, string $action, array $details = []): void
+    {
+        Inertia::flash('shelfActionResult', array_merge([
+            'id' => (string) Str::uuid(),
+            'action' => $action,
+            'spaceId' => $space->id,
+            'spaceName' => $space->name,
+            'outcome' => 'completed',
+        ], $details));
     }
 
     public function invite(Request $request, Space $space)

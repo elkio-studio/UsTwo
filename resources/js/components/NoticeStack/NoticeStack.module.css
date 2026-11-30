@@ -35,7 +35,7 @@
   margin-top: 12px;
 }
 
-.notice[data-kind="error"] {
+.notice[data-tone="error"] {
   border-color: var(--color-notice-error-border);
   background: var(--color-notice-error-surface);
   color: var(--color-notice-error-text);
@@ -48,11 +48,13 @@
 }
 
 .notice button {
+  display: grid;
+  place-items: center;
   flex: none;
   min-width: 44px;
   min-height: 44px;
   padding: 8px;
-  border: 1px solid currentColor;
+  border: 0;
   border-radius: var(--radius-control);
   background: transparent;
   color: inherit;
@@ -61,7 +63,7 @@
 }
 
 .notice button:hover {
-  text-decoration: underline;
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 .notice button:focus-visible {
   outline: 2px solid currentColor;

@@ -1,8 +1,68 @@
-// Aviso posterior al envío de una invitación.
+// Presentación de avisos apilados con pausa y posición de lectura independiente.
 
 import { createPortal } from "react-dom";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import styles from "./InvitationNotice.module.css";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { updateNoticeSource } from "../../utils/noticeStack";
+import styles from "./NoticeStack.module.css";
+
+const NoticeSources = createContext(null);
+
+export function NoticeStackProvider({ children }) {
+  const [entries, setEntries] = useState([]);
+  const publish = useCallback((source, notices, stack, closeRef) => {
+    setEntries((previous) =>
+      updateNoticeSource(previous, source, notices, stack, closeRef),
+    );
+  }, []);
+  return (
+    <NoticeSources.Provider value={publish}>
+      {children}
+      <NoticeStackSurface
+        notices={entries.map((item) => item.notice)}
+        stack={{
+          pause(id, reason, paused) {
+            const item = entries.find((entry) => entry.notice.id === id);
+            item?.stack.pause(item.localId, reason, paused);
+          },
+        }}
+        onClose={(event, id) => {
+          const item = entries.find((entry) => entry.notice.id === id);
+          item?.closeRef.current(event, item.localId);
+        }}
+        portalTarget={document.body}
+        label="Avisos de UsTwo"
+      />
+    </NoticeSources.Provider>
+  );
+}
+
+export default function NoticeStack(props) {
+  const { notices, stack, onClose, portalTarget = document.body } = props;
+  const publish = useContext(NoticeSources);
+  const source = useId();
+  const closeRef = useRef(onClose);
+  const shared = !!publish && portalTarget === document.body;
+  useLayoutEffect(() => {
+    closeRef.current = onClose;
+  });
+  useLayoutEffect(() => {
+    if (shared) publish(source, notices, stack, closeRef);
+  }, [shared, publish, source, notices, stack]);
+  useLayoutEffect(() => {
+    if (!shared) return;
+    return () => publish(source, [], null, null);
+  }, [shared, publish, source]);
+  return shared ? null : <NoticeStackSurface {...props} />;
+}
 
 function NoticeCard({ notice, stack, onClose }) {
   const [announced, setAnnounced] = useState(false);
@@ -23,10 +83,10 @@ function NoticeCard({ notice, stack, onClose }) {
   return (
     <section
       ref={surface}
-      data-invitation-id={notice.id}
+      data-notice-id={notice.id}
       className={styles.notice}
-      data-kind={notice.kind}
-      aria-label="Resultado de la invitación"
+      data-tone={notice.tone}
+      aria-label="Resultado de la operación"
       onMouseEnter={() => stack.pause(notice.id, "pointer", true)}
       onMouseLeave={() => stack.pause(notice.id, "pointer", false)}
       onFocus={() => stack.pause(notice.id, "focus", true)}
@@ -43,14 +103,37 @@ function NoticeCard({ notice, stack, onClose }) {
         {announced ? notice.message : ""}
       </div>
       <p>{notice.message}</p>
-      <button type="button" onClick={(event) => onClose(event, notice.id)}>
-        Cerrar
+      <button
+        type="button"
+        aria-label="Cerrar notificación"
+        title="Cerrar notificación"
+        onClick={(event) => onClose(event, notice.id)}
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M6 6 18 18M18 6 6 18" />
+        </svg>
       </button>
     </section>
   );
 }
 
-export default function InvitationNotice({ notices, stack, onClose }) {
+function NoticeStackSurface({
+  notices,
+  stack,
+  onClose,
+  portalTarget = document.body,
+  label = "Avisos de invitación",
+}) {
   const region = useRef(null);
   const reading = useRef({
     following: true,
@@ -63,8 +146,8 @@ export default function InvitationNotice({ notices, stack, onClose }) {
     const node = region.current;
     if (!node) return;
     const top = node.getBoundingClientRect().top;
-    const cards = [...node.querySelectorAll("[data-invitation-id]")];
-    const focused = document.activeElement?.closest("[data-invitation-id]");
+    const cards = [...node.querySelectorAll("[data-notice-id]")];
+    const focused = document.activeElement?.closest("[data-notice-id]");
     const anchor = cards.includes(focused)
       ? focused
       : cards.find((card) => {
@@ -73,7 +156,7 @@ export default function InvitationNotice({ notices, stack, onClose }) {
         });
     reading.current.anchor = anchor
       ? {
-          id: anchor.dataset.invitationId,
+          id: anchor.dataset.noticeId,
           offset: anchor.getBoundingClientRect().top - top,
         }
       : null;
@@ -96,8 +179,8 @@ export default function InvitationNotice({ notices, stack, onClose }) {
     if (state.following && !state.pointer && !state.focus) {
       node.scrollTop = node.scrollHeight;
     } else if (state.anchor) {
-      const anchor = [...node.querySelectorAll("[data-invitation-id]")].find(
-        (card) => card.dataset.invitationId === state.anchor.id,
+      const anchor = [...node.querySelectorAll("[data-notice-id]")].find(
+        (card) => card.dataset.noticeId === state.anchor.id,
       );
       if (anchor)
         node.scrollTop +=
@@ -113,9 +196,9 @@ export default function InvitationNotice({ notices, stack, onClose }) {
       <div
         ref={region}
         className={styles.stack}
-        data-invitation-notice
+        data-ustwo-notice
         role="region"
-        aria-label="Avisos de invitación"
+        aria-label={label}
         onScroll={remember}
         onMouseEnter={() => {
           reading.current.pointer = true;
@@ -140,6 +223,6 @@ export default function InvitationNotice({ notices, stack, onClose }) {
         ))}
       </div>
     ),
-    document.body,
+    portalTarget,
   );
 }

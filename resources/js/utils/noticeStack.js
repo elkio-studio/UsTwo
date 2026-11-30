@@ -1,10 +1,35 @@
-// Pila y relojes independientes de los avisos exclusivos de invitación.
+// Pila compartida con relojes independientes de la presentación visual.
 
-export function invitationDuration(kind, mobile) {
+// Solo orden de presentación entre pilas; no almacena avisos ni sus relojes.
+let arrivalSequence = 0;
+
+export function noticeDuration(kind, mobile) {
   return kind === "error" ? (mobile ? 8000 : 10000) : mobile ? 4000 : 6000;
 }
 
-export function createInvitationStack({ now, schedule, cancel, change }) {
+// Combina presentación; los relojes y callbacks siguen perteneciendo al origen.
+export function updateNoticeSource(previous, source, notices, stack, closeRef) {
+  const own = new Map(
+    previous
+      .filter((item) => item.source === source)
+      .map((item) => [item.localId, item]),
+  );
+  if (!notices.length && !own.size) return previous;
+  const entries = notices.map((notice) => ({
+    source,
+    localId: notice.id,
+    order: own.get(notice.id)?.order ?? notice.arrival,
+    notice: { ...notice, id: `${source}/${notice.id}` },
+    stack,
+    closeRef,
+  }));
+  return [
+    ...previous.filter((item) => item.source !== source),
+    ...entries,
+  ].sort((a, b) => a.order - b.order);
+}
+
+export function createNoticeStack({ now, schedule, cancel, change }) {
   const entries = new Map();
   let mobile = false;
   let hidden = false;
@@ -12,10 +37,12 @@ export function createInvitationStack({ now, schedule, cancel, change }) {
 
   function publish() {
     change(
-      [...entries.values()].map(({ id, kind, message }) => ({
+      [...entries.values()].map(({ id, kind, message, tone, arrival }) => ({
         id,
         kind,
         message,
+        tone,
+        arrival,
       })),
     );
   }
@@ -42,12 +69,14 @@ export function createInvitationStack({ now, schedule, cancel, change }) {
   }
 
   return {
-    push(kind, message) {
+    push(kind, message, tone = kind) {
       const entry = {
         id: ++sequence,
+        arrival: ++arrivalSequence,
         kind,
         message,
-        remaining: invitationDuration(kind, mobile),
+        tone,
+        remaining: noticeDuration(kind, mobile),
         started: null,
         timer: undefined,
         pauses: new Set(),
@@ -77,8 +106,8 @@ export function createInvitationStack({ now, schedule, cancel, change }) {
       for (const entry of entries.values()) {
         stop(entry);
         entry.remaining *=
-          invitationDuration(entry.kind, nextMobile) /
-          invitationDuration(entry.kind, mobile);
+          noticeDuration(entry.kind, nextMobile) /
+          noticeDuration(entry.kind, mobile);
       }
       mobile = nextMobile;
       for (const entry of entries.values()) run(entry);

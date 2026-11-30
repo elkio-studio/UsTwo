@@ -2,14 +2,14 @@
 
 import Field from "../../../../components/Field/Field";
 import { useEffect, useRef } from "react";
-import useInvitationNotices from "../../../../hooks/useInvitationNotices";
-import InvitationNotice from "../InvitationNotice/InvitationNotice";
+import useNoticeStack from "../../../../hooks/useNoticeStack";
+import NoticeStack from "../../../../components/NoticeStack/NoticeStack";
 
 export default function InviteToShelf({ spaceUrl, invite }) {
   const form = useRef(null);
   const pending = useRef(false);
   const operation = useRef(0);
-  const { notices, stack, context } = useInvitationNotices(spaceUrl);
+  const { notices, stack, context } = useNoticeStack(spaceUrl);
   useEffect(() => {
     pending.current = false;
   }, [spaceUrl]);
@@ -123,7 +123,7 @@ export default function InviteToShelf({ spaceUrl, invite }) {
           {invite.processing ? "Enviando…" : "Invitar"}
         </button>
       </form>
-      <InvitationNotice {...{ notices, stack }} onClose={close} />
+      <NoticeStack {...{ notices, stack }} onClose={close} />
     </>
   );
 }

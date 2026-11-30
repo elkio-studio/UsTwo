@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  createInvitationStack,
-  invitationDuration,
-} from "../../resources/js/utils/invitationNotices.js";
+  createNoticeStack,
+  noticeDuration,
+  updateNoticeSource,
+} from "../../resources/js/utils/noticeStack.js";
 
 function clock() {
   let time = 0;
   let sequence = 0;
   const timers = new Map();
   let notices = [];
-  const stack = createInvitationStack({
+  const stack = createNoticeStack({
     now: () => time,
     schedule: (fn, delay) => {
       const id = ++sequence;
@@ -46,6 +47,84 @@ function clock() {
   };
 }
 
+test("una sola presentación intercala orígenes con ids locales coincidentes", () => {
+  const a = clock();
+  const b = clock();
+  let presented = [];
+  const publish = (source, c) => {
+    presented = updateNoticeSource(presented, source, c.notices, c.stack, {
+      current: (_event, id) => c.stack.close(id),
+    });
+  };
+  a.stack.push("success", "A1");
+  publish("invitation", a);
+  b.stack.push("success", "B1", "error");
+  publish("shelf", b);
+  a.stack.push("error", "A2");
+  publish("invitation", a);
+  assert.deepEqual(
+    presented.map((item) => item.notice.message),
+    ["A1", "B1", "A2"],
+  );
+  assert.equal(new Set(presented.map((item) => item.notice.id)).size, 3);
+  const ids = presented.map((item) => item.notice.id);
+  publish("invitation", a);
+  assert.deepEqual(
+    presented.map((item) => item.notice.id),
+    ids,
+  );
+  const middle = presented[1];
+  middle.closeRef.current(null, middle.localId);
+  publish("shelf", b);
+  assert.deepEqual(
+    presented.map((item) => item.notice.message),
+    ["A1", "A2"],
+  );
+  assert.equal(a.timerCount, 2);
+  a.tick(6000);
+  publish("invitation", a);
+  assert.deepEqual(
+    presented.map((item) => item.notice.message),
+    ["A2"],
+  );
+});
+
+test("retirar un origen no borra ni reinicia el reloj y pausa del otro", () => {
+  const a = clock();
+  const b = clock();
+  a.stack.push("success", "Invitación");
+  const id = b.stack.push("success", "Acceso retirado", "error");
+  let presented = updateNoticeSource([], "a", a.notices, a.stack, null);
+  presented = updateNoticeSource(presented, "b", b.notices, b.stack, null);
+  b.tick(2000);
+  b.stack.pause(id, "focus", true);
+  presented = updateNoticeSource(presented, "a", [], null, null);
+  assert.equal(presented.length, 1);
+  assert.equal(presented[0].stack, b.stack);
+  b.tick(20000);
+  assert.equal(b.notices.length, 1);
+  b.stack.pause(id, "focus", false);
+  b.tick(3999);
+  assert.equal(b.notices.length, 1);
+  b.tick(1);
+  assert.equal(b.notices.length, 0);
+});
+
+test("el orden de llegada se conserva aunque React agrupe publicaciones por origen", () => {
+  const a = clock();
+  const b = clock();
+  a.stack.push("success", "A1");
+  b.stack.push("success", "B1");
+  a.stack.push("success", "A2");
+  // La publicación de A llega junta y la de B se registra después.
+  let presented = updateNoticeSource([], "a", a.notices, a.stack, null);
+  presented = updateNoticeSource(presented, "b", b.notices, b.stack, null);
+  assert.deepEqual(
+    presented.map((item) => item.notice.message),
+    ["A1", "B1", "A2"],
+  );
+});
+
 test("todos aparecen desde push con tiempos simultáneos en móvil y escritorio", () => {
   for (const mobile of [false, true]) {
     const c = clock();
@@ -56,17 +135,37 @@ test("todos aparecen desde push con tiempos simultáneos en móvil y escritorio"
       c.notices.map((n) => n.id),
       [success, error],
     );
-    c.tick(invitationDuration("success", mobile));
+    c.tick(noticeDuration("success", mobile));
     assert.deepEqual(
       c.notices.map((n) => n.id),
       [error],
     );
-    c.tick(
-      invitationDuration("error", mobile) -
-        invitationDuration("success", mobile),
-    );
+    c.tick(noticeDuration("error", mobile) - noticeDuration("success", mobile));
     assert.deepEqual(c.notices, []);
     assert.equal(c.timerCount, 0);
+  }
+});
+
+test("éxito rojo conserva su semántica y duración frente al fallo rojo", () => {
+  for (const mobile of [false, true]) {
+    const c = clock();
+    c.stack.resize(mobile);
+    c.stack.push("success", "Borrada", "error");
+    c.stack.push("error", "No confirmado", "error");
+    assert.deepEqual(
+      c.notices.map(({ kind, tone }) => [kind, tone]),
+      [
+        ["success", "error"],
+        ["error", "error"],
+      ],
+    );
+    c.tick(noticeDuration("success", mobile));
+    assert.deepEqual(
+      c.notices.map((n) => n.kind),
+      ["error"],
+    );
+    c.tick(noticeDuration("error", mobile) - noticeDuration("success", mobile));
+    assert.deepEqual(c.notices, []);
   }
 });
 

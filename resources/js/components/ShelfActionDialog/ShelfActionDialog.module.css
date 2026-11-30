@@ -1,0 +1,57 @@
+.dialog {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 2px solid var(--color-notice-error-border);
+  border-radius: var(--radius-control);
+  background: var(--color-notice-error-surface);
+  color: var(--color-notice-error-text);
+  font: 400 16px/1.5 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+.dialog h2 {
+  margin: 0 0 16px;
+  font: 600 24px/1.3 var(--font-body);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.actions button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: var(--cursor-interactive);
+}
+.actions button:last-child {
+  background: var(--color-notice-error-text);
+  color: var(--color-notice-error-surface);
+}
+.actions button:focus-visible {
+  outline: 3px solid var(--color-notice-error-text);
+  outline-offset: 3px;
+}
+.actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+@media (max-width: 767px) {
+  .dialog {
+    padding: 20px;
+  }
+  .actions {
+    flex-direction: column;
+  }
+}

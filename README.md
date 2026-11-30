@@ -153,7 +153,17 @@ respectivamente. Los avisos activos se apilan: antiguos arriba y nuevos abajo,
 con reloj y cierre independientes. Puntero/teclado pausan solo el aviso leído;
 la pestaña oculta pausa todos. Si no caben, se pueden recorrer con desplazamiento
 vertical sin descartar avisos. Esta entrega no sustituye los demás avisos o
-confirmaciones.
+confirmaciones fuera del alcance de la spec 040.
+Para borrar una estantería, salir de ella (también desde Mi cuenta) o retirar
+un acceso, se abre un popup rojo que identifica el destino y sus consecuencias.
+Cancelar o Escape no modifican datos antes del envío; durante el envío las
+acciones quedan bloqueadas. Tras confirmar el resultado, el popup se cierra y
+aparece un aviso rojo independiente abajo a la derecha (arriba en móvil), con
+los mismos tiempos, pila y pausas. Los errores se anuncian dentro del popup,
+sin afirmar éxito. No cambia la autorización ni la retirada de invitaciones.
+Los avisos de invitaciones y de estas acciones comparten una única pila visual:
+cada aviso nuevo aparece debajo de todos los anteriores, sin superponerse.
+Cada flujo conserva sus propios relojes y limpieza de contexto.
 Los invitados pueden salir de ella. La persona invitada responde desde el
 botón circular de la esquina inferior izquierda. El menú de tu `@usuario`
 abre **Mi cuenta**, donde puedes cambiar tus credenciales y consultar tu rol

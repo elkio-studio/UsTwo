@@ -2,17 +2,19 @@
 
 ## Foco actual
 
-US #53 integrada y publicada en origin/dev, commit 3f40a03, con autorización
-de Ángel. Pendiente su confirmación del CI de dev y autorización para borrar
-feat/confirmar-invitaciones en local y origin. #54/#55 fuera del alcance.
-Corrección documental del cierre en docs/cierre-us53, base 3f40a03, creada
-con autorización: spec.md explicita fin e integración y esta memoria conserva
-solo los pendientes. Ángel autoriza el commit de estos dos archivos; quedan
-pendientes publicación/integración de la corrección y traslado de la spec 039
-(spec, plan y tareas) a la rama documentation, como recuerda Ángel. No se ha
-modificado código ni consultado el CI.
+US #54 (EP-05), spec 040 completada y validada por Ángel en local, móvil y
+teclado. Auditoría final PASS. Inicio 30/11/2026, 10:42 CET; fin 11:45 CET.
+Documentación publicada en origin/documentation, commit 4688510, con los tres
+artefactos cerrados. Evidencias y cálculo de GitHub Projects en spec/tasks 040.
+Ángel autoriza el commit final de #54 en feat/confirmaciones-eliminacion.
+Tras ese commit quedan pendientes publicación de la rama, integración/publicación
+en dev, confirmación de CI y borrado de la rama. Esas operaciones todavía no
+están autorizadas. Conservar servidores locales y datos existentes.
+Retirar invitaciones pendientes permanece fuera del alcance confirmado por Ángel.
 Ángel revisa los resultados en navegador y comprueba el CI de GitHub; el agente
 no usa navegador ni consulta CI. Trabaja en código y en Git con su consentimiento.
+Para el cierre documental, consultar también «Compartir documentación de una
+especificación» en UsTwo-docs/docs/proceso-sdd.md, rama documentation.
 
 Spec 038 implementada en refactor/layouts-movimiento-cajones, base c6a9751.
 Inicio: 27/11/2026, 12:52 CET. Especificación y plan aprobados expresamente

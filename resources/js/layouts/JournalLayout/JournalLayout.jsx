@@ -4,6 +4,8 @@ import { Head, Link } from "@inertiajs/react";
 import { useEffect, useRef } from "react";
 import Invitations from "../../components/Invitations/Invitations";
 import AccountMenu from "../../components/Journal/AccountMenu/AccountMenu";
+import ShelfActionNotices from "../../components/ShelfActionNotices/ShelfActionNotices";
+import { NoticeStackProvider } from "../../components/NoticeStack/NoticeStack";
 import styles from "./JournalLayout.module.css";
 
 export default function JournalLayout({
@@ -21,7 +23,12 @@ export default function JournalLayout({
     if (!privatePage) return;
 
     function closeOutside(event) {
-      if (event.target.closest?.("[data-invitation-notice]")) return;
+      if (
+        event.target.closest?.(
+          "[data-ustwo-notice], [data-shelf-action-dialog]",
+        )
+      )
+        return;
       const openPanel = journal.current?.querySelector(
         'details[name="ustwo-panels"][open]',
       );
@@ -35,32 +42,40 @@ export default function JournalLayout({
   }, [privatePage]);
 
   return (
-    <main
-      ref={journal}
-      data-theme={theme}
-      className={className ? `${styles.journal} ${className}` : styles.journal}
-    >
-      <Head title={title} />
-      <header className={styles.header}>
-        <Link href={privatePage ? "/" : "/acceso"} className={styles.wordmark}>
-          UsTwo
-        </Link>
-        {privatePage && (
-          <div className={styles.actions}>
-            {headerActions}
-            <AccountMenu />
-          </div>
+    <NoticeStackProvider>
+      <main
+        ref={journal}
+        data-theme={theme}
+        className={
+          className ? `${styles.journal} ${className}` : styles.journal
+        }
+      >
+        <Head title={title} />
+        <header className={styles.header}>
+          <Link
+            href={privatePage ? "/" : "/acceso"}
+            className={styles.wordmark}
+          >
+            UsTwo
+          </Link>
+          {privatePage && (
+            <div className={styles.actions}>
+              {headerActions}
+              <AccountMenu />
+            </div>
+          )}
+        </header>
+        {back && (
+          <Link className={styles.back} href={back.href}>
+            <span aria-hidden="true">←</span>
+            {back.label}
+          </Link>
         )}
-      </header>
-      {back && (
-        <Link className={styles.back} href={back.href}>
-          <span aria-hidden="true">←</span>
-          {back.label}
-        </Link>
-      )}
-      <h1>{title}</h1>
-      {children}
-      {privatePage && <Invitations />}
-    </main>
+        <h1 tabIndex={-1}>{title}</h1>
+        {children}
+        {privatePage && <Invitations />}
+        {privatePage && <ShelfActionNotices />}
+      </main>
+    </NoticeStackProvider>
   );
 }
