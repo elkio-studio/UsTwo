@@ -2,14 +2,15 @@
 
 ## Foco actual
 
-Spec 039 (US #53), incluido ajuste de pila T-06–T-10, verificada y cerrada
-documentalmente en feat/confirmar-invitaciones, base b5e4813. Auditoría final
-PASS; evidencias y límites en tasks.md. Ángel valida el resultado en local y
-autoriza el commit final propuesto; publicación e integración pendientes, sin
-push autorizado. #54/#55 fuera del alcance.
-PHP 8.5 recuperado sin instalar nada; ruta y override de extensiones en README.
-Entorno de prueba eliminado, sin tocar .env, SQLite local ni Supabase.
-Local 8000 y Vite 5173 siguen activos y con HTTP 200 al terminar las pruebas.
+US #53 integrada y publicada en origin/dev, commit 3f40a03, con autorización
+de Ángel. Pendiente su confirmación del CI de dev y autorización para borrar
+feat/confirmar-invitaciones en local y origin. #54/#55 fuera del alcance.
+Corrección documental del cierre en docs/cierre-us53, base 3f40a03, creada
+con autorización: spec.md explicita fin e integración y esta memoria conserva
+solo los pendientes. Ángel autoriza el commit de estos dos archivos; quedan
+pendientes publicación/integración de la corrección y traslado de la spec 039
+(spec, plan y tareas) a la rama documentation, como recuerda Ángel. No se ha
+modificado código ni consultado el CI.
 Ángel revisa los resultados en navegador y comprueba el CI de GitHub; el agente
 no usa navegador ni consulta CI. Trabaja en código y en Git con su consentimiento.
 

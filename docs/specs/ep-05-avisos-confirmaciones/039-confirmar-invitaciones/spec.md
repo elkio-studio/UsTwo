@@ -9,6 +9,7 @@ status: completed
 **GitHub Projects: `1.25` h estimadas.**
 
 Inicio: 30/11/2026, 00:25 CET.
+Fin: 30/11/2026, 01:43 CET.
 US [#53](https://github.com/elkio-studio/UsTwo/issues/53),
 épica [EP-05 #27](https://github.com/elkio-studio/UsTwo/issues/27).
 Rama autorizada: feat/confirmar-invitaciones, desde dev b5e4813.
@@ -265,7 +266,7 @@ temporizadores independientes transcurren. No acredita pruebas visuales.
 tareas exclusivamente para #53. En esa fase aún no autorizaba implementar;
 posteriormente aprueba el plan actualizado y solicita ejecutar T-06–T-10.
 
-## Cierre del ajuste de pila
+## Cierre de la US #53 — 30/11/2026
 
 Cierre vigente: 30/11/2026, 01:43 CET. Inicio original de la US conservado:
 30/11/2026, 00:25 CET. Tiempo transcurrido total: 78 minutos, sin descontar
@@ -281,4 +282,16 @@ y descarte de respuestas retrasadas comprobados en navegador aislado.
 Límites no bloqueantes: sin escucha con lector real ni ocultación efectiva en
 IAB; los relojes globales y entradas ocultas se verifican con reloj controlado.
 Entorno de pruebas retirado, local 8000 y Vite 5173 conservados y con HTTP 200.
-Sin commit ni publicación autorizados; #54/#55 fuera del alcance.
+
+Ángel confirma que el resultado se ve bien en local. Con su autorización se
+crea el commit `3f40a03` — `feat: confirmar invitaciones con avisos apilados (#53)` —
+y se publica `feat/confirmar-invitaciones` en origin. Después autoriza la
+integración mediante avance rápido en dev y el push de dev: `dev` y
+`origin/dev` quedan en `3f40a039cd5ea2fc38e7febd44407e6c18209641`.
+
+Implementación, verificación local e integración completadas. El CI se activa
+con el push a dev; su resultado queda pendiente de confirmación de Ángel.
+El agente no consulta GitHub ni usa el navegador. La rama de implementación
+se conserva en local y origin, pendiente de autorización para borrarla.
+Sin despliegue ni cambios de #54/#55. Esta actualización documental del cierre
+se prepara en docs/cierre-us53 y aún no está publicada.
