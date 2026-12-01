@@ -1,9 +1,13 @@
+import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
+import { feedbackText, httpMessage } from "../../../utils/feedbackMessages";
 import { useEffect, useRef, useState } from "react";
 import Field from "../../../components/Field/Field";
+import { readCurrentJson, STALE_RESPONSE } from "../../../utils/feedback";
 import ReadingCover from "../ReadingCover/ReadingCover";
 import styles from "./ReadingSearch.module.css";
 
 export default function ReadingSearch({ category, url, onSelect, onManual }) {
+  const feedback = useActionFeedback();
   const [query, setQuery] = useState("");
   const [volume, setVolume] = useState(null);
   const [results, setResults] = useState(null);
@@ -31,22 +35,21 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
           signal: controller.signal,
         },
       );
-      const data = await response.json();
+      const data = await readCurrentJson(response, controller.signal);
+      if (data === STALE_RESPONSE) return;
       if (!response.ok) {
-        throw new Error(
-          data.errors?.catalog?.[0] ??
-            data.errors?.q?.[0] ??
-            "No se pudo consultar el catálogo.",
-        );
+        if (data.errors?.q?.[0]) setError(data.errors.q[0]);
+        else
+          feedback.report(
+            response.status === 422
+              ? feedbackText.catalog
+              : httpMessage(response.status),
+          );
+        return;
       }
-      onSuccess(data);
+      if (!controller.signal.aborted) onSuccess(data);
     } catch (error) {
-      if (!controller.signal.aborted)
-        setError(
-          error instanceof SyntaxError
-            ? "No se pudo consultar el catálogo."
-            : error.message,
-        );
+      if (!controller.signal.aborted) feedback.report(feedbackText.catalog);
     } finally {
       if (!controller.signal.aborted) setBusy(false);
     }
@@ -114,6 +117,7 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
                 ? "Nombre de la colección"
                 : "Título"
           }
+          error={error}
           value={query}
           maxLength={volume ? 24 : 120}
           onChange={(event) => setQuery(event.target.value)}
@@ -131,9 +135,6 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
         </a>
       )}
       {busy && <p role="status">Consultando el catálogo…</p>}
-      {error && (
-        <p role="alert">{error} Puedes añadir la lectura manualmente.</p>
-      )}
       {results && (
         <div aria-busy={busy}>
           {results.items.length ? (

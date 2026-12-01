@@ -1,47 +1,28 @@
-// Confirmación y borrado de una ficha.
+// Borrado de película/serie con el popup común y reglas del dominio.
 
-import { useState } from "react";
-import { useForm } from "@inertiajs/react";
-import styles from "./DeleteMovie.module.css";
+import useForm from "../../../hooks/useFeedbackForm";
+import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 
-export default function DeleteMovie({ item, url, className }) {
-  const [confirming, setConfirming] = useState(false);
-  const deletion = useForm({ confirmed: true });
-
+export default function DeleteMovie({ item, label, url, className }) {
+  const feedback = useActionFeedback();
+  const deletion = useForm({ confirmed: true }, []);
   return (
     <section className={className} aria-label={`Borrar ${item}`}>
-      {confirming ? (
-        <>
-          <p role="alert">
-            Se borrarán definitivamente la {item}, sus puntuaciones y sus notas.
-          </p>
-          <div className={styles.actions}>
-            <button
-              autoFocus
-              disabled={deletion.processing}
-              onClick={() => setConfirming(false)}
-            >
-              Cancelar
-            </button>
-            <button
-              className={styles.danger}
-              disabled={deletion.processing}
-              onClick={() => deletion.delete(url)}
-            >
-              Confirmar borrado
-            </button>
-          </div>
-          {(deletion.errors.save || deletion.errors.confirmed) && (
-            <p role="alert">
-              {deletion.errors.save || deletion.errors.confirmed}
-            </p>
-          )}
-        </>
-      ) : (
-        <button type="button" onClick={() => setConfirming(true)}>
-          Borrar {item}
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={() =>
+          feedback.confirm(
+            {
+              action: "deleted",
+              type: item === "serie" ? "series" : "movie",
+              label: label || item,
+            },
+            () => deletion.delete(url),
+          )
+        }
+      >
+        Borrar {item}
+      </button>
     </section>
   );
 }

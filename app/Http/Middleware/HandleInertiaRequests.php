@@ -14,6 +14,7 @@ class HandleInertiaRequests extends Middleware
     {
         return parent::share($request) + [
             'sessionUsername' => fn () => $request->user()?->username,
+            'sessionUserId' => fn () => $request->user()?->id,
             'invitations' => fn () => $request->user() ? SpaceInvitation::where('user_id', $request->user()->id)
                 ->where('status', 'pending')->join('spaces', 'spaces.id', '=', 'space_invitations.space_id')
                 ->join('users as inviters', 'inviters.id', '=', 'spaces.owner_id')

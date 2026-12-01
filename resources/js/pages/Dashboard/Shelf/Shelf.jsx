@@ -1,7 +1,9 @@
 // Escena de la estantería, apertura y colocación de cajones.
 
+import useForm from "../../../hooks/useFeedbackForm";
+
 import { useEffect, useRef, useState } from "react";
-import { Link, router, useForm } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import styles from "./Shelf.module.css";
 import GlobeSurface from "../GlobeSurface/GlobeSurface";
 import ReadingSpines from "../ReadingSpines/ReadingSpines";
@@ -46,7 +48,7 @@ export default function Shelf({ activeSpace }) {
   const [globeHovered, setGlobeHovered] = useState(false);
   const navigation = useRef(null);
   const drawerDialog = useRef(null);
-  const placement = useForm({ slot: null });
+  const placement = useForm({ slot: null }, []);
   const moving = useShelfMovement(
     activeSpace,
     drawers,

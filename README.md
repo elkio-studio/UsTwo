@@ -150,26 +150,28 @@ En El recibidor puedes iniciar sesión o crear una cuenta con un nombre de
 usuario único. **Tus estanterías** muestra tus estanterías y permite crear
 otra al final de la lista. Dentro de cada una, el propietario puede
 renombrarla, invitar por nombre de usuario, retirar accesos o borrarla.
-Al invitar, un aviso confirma el envío o indica que ya hay una invitación
-pendiente; los fallos conservan el usuario escrito y explican el resultado.
-Los avisos de invitación aparecen abajo a la derecha en escritorio y arriba
-en móvil, con cierre manual y pausa al leerlos con puntero o teclado, o al
-dejar la pestaña en segundo plano. Éxito: 6/4 segundos; fallo: 10/8 segundos,
-respectivamente. Los avisos activos se apilan: antiguos arriba y nuevos abajo,
-con reloj y cierre independientes. Puntero/teclado pausan solo el aviso leído;
-la pestaña oculta pausa todos. Si no caben, se pueden recorrer con desplazamiento
-vertical sin descartar avisos. Esta entrega no sustituye los demás avisos o
-confirmaciones fuera del alcance de la spec 040.
-Para borrar una estantería, salir de ella (también desde Mi cuenta) o retirar
-un acceso, se abre un popup rojo que identifica el destino y sus consecuencias.
-Cancelar o Escape no modifican datos antes del envío; durante el envío las
-acciones quedan bloqueadas. Tras confirmar el resultado, el popup se cierra y
-aparece un aviso rojo independiente abajo a la derecha (arriba en móvil), con
-los mismos tiempos, pila y pausas. Los errores se anuncian dentro del popup,
-sin afirmar éxito. No cambia la autorización ni la retirada de invitaciones.
-Los avisos de invitaciones y de estas acciones comparten una única pila visual:
-cada aviso nuevo aparece debajo de todos los anteriores, sin superponerse.
-Cada flujo conserva sus propios relojes y limpieza de contexto.
+Estanterías, invitaciones, cuenta, cajones y las colecciones comparten dos
+presentaciones: popup de confirmación y notificación, con textos parametrizados
+en `resources/js/utils/feedbackMessages.js` y variantes CSS por tipo.
+Crear, enviar, guardar o actualizar muestran resultado verde; borrar, retirar
+o rechazar una invitación muestran confirmación roja y resultado rojo. Salir
+de una estantería y retirar accesos conservan sus confirmaciones. Las listas
+mantienen sus dos pasos cuando contienen elementos y comprueban el conteo.
+Los duplicados conservan su revisión mediante el popup común.
+Cancelar/Escape antes de enviar no modifican datos; durante el envío las
+acciones quedan bloqueadas. El resultado aparece tras cerrar la confirmación,
+sin perderse por navegación o cierre de formularios. Los errores de campo se
+muestran solo debajo del control; los fallos generales aparecen en la pila,
+dentro del diálogo activo cuando corresponda, sin afirmar éxito.
+Los avisos aparecen abajo a la derecha en escritorio y arriba en móvil, con
+cruz de cierre, foco visible y pausas al leerlos con puntero o teclado, o al
+ocultar la pestaña. Éxito: 6/4 segundos; fallo: 10/8 segundos, respectivamente.
+Se apilan antiguos arriba y nuevos abajo, con reloj/cierre independientes y
+scroll si no caben, sin descartar ni repetir mensajes por historial o render.
+Los errores generales de búsqueda usan el mismo sistema; los estados sin
+coincidencias y la orientación durante el movimiento se conservan. Acceso,
+registro y cierre de sesión quedan fuera de esta migración. No cambian permisos,
+cascadas ni reglas de edición de las colecciones.
 Los invitados pueden salir de ella. La persona invitada responde desde el
 botón circular de la esquina inferior izquierda. El menú de tu `@usuario`
 abre **Mi cuenta**, donde puedes cambiar tus credenciales y consultar tu rol

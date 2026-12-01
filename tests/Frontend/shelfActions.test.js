@@ -1,11 +1,36 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  shelfActionMessage,
-  matchesShelfAction,
   createShelfActionGate,
   focusShelfOrigin,
+  focusNoticeReturn,
 } from "../../resources/js/utils/shelfActions.js";
+
+test("al cerrar un error durante reintento no se enfoca la cruz que va a desaparecer", () => {
+  const original = globalThis.document;
+  const doc = { activeElement: null };
+  globalThis.document = doc;
+  const cross = {
+    closest: () => true,
+    getClientRects: () => [1],
+    focus: () => {
+      doc.activeElement = cross;
+    },
+  };
+  const modal = {
+    querySelectorAll: () => [cross],
+    focus: () => {
+      doc.activeElement = modal;
+    },
+  };
+  try {
+    focusNoticeReturn(modal);
+    assert.equal(doc.activeElement, modal);
+    assert.equal(modal.tabIndex, -1);
+  } finally {
+    globalThis.document = original;
+  }
+});
 
 test("un disparador oculto no retiene el foco: se comprueba el resumen visible", () => {
   const original = globalThis.document;
@@ -52,14 +77,6 @@ test("si desaparece el disparador, el foco vuelve al título de destino", () => 
   }
 });
 
-const result = {
-  id: "server-id",
-  action: "deleted",
-  spaceId: 4,
-  spaceName: "Casa",
-  outcome: "completed",
-};
-
 test("abrir y cancelar no envían; durante envío se bloquean doble confirmación y cancelación", () => {
   const gate = createShelfActionGate();
   assert.equal(gate.start(), null);
@@ -96,83 +113,4 @@ test("error permite reintento explícito y callbacks obsoletos no afectan al nue
   gate.complete(next);
   gate.finish(next);
   assert.equal(gate.intent, null);
-});
-
-test("solo resultados completos de las tres acciones comunican éxito", () => {
-  assert.equal(shelfActionMessage(result), "Estantería «Casa» borrada.");
-  assert.equal(
-    shelfActionMessage({ ...result, action: "left" }),
-    "Has salido de «Casa».",
-  );
-  assert.match(
-    shelfActionMessage({
-      ...result,
-      action: "member_removed",
-      memberId: 8,
-      username: "Maria",
-    }),
-    /@Maria/,
-  );
-  for (const invalid of [
-    null,
-    {},
-    { ...result, id: null },
-    { ...result, action: "unknown" },
-    { ...result, outcome: "failed" },
-    { ...result, action: "member_removed" },
-  ]) {
-    assert.equal(shelfActionMessage(invalid), null);
-  }
-});
-
-test("un acceso ya ausente no afirma una eliminación nueva ni usa un nombre ajeno", () => {
-  const absent = {
-    ...result,
-    action: "member_removed",
-    memberId: 8,
-    outcome: "already_absent",
-    username: null,
-  };
-  assert.equal(
-    shelfActionMessage(absent),
-    "Ese acceso ya no existe en «Casa».",
-  );
-  assert.equal(shelfActionMessage({ ...absent, action: "deleted" }), null);
-});
-
-test("la confirmación solo acepta resultados del destino y operación capturados", () => {
-  assert.equal(
-    matchesShelfAction(result, { action: "deleted", spaceId: 4 }),
-    true,
-  );
-  assert.equal(
-    matchesShelfAction(result, { action: "deleted", spaceId: 5 }),
-    false,
-  );
-  assert.equal(
-    matchesShelfAction(result, { action: "left", spaceId: 4 }),
-    false,
-  );
-  const member = {
-    ...result,
-    action: "member_removed",
-    memberId: 8,
-    username: "Maria",
-  };
-  assert.equal(
-    matchesShelfAction(member, {
-      action: "member_removed",
-      spaceId: 4,
-      memberId: 9,
-    }),
-    false,
-  );
-  assert.equal(
-    matchesShelfAction(member, {
-      action: "member_removed",
-      spaceId: 4,
-      memberId: 8,
-    }),
-    true,
-  );
 });

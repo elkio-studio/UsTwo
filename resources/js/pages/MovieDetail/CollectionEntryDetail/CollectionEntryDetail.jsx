@@ -35,9 +35,23 @@ export default function CollectionEntryDetail({
         ratings={movie.ratings}
         className={styles.section}
       />
-      <CollectionRatingForm ownRating={ownRating} url={url} className={styles.section} />
-      <MovieMetadataForm movie={movie} editableMetadata={editableMetadata} url={url} className={styles.section} />
-      <DeleteMovie item={item} url={url} className={styles.section} />
+      <CollectionRatingForm
+        ownRating={ownRating}
+        url={url}
+        className={styles.section}
+      />
+      <MovieMetadataForm
+        movie={movie}
+        editableMetadata={editableMetadata}
+        url={url}
+        className={styles.section}
+      />
+      <DeleteMovie
+        item={item}
+        label={movie.title}
+        url={url}
+        className={styles.section}
+      />
     </JournalLayout>
   );
 }

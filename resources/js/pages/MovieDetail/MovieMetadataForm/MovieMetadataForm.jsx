@@ -1,5 +1,7 @@
 // Edición de los datos compartidos según la procedencia de cada campo.
-import { useForm } from "@inertiajs/react";
+
+import useForm from "../../../hooks/useFeedbackForm";
+
 import Field from "../../../components/Field/Field";
 
 const fields = [
@@ -34,11 +36,12 @@ export default function MovieMetadataForm({
   const values = Object.fromEntries(
     fields.map(({ name }) => [name, movie[name] ?? ""]),
   );
-  const form = useForm(values);
+  const form = useForm(values, editableMetadata);
   const changes = Object.fromEntries(
     Object.entries(form.data).filter(
       ([name, value]) =>
-        editableMetadata.includes(name) && String(value) !== String(values[name]),
+        editableMetadata.includes(name) &&
+        String(value) !== String(values[name]),
     ),
   );
 
@@ -46,8 +49,8 @@ export default function MovieMetadataForm({
     <details className={className} open={form.hasErrors || undefined}>
       <summary>Editar datos comunes</summary>
       <p>
-        Los datos del catálogo están protegidos. Puedes completar los que faltan y
-        corregir los añadidos a mano.
+        Los datos del catálogo están protegidos. Puedes completar los que faltan
+        y corregir los añadidos a mano.
       </p>
       <form
         onSubmit={(event) => {
@@ -65,12 +68,13 @@ export default function MovieMetadataForm({
             key={name}
             {...field}
             disabled={!editableMetadata.includes(name) || form.processing}
-            value={editableMetadata.includes(name) ? form.data[name] : values[name]}
+            value={
+              editableMetadata.includes(name) ? form.data[name] : values[name]
+            }
             onChange={(event) => form.setData(name, event.target.value)}
             error={form.errors[name]}
           />
         ))}
-        {form.errors.save && <p role="alert">{form.errors.save}</p>}
         {form.errors.metadata_version && (
           <p role="alert">Recarga la ficha antes de guardar.</p>
         )}

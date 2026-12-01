@@ -1,59 +1,23 @@
-import { useEffect, useRef, useState } from "react";
-import { useForm } from "@inertiajs/react";
-import styles from "./DeleteReading.module.css";
+// Borrado de lectura con el popup de confirmación común.
 
-export default function DeleteReading({ url, className }) {
-  const [confirming, setConfirming] = useState(false);
-  const trigger = useRef(null);
-  const restoreFocus = useRef(false);
-  const deletion = useForm({ confirmed: true });
+import useForm from "../../../hooks/useFeedbackForm";
+import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 
-  useEffect(() => {
-    if (!confirming && restoreFocus.current) {
-      trigger.current?.focus();
-      restoreFocus.current = false;
-    }
-  }, [confirming]);
-
+export default function DeleteReading({ url, label = "lectura", className }) {
+  const feedback = useActionFeedback();
+  const deletion = useForm({ confirmed: true }, []);
   return (
     <section className={className} aria-label="Borrar lectura">
       <button
-        ref={trigger}
         type="button"
-        disabled={confirming}
-        aria-expanded={confirming}
-        onClick={() => setConfirming(true)}
+        onClick={() =>
+          feedback.confirm({ action: "deleted", type: "reading", label }, () =>
+            deletion.delete(url, { preserveScroll: true }),
+          )
+        }
       >
         Borrar lectura
       </button>
-      {confirming && (
-        <form onSubmit={(event) => {
-          event.preventDefault();
-          deletion.delete(url, { preserveScroll: true });
-        }}>
-          <p role="alert">Se borrará definitivamente esta lectura.</p>
-          <div className={styles.actions}>
-            <button
-              type="button"
-              autoFocus
-              disabled={deletion.processing}
-              onClick={() => {
-                deletion.clearErrors();
-                restoreFocus.current = true;
-                setConfirming(false);
-              }}
-            >
-              Cancelar
-            </button>
-            <button className={styles.danger} disabled={deletion.processing}>
-              Confirmar borrado
-            </button>
-          </div>
-          {(deletion.errors.delete || deletion.errors.confirmed) && (
-            <p role="alert">{deletion.errors.delete || deletion.errors.confirmed}</p>
-          )}
-        </form>
-      )}
     </section>
   );
 }

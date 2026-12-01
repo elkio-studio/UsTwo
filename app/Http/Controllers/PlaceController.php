@@ -94,6 +94,7 @@ class PlaceController extends Controller
             ]);
         });
 
+        \App\Support\ActionResult::flash('place', 'created', $data['name'] ?? null, $space->id, 'completed');
         return to_route('places.index', $space);
     }
 
@@ -108,15 +109,18 @@ class PlaceController extends Controller
             ]));
         });
 
+        \App\Support\ActionResult::flash('place', 'updated', $request->input('name'), $space->id, 'completed');
         return to_route('places.index', $space);
     }
 
     public function destroy(Space $space, string $placeId)
     {
+        $label = $this->placeInSpace($space, $placeId)->name;
         $this->writeForSpace($space, function () use ($space, $placeId) {
             $this->placeInSpace($space, $placeId)->delete();
         }, 'No se pudo eliminar el sitio. Inténtalo de nuevo.');
 
+        \App\Support\ActionResult::flash('place', 'deleted', $label, $space->id, 'completed');
         return to_route('places.index', $space);
     }
 
@@ -137,6 +141,7 @@ class PlaceController extends Controller
             $space->placeLists()->create($data);
         });
 
+        \App\Support\ActionResult::flash('place_list', 'created', $data['name'], $space->id, 'completed');
         return to_route('places.index', $space);
     }
 
@@ -147,11 +152,13 @@ class PlaceController extends Controller
             $list->update($request->validate($this->listRules()));
         });
 
+        \App\Support\ActionResult::flash('place_list', 'updated', $request->input('name'), $space->id, 'completed');
         return to_route('places.index', $space);
     }
 
     public function destroyList(Request $request, Space $space, string $listId)
     {
+        $label = $space->placeLists()->findOrFail($listId)->name;
         $this->writeForSpace($space, function () use ($request, $space, $listId) {
             $list = $space->placeLists()->findOrFail($listId);
             $data = $request->validate(['confirmed_count' => 'required|integer|min:0']);
@@ -164,6 +171,7 @@ class PlaceController extends Controller
             $list->delete();
         }, 'No se pudo eliminar la lista. Inténtalo de nuevo.');
 
+        \App\Support\ActionResult::flash('place_list', 'deleted', $label, $space->id, 'completed');
         return to_route('places.index', $space);
     }
 

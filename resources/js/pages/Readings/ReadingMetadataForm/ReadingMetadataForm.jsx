@@ -1,18 +1,31 @@
-import { useForm } from "@inertiajs/react";
+// Edición de campos permitidos de una lectura y validación bajo cada control.
+
+import useForm from "../../../hooks/useFeedbackForm";
+
 import Field from "../../../components/Field/Field";
 
 const fields = [
   { name: "title", label: "Título", maxLength: 255 },
   { name: "author", label: "Autoría", maxLength: 255 },
   { name: "publication_date", label: "Fecha de publicación", type: "date" },
-  { name: "description", label: "Descripción", multiline: true, maxLength: 20000 },
+  {
+    name: "description",
+    label: "Descripción",
+    multiline: true,
+    maxLength: 20000,
+  },
 ];
 
-export default function ReadingMetadataForm({ reading, editableMetadata, url, className }) {
+export default function ReadingMetadataForm({
+  reading,
+  editableMetadata,
+  url,
+  className,
+}) {
   const original = Object.fromEntries(
     fields.map(({ name }) => [name, reading[name] ?? ""]),
   );
-  const form = useForm(original);
+  const form = useForm(original, editableMetadata);
   const isEditable = (name) => editableMetadata.includes(name);
   const changes = Object.fromEntries(
     Object.entries(form.data).filter(
@@ -24,8 +37,8 @@ export default function ReadingMetadataForm({ reading, editableMetadata, url, cl
     <details className={className} open={form.hasErrors || undefined}>
       <summary>Editar datos comunes</summary>
       <p>
-        Los datos del catálogo están protegidos. Puedes completar los que faltan y
-        corregir los añadidos a mano.
+        Los datos del catálogo están protegidos. Puedes completar los que faltan
+        y corregir los añadidos a mano.
       </p>
       <form
         onSubmit={(event) => {
@@ -51,7 +64,6 @@ export default function ReadingMetadataForm({ reading, editableMetadata, url, cl
             error={form.errors[name]}
           />
         ))}
-        {form.errors.save && <p role="alert">{form.errors.save}</p>}
         {form.errors.metadata_version && (
           <p role="alert">Recarga la ficha antes de guardar.</p>
         )}

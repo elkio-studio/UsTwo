@@ -1,10 +1,14 @@
 // Formulario de alta y edición de listas de Sitios.
 
-import { useForm } from "@inertiajs/react";
+import useForm from "../../../hooks/useFeedbackForm";
+
 import Field from "../../../components/Field/Field";
 
 export default function PlaceListForm({ url, list, onCancel, onSaved }) {
-  const form = useForm({ name: list?.name ?? "", emoji: list?.emoji ?? "" });
+  const form = useForm({ name: list?.name ?? "", emoji: list?.emoji ?? "" }, [
+    "name",
+    "emoji",
+  ]);
 
   return (
     <form
@@ -33,9 +37,14 @@ export default function PlaceListForm({ url, list, onCancel, onSaved }) {
         onChange={(event) => form.setData("emoji", event.target.value)}
         error={form.errors.emoji}
       />
-      {form.errors.save && <p role="alert">{form.errors.save}</p>}
-      <button disabled={form.processing}>{list ? "Guardar lista" : "Crear lista"}</button>
-      {onCancel && <button type="button" disabled={form.processing} onClick={onCancel}>Cancelar</button>}
+      <button disabled={form.processing}>
+        {list ? "Guardar lista" : "Crear lista"}
+      </button>
+      {onCancel && (
+        <button type="button" disabled={form.processing} onClick={onCancel}>
+          Cancelar
+        </button>
+      )}
     </form>
   );
 }

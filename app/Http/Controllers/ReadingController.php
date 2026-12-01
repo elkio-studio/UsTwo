@@ -87,6 +87,7 @@ class ReadingController extends Controller
             throw ValidationException::withMessages(['save' => 'No se pudo guardar la valoración. Inténtalo de nuevo.']);
         }
 
+        \App\Support\ActionResult::flash('rating', 'saved', $reading->title, $space->id, 'completed');
         return to_route('readings.index', ['space' => $space, 'category' => $reading->category]);
     }
 
@@ -179,6 +180,7 @@ class ReadingController extends Controller
             throw ValidationException::withMessages(['save' => 'No se pudo guardar la lectura. Inténtalo de nuevo.']);
         }
 
+        \App\Support\ActionResult::flash('reading', 'created', $reading['title'], $space->id, 'completed');
         return to_route('readings.index', ['space' => $space, 'category' => $reading['category']]);
     }
 
@@ -228,6 +230,7 @@ class ReadingController extends Controller
             }
         }
 
+        \App\Support\ActionResult::flash('reading', 'updated', $reading->title, $space->id, 'completed');
         return to_route('readings.show', [$space, $readingId]);
     }
 
@@ -245,6 +248,7 @@ class ReadingController extends Controller
         }
         abort_if($deleted === 0, 404);
 
+        \App\Support\ActionResult::flash('reading', 'deleted', $reading->title, $space->id, 'completed');
         return to_route('readings.index', ['space' => $space, 'category' => $reading->category]);
     }
 

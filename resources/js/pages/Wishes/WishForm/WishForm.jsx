@@ -1,7 +1,9 @@
 // Formulario manual de un deseo con lista obligatoria y precio en euros.
 
+import useForm from "../../../hooks/useFeedbackForm";
+
 import { useEffect, useRef, useState } from "react";
-import { Link, useForm } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 import Field from "../../../components/Field/Field";
 import WishListForm from "../WishListForm/WishListForm";
 import styles from "./WishForm.module.css";
@@ -14,21 +16,23 @@ export default function WishForm({
 }) {
   const [lists, setLists] = useState(initialLists);
   const [creating, setCreating] = useState(false);
-  const form = useForm({
-    list_id: wish ? String(wish.list_id) : "",
-    url: wish?.url ?? "",
-    title: wish?.title ?? "",
-    description: wish?.description ?? "",
-    price: wish?.price ?? "",
-  });
+  const form = useForm(
+    {
+      list_id: wish ? String(wish.list_id) : "",
+      url: wish?.url ?? "",
+      title: wish?.title ?? "",
+      description: wish?.description ?? "",
+      price: wish?.price ?? "",
+    },
+    ["list_id", "url", "title", "description", "price"],
+  );
   const listControl = useRef(null);
   const createButton = useRef(null);
-  const listNotice = useRef(null);
   const listCreation = useRef(null);
   const base = `/espacios/${spaceId}/deseos`;
 
   useEffect(() => {
-    if (form.errors.list_id) listNotice.current?.focus();
+    if (form.errors.list_id) listControl.current?.focus();
   }, [form.errors.list_id]);
 
   function openListCreation() {
@@ -50,7 +54,7 @@ export default function WishForm({
         ? "Elige una lista para guardar el deseo."
         : "Crea una lista para poder guardar el deseo.",
     );
-    listNotice.current?.focus();
+    listControl.current?.focus();
     return false;
   }
 
@@ -73,6 +77,11 @@ export default function WishForm({
               id="wish-list"
               required
               value={form.data.list_id}
+              onInvalid={(event) => {
+                event.preventDefault();
+                form.setError("list_id", event.currentTarget.validationMessage);
+                event.currentTarget.focus();
+              }}
               onChange={(event) => change("list_id", event.target.value)}
               aria-invalid={!!form.errors.list_id}
               aria-describedby={
@@ -104,7 +113,7 @@ export default function WishForm({
             </button>
           )}
           {form.errors.list_id && (
-            <p id="wish-list-error" className={styles.listError}>
+            <p id="wish-list-error" className={styles.listError} role="alert">
               {form.errors.list_id}
             </p>
           )}
@@ -145,27 +154,6 @@ export default function WishForm({
           error={form.errors.price}
         />
         <p>El precio es orientativo y no se actualiza automáticamente.</p>
-        {form.errors.list_id && (
-          <div
-            className={styles.notice}
-            role="alert"
-            tabIndex={-1}
-            ref={listNotice}
-          >
-            <strong>No se ha guardado el deseo</strong>
-            <p>{form.errors.list_id}</p>
-            <button
-              type="button"
-              onClick={() => {
-                if (lists.length) listControl.current?.focus();
-                else openListCreation();
-              }}
-            >
-              {lists.length ? "Elegir lista" : "Crear lista"}
-            </button>
-          </div>
-        )}
-        {form.errors.save && <p role="alert">{form.errors.save}</p>}
         <div className={styles.submitActions}>
           <button disabled={form.processing} onClick={validateList}>
             {form.processing

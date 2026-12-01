@@ -1,12 +1,18 @@
 // Búsqueda de sitios por nombre o dirección.
 
+import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
+import { feedbackText, httpMessage } from "../../../utils/feedbackMessages";
+
 import { useEffect, useId, useRef, useState } from "react";
 import Field from "../../../components/Field/Field";
+import { readCurrentJson, STALE_RESPONSE } from "../../../utils/feedback";
 
 export default function PlaceSearch({ url, onSelect }) {
+  const feedback = useActionFeedback();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [message, setMessage] = useState("");
+  const [fieldError, setFieldError] = useState("");
   const [loading, setLoading] = useState(false);
   const request = useRef(null);
   const hintId = useId();
@@ -19,6 +25,7 @@ export default function PlaceSearch({ url, onSelect }) {
     request.current = controller;
     setLoading(true);
     setMessage("");
+    setFieldError("");
     setResults([]);
 
     try {
@@ -29,15 +36,18 @@ export default function PlaceSearch({ url, onSelect }) {
           headers: { Accept: "application/json" },
         },
       );
-      if (response.status === 429)
-        throw new Error(
-          "Se alcanzó el límite de búsquedas. Inténtalo más tarde.",
-        );
-      const data = await response.json();
-      if (!response.ok)
-        throw new Error(
-          data.errors?.search?.[0] || "No se pudo buscar el lugar.",
-        );
+      const data = await readCurrentJson(response, controller.signal);
+      if (data === STALE_RESPONSE) return;
+      if (!response.ok) {
+        if (data.errors?.q?.[0]) setFieldError(data.errors.q[0]);
+        else
+          feedback.report(
+            response.status === 422
+              ? feedbackText.geocoding
+              : httpMessage(response.status),
+          );
+        return;
+      }
       setResults(data);
       if (!data.length)
         setMessage(
@@ -45,9 +55,7 @@ export default function PlaceSearch({ url, onSelect }) {
         );
     } catch (error) {
       if (!controller.signal.aborted) {
-        setMessage(
-          error.message + " También puedes introducir las coordenadas.",
-        );
+        feedback.report(feedbackText.geocoding);
       }
     } finally {
       if (!controller.signal.aborted) setLoading(false);
@@ -63,6 +71,7 @@ export default function PlaceSearch({ url, onSelect }) {
           required
           maxLength={255}
           aria-describedby={hintId}
+          error={fieldError}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />

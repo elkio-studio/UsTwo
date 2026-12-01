@@ -1,11 +1,12 @@
 // Menú de selección y gestión de la estantería.
 
-import { router, useForm } from "@inertiajs/react";
+import { useActionFeedback } from "../../../../components/ActionFeedback/ActionFeedback";
+import useForm from "../../../../hooks/useFeedbackForm";
+
+import { router } from "@inertiajs/react";
 import InviteToShelf from "../InviteToShelf/InviteToShelf";
 import RenameShelf from "../RenameShelf/RenameShelf";
 import ShelfMembers from "../ShelfMembers/ShelfMembers";
-import useShelfActionConfirmation from "../../../../hooks/useShelfActionConfirmation";
-import ShelfActionDialog from "../../../../components/ShelfActionDialog/ShelfActionDialog";
 import styles from "./ShelfManagementMenu.module.css";
 
 export default function ShelfManagementMenu({
@@ -16,20 +17,23 @@ export default function ShelfManagementMenu({
   members,
   editing,
 }) {
-  const invite = useForm({ username: "" });
-  const rename = useForm({ name: activeSpace.name });
+  const feedback = useActionFeedback();
+  const invite = useForm({ username: "" }, ["username"]);
+  const rename = useForm({ name: activeSpace.name }, ["name"]);
   const spaceUrl = activeSpace ? `/espacios/${activeSpace.id}` : null;
-  const confirmation = useShelfActionConfirmation(spaceUrl);
   const action = (event, kind) =>
-    confirmation.open(event, {
-      action: kind,
-      spaceId: activeSpace.id,
-      spaceName: activeSpace.name,
-    });
+    feedback.confirm(
+      { action: kind, type: "space", label: activeSpace.name },
+      () =>
+        feedback.visit(
+          "delete",
+          spaceUrl + (kind === "left" ? "/pertenencia" : ""),
+          kind === "deleted" ? { confirmed: true } : {},
+        ),
+    );
 
   return (
     <>
-      <ShelfActionDialog {...confirmation.dialog} />
       <details
         name="ustwo-panels"
         className={styles.menu}

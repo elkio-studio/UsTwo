@@ -4,7 +4,14 @@ import { useId } from "react";
 import Field from "../../../components/Field/Field";
 import styles from "./PlaceForm.module.css";
 
-export default function PlaceForm({ form, lists, onSave, editing, onCancel, nameRef }) {
+export default function PlaceForm({
+  form,
+  lists,
+  onSave,
+  editing,
+  onCancel,
+  nameRef,
+}) {
   const { data, errors, setData } = form;
   const listId = useId();
   const update = (key) => (event) => setData(key, event.target.value);
@@ -61,6 +68,11 @@ export default function PlaceForm({ form, lists, onSave, editing, onCancel, name
             id={listId}
             required
             value={data.list_id}
+            onInvalid={(event) => {
+              event.preventDefault();
+              form.setError("list_id", event.currentTarget.validationMessage);
+              event.currentTarget.focus();
+            }}
             onChange={update("list_id")}
             aria-invalid={!!errors.list_id}
             aria-describedby={errors.list_id ? listId + "-error" : undefined}

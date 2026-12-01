@@ -1,6 +1,9 @@
 // Búsqueda en TMDB y estados de carga y error.
 
-import { useState } from "react";
+import { useActionFeedback } from "../../../../components/ActionFeedback/ActionFeedback";
+import { feedbackText, httpMessage } from "../../../../utils/feedbackMessages";
+
+import { useState, useRef, useEffect } from "react";
 import Field from "../../../../components/Field/Field";
 import CatalogResults from "../CatalogResults/CatalogResults";
 import styles from "./CatalogSearchForm.module.css";
@@ -17,13 +20,19 @@ export default function CatalogSearchForm({
   onSelect,
   onManual,
 }) {
+  const feedback = useActionFeedback();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState(null);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState("");
+  const request = useRef(null);
+  useEffect(() => () => request.current?.abort(), []);
 
   async function search(event) {
     event.preventDefault();
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
     setSearching(true);
     setSearchError("");
     setResults(null);
@@ -33,19 +42,28 @@ export default function CatalogSearchForm({
         `${moviesUrl}/catalogo?` + new URLSearchParams({ q: query }),
         {
           headers: { Accept: "application/json" },
+          signal: controller.signal,
         },
       );
       const payload = await response.json();
-      if (!response.ok)
-        throw new Error(
-          payload.errors?.catalog?.[0] ??
-            "No se ha podido consultar el catálogo.",
+      if (controller.signal.aborted) return;
+      if (!response.ok) {
+        if (payload.errors?.q?.[0]) {
+          setSearchError(payload.errors.q[0]);
+          return;
+        }
+        feedback.report(
+          response.status === 422
+            ? feedbackText.catalog
+            : httpMessage(response.status),
         );
+        return;
+      }
       setResults(payload.movies);
     } catch (error) {
-      setSearchError(error.message);
+      if (!controller.signal.aborted) feedback.report(feedbackText.catalog);
     } finally {
-      setSearching(false);
+      if (!controller.signal.aborted) setSearching(false);
     }
   }
 

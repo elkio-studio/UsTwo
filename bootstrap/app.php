@@ -38,13 +38,9 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (AuthenticationException $exception, Request $request) {
-            if ($request->isMethod('delete') && $request->header('X-Inertia')
-                && preg_match('#^espacios/\d+(?:/pertenencia|/miembros/\d+)?$#', $request->path())) {
+            $feedbackMutation = \App\Support\ActionResult::supports($request);
+            if ($feedbackMutation && $request->header('X-Inertia')) {
                 return response()->json(['message' => 'Tu sesión ha caducado. Vuelve a iniciar sesión antes de continuar.'], 401);
-            }
-            if ($request->isMethod('post') && $request->is('espacios/*/invitaciones')
-                && $request->header('X-Inertia')) {
-                return response()->json(['message' => 'Tu sesión ha caducado. Vuelve a iniciar sesión para invitar.'], 401);
             }
         });
         $exceptions->render(function (QueryException $exception, Request $request) {

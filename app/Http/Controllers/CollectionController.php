@@ -84,6 +84,7 @@ abstract class CollectionController extends Controller
         $tmdbId = $input['tmdb_id'] ?? null;
 
         if ($tmdbId && ($existing = $this->entries($space)->where('tmdb_id', $tmdbId)->first())) {
+            \App\Support\ActionResult::flash(static::SERIES ? 'series' : 'movie', 'saved', $existing->title, $space->id, 'unchanged');
             return to_route(static::ROUTE.'.show', [$space, $existing]);
         }
 
@@ -96,9 +97,10 @@ abstract class CollectionController extends Controller
                 'release_year' => 'nullable|integer|between:1000,9999',
             ]);
         $year = $metadata['release_year'] ?? null;
+        $reviewRequired = false;
 
         try {
-            return DB::transaction(function () use ($request, $space, $input, $tmdbId, $metadata, $year, $observedCandidate) {
+            $response = DB::transaction(function () use ($request, $space, $input, $tmdbId, $metadata, $year, $observedCandidate, &$reviewRequired) {
                 $sameTitle = $this->entries($space)->when($tmdbId, fn ($query) => $query->whereNull('tmdb_id'))
                     ->orderBy('id')->get(['id', 'title', 'release_year', 'watched_on'])
                     ->filter(fn ($movie) => mb_strtolower($movie->title) === mb_strtolower($metadata['title']));
@@ -133,6 +135,7 @@ abstract class CollectionController extends Controller
                 $reviewedIds = collect($input['candidate_ids'] ?? [])->map(fn ($id) => (int) $id)->sort()->values()->all();
                 if ($candidates->isNotEmpty() && (! ($input['distinct'] ?? false)
                     || $reviewedIds !== $candidates->pluck('id')->sort()->values()->all())) {
+                    $reviewRequired = true;
                     return back()->with(static::CANDIDATES.'.'.$space->id, $candidates)
                         ->withErrors(['match' => 'Confirma si corresponde a la misma ficha.']);
                 }
@@ -149,8 +152,11 @@ abstract class CollectionController extends Controller
 
                 return to_route(static::ROUTE.'.show', [$space, $movie]);
             });
+            if (! $reviewRequired) \App\Support\ActionResult::flash(static::SERIES ? 'series' : 'movie', 'saved', $metadata['title'], $space->id);
+            return $response;
         } catch (UniqueConstraintViolationException $exception) {
             if ($tmdbId && ($existing = $this->entries($space)->where('tmdb_id', $tmdbId)->first())) {
+                \App\Support\ActionResult::flash(static::SERIES ? 'series' : 'movie', 'saved', $existing->title, $space->id, 'unchanged');
                 return to_route(static::ROUTE.'.show', [$space, $existing]);
             }
 
@@ -213,6 +219,7 @@ abstract class CollectionController extends Controller
             throw ValidationException::withMessages(['save' => 'No se pudieron guardar los cambios. Inténtalo de nuevo.']);
         }
 
+        \App\Support\ActionResult::flash(static::SERIES ? 'series' : 'movie', 'updated', $movie->title, $space->id);
         return to_route(static::ROUTE.'.show', [$space, $movie]);
     }
 
@@ -238,6 +245,7 @@ abstract class CollectionController extends Controller
             throw ValidationException::withMessages(['save' => 'No se pudo guardar la valoración. Inténtalo de nuevo.']);
         }
 
+        \App\Support\ActionResult::flash('rating', 'saved', $movie->title, $space->id);
         return to_route(static::ROUTE.'.index', $space);
     }
 
@@ -248,6 +256,7 @@ abstract class CollectionController extends Controller
         $request->validate(['confirmed' => 'accepted']);
         $movie->delete();
 
+        \App\Support\ActionResult::flash(static::SERIES ? 'series' : 'movie', 'deleted', $movie->title, $space->id);
         return to_route(static::ROUTE.'.index', $space);
     }
 }

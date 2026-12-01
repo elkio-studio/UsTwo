@@ -2,6 +2,14 @@
 
 ## Foco actual
 
+US #55 (EP-05), spec 041 completada en feat/avisos-reutilizables, base dev 824e97d.
+Inicio 30/11/2026 18:18 CET; fin 01/12/2026 14:09 CET. Ángel confirma revisión
+local, móvil y teclado, incluido aviso tras borrar estantería. Auditoría PASS;
+diseño APTO por lectura. Node 34/34; PHP 108/3145, dos omisiones PostgreSQL;
+build/diff correctos. Spec/plan/tasks publicados en origin/documentation,
+commit 04e1d3c, remoto verificado y copia documental limpia.
+Commit de la #55 autorizado por Ángel; push e integración pendientes. CI a cargo de Ángel;
+conservar rama hasta integración y CI confirmados. .env intacto; local activo.
 Sin pendientes de la #54: integrada en origin/dev (e6aa816), documentación
 publicada en origin/documentation (4688510), CI verde confirmado por Ángel y
 rama feat/confirmaciones-eliminacion borrada en local y origin.

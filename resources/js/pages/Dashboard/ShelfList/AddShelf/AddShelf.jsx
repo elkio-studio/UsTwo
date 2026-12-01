@@ -1,11 +1,12 @@
 // Formulario para crear una estantería.
 
-import { useForm } from "@inertiajs/react";
+import useForm from "../../../../hooks/useFeedbackForm";
+
 import Field from "../../../../components/Field/Field";
 import styles from "./AddShelf.module.css";
 
 export default function AddShelf() {
-  const create = useForm({ name: "" });
+  const create = useForm({ name: "" }, ["name"]);
 
   return (
     <details open={create.hasErrors || undefined}>

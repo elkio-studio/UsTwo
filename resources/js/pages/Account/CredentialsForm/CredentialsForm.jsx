@@ -1,16 +1,21 @@
 // Edición de usuario y contraseña de la sesión.
 
-import { useForm, usePage } from "@inertiajs/react";
+import useForm from "../../../hooks/useFeedbackForm";
+
+import { usePage } from "@inertiajs/react";
 import Field from "../../../components/Field/Field";
 
 export default function CredentialsForm({ className }) {
   const { sessionUsername } = usePage().props;
-  const form = useForm({
-    username: sessionUsername,
-    current_password: "",
-    password: "",
-    password_confirmation: "",
-  });
+  const form = useForm(
+    {
+      username: sessionUsername,
+      current_password: "",
+      password: "",
+      password_confirmation: "",
+    },
+    ["username", "current_password", "password", "password_confirmation"],
+  );
 
   return (
     <section className={className}>
@@ -70,7 +75,6 @@ export default function CredentialsForm({ className }) {
           />
         )}
         <button disabled={form.processing}>Guardar cambios</button>
-        {form.recentlySuccessful && <p role="status">Cambios guardados.</p>}
       </form>
     </section>
   );

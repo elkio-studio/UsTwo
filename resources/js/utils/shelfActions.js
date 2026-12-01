@@ -1,40 +1,4 @@
-// Contrato efímero y mensajes de las tres acciones de estantería de #54.
-
-export function shelfActionMessage(result) {
-  if (
-    !result ||
-    typeof result.id !== "string" ||
-    !result.id ||
-    !Number.isInteger(result.spaceId) ||
-    typeof result.spaceName !== "string" ||
-    !["completed", "already_absent"].includes(result.outcome)
-  )
-    return null;
-  if (result.outcome === "already_absent")
-    return result.action === "member_removed" &&
-      Number.isInteger(result.memberId)
-      ? `Ese acceso ya no existe en «${result.spaceName}».`
-      : null;
-  if (result.action === "deleted")
-    return `Estantería «${result.spaceName}» borrada.`;
-  if (result.action === "left") return `Has salido de «${result.spaceName}».`;
-  if (
-    result.action === "member_removed" &&
-    Number.isInteger(result.memberId) &&
-    typeof result.username === "string"
-  )
-    return `Acceso de @${result.username} retirado de «${result.spaceName}».`;
-  return null;
-}
-
-export function matchesShelfAction(result, intent) {
-  return (
-    !!shelfActionMessage(result) &&
-    result.action === intent.action &&
-    result.spaceId === intent.spaceId &&
-    (intent.action !== "member_removed" || result.memberId === intent.memberId)
-  );
-}
+// Coordinación y foco de la confirmación común.
 
 // El bloqueo es síncrono: dos clics del mismo render no crean dos peticiones.
 export function createShelfActionGate() {
@@ -94,4 +58,23 @@ export function focusShelfOrigin(trigger) {
   }
   const heading = document.querySelector("main h1");
   heading?.focus();
+}
+
+export function focusNoticeReturn(modal) {
+  const destination = modal
+    ? ([
+        ...modal.querySelectorAll(
+          "button:not(:disabled), input:not(:disabled), select:not(:disabled)",
+        ),
+      ].find(
+        (node) =>
+          !node.closest("[data-ustwo-notice]") && node.getClientRects().length,
+      ) ?? modal)
+    : document.querySelector("main h1");
+  if (destination === modal && modal) modal.tabIndex = -1;
+  destination?.focus();
+  if (modal && document.activeElement !== destination) {
+    modal.tabIndex = -1;
+    modal.focus();
+  }
 }

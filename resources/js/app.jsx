@@ -2,6 +2,9 @@
 
 import { createInertiaApp, router } from "@inertiajs/react";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
+import { createElement } from "react";
+import ActionFeedback from "./components/ActionFeedback/ActionFeedback";
+import { NoticeStackProvider } from "./components/NoticeStack/NoticeStack";
 
 const pages = {
   "Account/Account": () =>
@@ -42,6 +45,21 @@ router.on("navigate", ({ detail: { page, type } }) => {
   }
 });
 
+const feedbackPages = new Map();
 createInertiaApp({
-  resolve: (name) => resolvePageComponent(name, pages),
+  resolve: async (name) => {
+    const module = await resolvePageComponent(name, pages);
+    if (name === "Login/Login") return module;
+    if (!feedbackPages.has(name)) {
+      const Page = module.default;
+      feedbackPages.set(name, (props) =>
+        createElement(
+          NoticeStackProvider,
+          null,
+          createElement(ActionFeedback, null, createElement(Page, props)),
+        ),
+      );
+    }
+    return feedbackPages.get(name);
+  },
 });

@@ -23,23 +23,23 @@ class SharedSpacesTest extends TestCase
         $space->members()->attach($member);
         $url = '/espacios/'.$space->id;
         $this->actingAs($member)->delete($url, ['confirmed' => true])->assertForbidden()
-            ->assertInertiaFlashMissing('shelfActionResult');
+            ->assertInertiaFlashMissing('actionResult');
         $this->actingAs($stranger)->delete($url, ['confirmed' => true])->assertNotFound()
-            ->assertInertiaFlashMissing('shelfActionResult');
+            ->assertInertiaFlashMissing('actionResult');
         $this->actingAs($owner)->delete($url)->assertSessionHasErrors('confirmed')
-            ->assertInertiaFlashMissing('shelfActionResult');
+            ->assertInertiaFlashMissing('actionResult');
         $this->assertDatabaseHas('spaces', ['id' => $space->id]);
         $this->delete($url, ['confirmed' => true])->assertRedirect('/')
-            ->assertInertiaFlash('shelfActionResult.action', 'deleted')
-            ->assertInertiaFlash('shelfActionResult.spaceId', $space->id)
-            ->assertInertiaFlash('shelfActionResult.spaceName', 'Casa')
-            ->assertInertiaFlash('shelfActionResult.outcome', 'completed');
+            ->assertInertiaFlash('actionResult.action', 'deleted')
+            ->assertInertiaFlash('actionResult.scope.spaceId', $space->id)
+            ->assertInertiaFlash('actionResult.label', 'Casa')
+            ->assertInertiaFlash('actionResult.outcome', 'completed');
         $this->assertDatabaseMissing('spaces', ['id' => $space->id]);
         $this->assertDatabaseMissing('space_user', ['space_id' => $space->id]);
-        $this->get('/')->assertInertia(fn (Assert $page) => $page->hasFlash('shelfActionResult.id'));
-        $this->get('/')->assertInertia(fn (Assert $page) => $page->missingFlash('shelfActionResult'));
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->hasFlash('actionResult.id'));
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->missingFlash('actionResult'));
         $this->delete($url, ['confirmed' => true])->assertNotFound()
-            ->assertInertiaFlashMissing('shelfActionResult');
+            ->assertInertiaFlashMissing('actionResult');
     }
 
     public function test_leaving_preserves_content_and_existing_destinations_and_permissions(): void
@@ -50,18 +50,18 @@ class SharedSpacesTest extends TestCase
         $space = $this->space($owner, 'Casa');
         $space->members()->attach($member);
         $url = '/espacios/'.$space->id.'/pertenencia';
-        $this->actingAs($owner)->delete($url)->assertForbidden()->assertInertiaFlashMissing('shelfActionResult');
+        $this->actingAs($owner)->delete($url)->assertForbidden()->assertInertiaFlashMissing('actionResult');
         $this->actingAs($member)->withSession(['active_space' => $space->id])->delete($url)
             ->assertRedirect('/')->assertSessionMissing('active_space')
-            ->assertInertiaFlash('shelfActionResult.action', 'left');
+            ->assertInertiaFlash('actionResult.action', 'left');
         $this->assertDatabaseHas('spaces', ['id' => $space->id]);
         $this->assertDatabaseHas('space_user', ['space_id' => $space->id, 'user_id' => $owner->id]);
         $this->assertDatabaseMissing('space_user', ['space_id' => $space->id, 'user_id' => $member->id]);
         $this->get('/');
-        $this->delete($url)->assertNotFound()->assertInertiaFlashMissing('shelfActionResult');
+        $this->delete($url)->assertNotFound()->assertInertiaFlashMissing('actionResult');
         $space->members()->attach($member);
         $this->delete($url, ['from_account' => true])->assertRedirect('/mi/cuenta')
-            ->assertInertiaFlash('shelfActionResult.spaceName', 'Casa');
+            ->assertInertiaFlash('actionResult.label', 'Casa');
     }
 
     public function test_removing_access_reports_absence_without_disclosing_unrelated_users(): void
@@ -73,18 +73,17 @@ class SharedSpacesTest extends TestCase
         $space = $this->space($owner, 'Casa');
         $space->members()->attach($member);
         $url = '/espacios/'.$space->id.'/miembros/';
-        $this->actingAs($member)->delete($url.$stranger->id)->assertForbidden()->assertInertiaFlashMissing('shelfActionResult');
-        $this->actingAs($owner)->delete($url.$owner->id)->assertForbidden()->assertInertiaFlashMissing('shelfActionResult');
+        $this->actingAs($member)->delete($url.$stranger->id)->assertForbidden()->assertInertiaFlashMissing('actionResult');
+        $this->actingAs($owner)->delete($url.$owner->id)->assertForbidden()->assertInertiaFlashMissing('actionResult');
         $this->delete($url.$member->id)->assertRedirect('/casa')
-            ->assertInertiaFlash('shelfActionResult.username', 'member')
-            ->assertInertiaFlash('shelfActionResult.memberId', $member->id)
-            ->assertInertiaFlash('shelfActionResult.outcome', 'completed');
+            ->assertInertiaFlash('actionResult.label', 'member')
+                        ->assertInertiaFlash('actionResult.outcome', 'completed');
         $this->get('/casa');
-        $this->delete($url.$member->id)->assertInertiaFlash('shelfActionResult.outcome', 'already_absent')
-            ->assertInertiaFlash('shelfActionResult.username', null);
+        $this->delete($url.$member->id)->assertInertiaFlash('actionResult.outcome', 'already_absent')
+            ->assertInertiaFlash('actionResult.label', 'Casa');
         $this->get('/casa');
-        $this->delete($url.$stranger->id)->assertInertiaFlash('shelfActionResult.outcome', 'already_absent')
-            ->assertInertiaFlash('shelfActionResult.username', null);
+        $this->delete($url.$stranger->id)->assertInertiaFlash('actionResult.outcome', 'already_absent')
+            ->assertInertiaFlash('actionResult.label', 'Casa');
         $this->assertDatabaseHas('spaces', ['id' => $space->id]);
         $this->assertDatabaseHas('space_user', ['space_id' => $space->id, 'user_id' => $owner->id]);
     }
@@ -95,9 +94,10 @@ class SharedSpacesTest extends TestCase
         foreach (['/espacios/1', '/espacios/1/pertenencia', '/espacios/1/miembros/2'] as $url) {
             $this->withHeader('X-Inertia', 'true')->delete($url)->assertUnauthorized()
                 ->assertJsonPath('message', 'Tu sesión ha caducado. Vuelve a iniciar sesión antes de continuar.')
-                ->assertInertiaFlashMissing('shelfActionResult');
+                ->assertInertiaFlashMissing('actionResult');
         }
-        $this->delete('/espacios/1/invitaciones/2')->assertRedirect('/acceso');
+        $this->delete('/espacios/1/invitaciones/2')->assertUnauthorized();
+        $this->get('/mi/cuenta')->assertRedirect('/acceso');
     }
 
     public function test_invitation_results_distinguish_creation_and_pending_without_duplicates(): void
@@ -108,31 +108,32 @@ class SharedSpacesTest extends TestCase
         $space = $this->space($owner, 'Casa');
         $url = '/espacios/'.$space->id.'/invitaciones';
         $this->actingAs($owner)->from('/casa')->post($url, ['username' => 'GUEST'])
-            ->assertRedirect('/casa')->assertInertiaFlash('invitationResult', [
-                'spaceId' => $space->id, 'username' => $guest->username, 'outcome' => 'created',
-            ]);
+            ->assertRedirect('/casa')->assertInertiaFlash('actionResult.action', 'sent')
+            ->assertInertiaFlash('actionResult.label', $guest->username)
+            ->assertInertiaFlash('actionResult.scope.spaceId', $space->id)
+            ->assertInertiaFlash('actionResult.outcome', 'completed');
         $this->get('/casa')->assertInertia(fn (Assert $page) => $page
             ->has('outgoing', 1));
         $first = SpaceInvitation::sole()->id;
         $this->from('/casa')->post($url, ['username' => 'guest'])
-            ->assertInertiaFlash('invitationResult.outcome', 'already_pending');
+            ->assertInertiaFlash('actionResult.outcome', 'already_pending');
         $this->assertDatabaseCount('space_invitations', 1);
         $this->assertSame($first, SpaceInvitation::sole()->id);
         $this->get('/casa');
-        $this->get('/casa')->assertInertia(fn (Assert $page) => $page->missingFlash('invitationResult'));
+        $this->get('/casa')->assertInertia(fn (Assert $page) => $page->missingFlash('actionResult'));
         $this->post($url, ['username' => 'missing'])->assertSessionHasErrors('username')
-            ->assertInertiaFlashMissing('invitationResult');
+            ->assertInertiaFlashMissing('actionResult');
         $this->post($url, ['username' => 'owner'])->assertSessionHasErrors('username')
-            ->assertInertiaFlashMissing('invitationResult');
+            ->assertInertiaFlashMissing('actionResult');
         $this->actingAs($guest)->post($url, ['username' => 'owner'])->assertNotFound()
-            ->assertInertiaFlashMissing('invitationResult');
+            ->assertInertiaFlashMissing('actionResult');
         $space->members()->attach($guest);
         $this->post($url, ['username' => 'owner'])->assertForbidden()
-            ->assertInertiaFlashMissing('invitationResult');
+            ->assertInertiaFlashMissing('actionResult');
         $this->post('/salir');
         $this->withHeader('X-Inertia', 'true')->post($url, ['username' => 'guest'])
-            ->assertUnauthorized()->assertJsonPath('message', 'Tu sesión ha caducado. Vuelve a iniciar sesión para invitar.')
-            ->assertInertiaFlashMissing('invitationResult');
+            ->assertUnauthorized()->assertJsonPath('message', 'Tu sesión ha caducado. Vuelve a iniciar sesión antes de continuar.')
+            ->assertInertiaFlashMissing('actionResult');
     }
 
     public function test_registration_starts_a_session_without_granting_membership(): void

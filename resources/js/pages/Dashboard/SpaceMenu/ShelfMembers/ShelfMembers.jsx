@@ -1,15 +1,12 @@
 // Miembros de la estantería e invitaciones enviadas.
 
-import { router } from "@inertiajs/react";
-import useShelfActionConfirmation from "../../../../hooks/useShelfActionConfirmation";
-import ShelfActionDialog from "../../../../components/ShelfActionDialog/ShelfActionDialog";
+import { useActionFeedback } from "../../../../components/ActionFeedback/ActionFeedback";
 
 export default function ShelfMembers({ spaceUrl, space, members, outgoing }) {
-  const confirmation = useShelfActionConfirmation(spaceUrl);
+  const feedback = useActionFeedback();
 
   return (
     <>
-      <ShelfActionDialog {...confirmation.dialog} />
       <h3>Miembros</h3>
       {members.length > 0 ? (
         <ul aria-label="Miembros de la estantería">
@@ -19,13 +16,21 @@ export default function ShelfMembers({ spaceUrl, space, members, outgoing }) {
               <button
                 type="button"
                 onClick={(event) =>
-                  confirmation.open(event, {
-                    action: "member_removed",
-                    spaceId: space.id,
-                    spaceName: space.name,
-                    memberId: id,
-                    username,
-                  })
+                  feedback.confirm(
+                    {
+                      action: "member_removed",
+                      type: "member",
+                      label: `@${username}`,
+                      spaceName: space.name,
+                    },
+                    () =>
+                      feedback.visit(
+                        "delete",
+                        `${spaceUrl}/miembros/${id}`,
+                        {},
+                        { preserveScroll: true },
+                      ),
+                  )
                 }
               >
                 Retirar acceso
@@ -46,7 +51,21 @@ export default function ShelfMembers({ spaceUrl, space, members, outgoing }) {
                 <button
                   type="button"
                   onClick={() =>
-                    router.delete(`${spaceUrl}/invitaciones/${id}`)
+                    feedback.confirm(
+                      {
+                        action: "withdrawn",
+                        type: "invitation",
+                        label: `@${username}`,
+                        spaceName: space.name,
+                      },
+                      () =>
+                        feedback.visit(
+                          "delete",
+                          `${spaceUrl}/invitaciones/${id}`,
+                          {},
+                          { preserveScroll: true },
+                        ),
+                    )
                   }
                 >
                   Retirar

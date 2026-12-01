@@ -15,6 +15,18 @@
 .dialog::backdrop {
   background: rgb(0 0 0 / 55%);
 }
+.dialog[data-tone="success"] {
+  border-color: var(--color-notice-success-border);
+  background: var(--color-notice-success-surface);
+  color: var(--color-notice-success-text);
+}
+.dialog[data-tone="success"] .actions button:last-child {
+  background: var(--color-notice-success-text);
+  color: var(--color-notice-success-surface);
+}
+.dialog[data-tone="success"] .actions button:focus-visible {
+  outline-color: var(--color-notice-success-text);
+}
 .dialog h2 {
   margin: 0 0 16px;
   font: 600 24px/1.3 var(--font-body);

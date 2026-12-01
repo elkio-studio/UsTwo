@@ -1,16 +1,15 @@
 // Estanterías de la cuenta, roles y acciones de pertenencia.
 
+import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
+
 import { Link } from "@inertiajs/react";
-import useShelfActionConfirmation from "../../../hooks/useShelfActionConfirmation";
-import ShelfActionDialog from "../../../components/ShelfActionDialog/ShelfActionDialog";
 import styles from "./AccountShelves.module.css";
 
 export default function AccountShelves({ spaces, className }) {
-  const confirmation = useShelfActionConfirmation("account-shelves");
+  const feedback = useActionFeedback();
 
   return (
     <section className={className}>
-      <ShelfActionDialog {...confirmation.dialog} />
       <h2>Tus estanterías</h2>
       {spaces.length === 0 ? (
         <p>Todavía no perteneces a ninguna estantería.</p>
@@ -28,12 +27,16 @@ export default function AccountShelves({ spaces, className }) {
                   <button
                     type="button"
                     onClick={(event) =>
-                      confirmation.open(event, {
-                        action: "left",
-                        spaceId: id,
-                        spaceName: name,
-                        fromAccount: true,
-                      })
+                      feedback.confirm(
+                        { action: "left", type: "space", label: name },
+                        () =>
+                          feedback.visit(
+                            "delete",
+                            `/espacios/${id}/pertenencia`,
+                            { from_account: true },
+                            { preserveScroll: true },
+                          ),
+                      )
                     }
                   >
                     Salir de la estantería

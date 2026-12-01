@@ -9,7 +9,6 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
@@ -55,6 +54,7 @@ class SpaceController extends Controller
             return $space;
         }, 3), 0, fn ($error) => $error instanceof UniqueConstraintViolationException);
 
+        \App\Support\ActionResult::flash('space', 'created', $space->name, $space->id, 'completed');
         return $this->select($request, $space);
     }
 
@@ -87,6 +87,7 @@ class SpaceController extends Controller
             }, 0, fn ($error) => $error instanceof UniqueConstraintViolationException);
         }
 
+        \App\Support\ActionResult::flash('space', 'updated', $space->name, $space->id, 'completed');
         return to_route('spaces.show', $space->slug);
     }
 
@@ -129,6 +130,7 @@ class SpaceController extends Controller
             $locked->forceFill([$column => $slot])->save();
         }, 3);
 
+        \App\Support\ActionResult::flash('drawer', 'placed', ['movie_slot' => 'Películas', 'series_slot' => 'Series', 'places_slot' => 'Sitios', 'reading_slot' => 'Lecturas', 'wish_slot' => 'Deseos'][$column], $space->id, 'completed');
         return to_route('spaces.show', $space->slug);
     }
 
@@ -171,6 +173,7 @@ class SpaceController extends Controller
         } catch (QueryException) {
             throw ValidationException::withMessages(['movement' => 'No se pudo mover el cajón. Las posiciones anteriores se conservan.']);
         }
+        \App\Support\ActionResult::flash('drawer', 'moved', $data['drawer'], $space->id, 'completed');
         return to_route('spaces.show', $space->slug);
     }
 
@@ -212,13 +215,8 @@ class SpaceController extends Controller
 
     private function flashShelfAction(Space $space, string $action, array $details = []): void
     {
-        Inertia::flash('shelfActionResult', array_merge([
-            'id' => (string) Str::uuid(),
-            'action' => $action,
-            'spaceId' => $space->id,
-            'spaceName' => $space->name,
-            'outcome' => 'completed',
-        ], $details));
+        \App\Support\ActionResult::flash($action === 'member_removed' ? 'member' : 'space', $action,
+            $details['username'] ?? $space->name, $space->id, $details['outcome'] ?? 'completed', $details['memberId'] ?? $space->id);
     }
 
     public function invite(Request $request, Space $space)
@@ -237,11 +235,7 @@ class SpaceController extends Controller
             return $lockedSpace->invitations()->firstOrCreate(['user_id' => $recipient->id], ['status' => 'pending']);
         }, 3);
 
-        Inertia::flash('invitationResult', [
-            'spaceId' => $space->id,
-            'username' => $recipient->username,
-            'outcome' => $invitation->wasRecentlyCreated ? 'created' : 'already_pending',
-        ]);
+        \App\Support\ActionResult::flash('invitation', 'sent', $recipient->username, $space->id, $invitation->wasRecentlyCreated ? 'completed' : 'already_pending');
 
         return back();
     }
@@ -249,8 +243,10 @@ class SpaceController extends Controller
     public function withdraw(Request $request, Space $space, SpaceInvitation $invitation)
     {
         abort_unless($space->owner_id === $request->user()->id, 403);
-        $space->invitations()->whereKey($invitation->id)->where('status', 'pending')->update(['status' => 'withdrawn']);
+        $pending = $space->invitations()->with('recipient:id,username')->whereKey($invitation->id)->firstOrFail();
+        $changed = $space->invitations()->whereKey($invitation->id)->where('status', 'pending')->update(['status' => 'withdrawn']);
 
+        \App\Support\ActionResult::flash('invitation', 'withdrawn', $pending->recipient->username, $space->id, $changed ? 'completed' : 'already_absent');
         return back();
     }
 
@@ -281,6 +277,7 @@ class SpaceController extends Controller
             throw ValidationException::withMessages(['invitation' => 'Esta invitación ya no está disponible.']);
         }
 
+        \App\Support\ActionResult::flash('invitation', $data['response'] === 'accepted' ? 'accepted' : 'rejected', $pending->space?->name, $pending->space_id);
         return back();
     }
 }

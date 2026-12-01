@@ -13,6 +13,7 @@ import {
 } from "react";
 import { updateNoticeSource } from "../../utils/noticeStack";
 import styles from "./NoticeStack.module.css";
+import { feedbackText } from "../../utils/feedbackMessages";
 
 const NoticeSources = createContext(null);
 
@@ -105,8 +106,8 @@ function NoticeCard({ notice, stack, onClose }) {
       <p>{notice.message}</p>
       <button
         type="button"
-        aria-label="Cerrar notificación"
-        title="Cerrar notificación"
+        aria-label={feedbackText.close}
+        title={feedbackText.close}
         onClick={(event) => onClose(event, notice.id)}
       >
         <svg

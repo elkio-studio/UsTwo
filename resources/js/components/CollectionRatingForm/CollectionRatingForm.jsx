@@ -1,13 +1,22 @@
 // Edición de la valoración personal.
 
-import { useForm } from "@inertiajs/react";
+import useForm from "../../hooks/useFeedbackForm";
+
 import Field from "../Field/Field";
 
-export default function CollectionRatingForm({ ownRating, url, className, readOnly = false }) {
-  const rating = useForm({
-    score: ownRating?.score ?? "",
-    note: ownRating?.note ?? "",
-  });
+export default function CollectionRatingForm({
+  ownRating,
+  url,
+  className,
+  readOnly = false,
+}) {
+  const rating = useForm(
+    {
+      score: ownRating?.score ?? "",
+      note: ownRating?.note ?? "",
+    },
+    ["score", "note"],
+  );
 
   return (
     <details className={className} open={rating.hasErrors || undefined}>
@@ -15,7 +24,8 @@ export default function CollectionRatingForm({ ownRating, url, className, readOn
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          if (!readOnly) rating.put(url + "/valoracion", { preserveScroll: "errors" });
+          if (!readOnly)
+            rating.put(url + "/valoracion", { preserveScroll: "errors" });
         }}
       >
         <Field
@@ -38,8 +48,9 @@ export default function CollectionRatingForm({ ownRating, url, className, readOn
           onChange={(event) => rating.setData("note", event.target.value)}
           error={rating.errors.note}
         />
-        {rating.errors.save && <p role="alert">{rating.errors.save}</p>}
-        <button disabled={readOnly || rating.processing}>Guardar mi valoración</button>
+        <button disabled={readOnly || rating.processing}>
+          Guardar mi valoración
+        </button>
       </form>
     </details>
   );

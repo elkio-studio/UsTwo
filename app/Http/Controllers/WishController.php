@@ -60,6 +60,7 @@ class WishController extends Controller
         } catch (QueryException) {
             throw ValidationException::withMessages(['save' => 'No se pudo guardar el deseo. Conservamos los datos para que puedas reintentarlo.']);
         }
+        \App\Support\ActionResult::flash('wish', 'created', $data['title'], $space->id, 'completed');
         return to_route('wishes.index', ['space' => $space->id, 'list' => $data['list_id']]);
     }
 
@@ -96,12 +97,13 @@ class WishController extends Controller
             throw ValidationException::withMessages(['save' => 'No se pudo guardar el deseo. Conservamos los datos para que puedas reintentarlo.']);
         }
 
+        \App\Support\ActionResult::flash('wish', 'updated', $data['title'], $space->id, 'completed');
         return to_route('wishes.index', ['space' => $space->id, 'list' => $data['list_id']]);
     }
 
     public function destroy(Request $request, Space $space, int $wish)
     {
-        $this->wishesIn($space)->findOrFail($wish);
+        $entry = $this->wishesIn($space)->findOrFail($wish);
         $request->validate(['confirmed' => 'required|accepted']);
         try {
             $listId = DB::transaction(function () use ($request, $space, $wish) {
@@ -116,6 +118,7 @@ class WishController extends Controller
             throw ValidationException::withMessages(['delete' => 'No se pudo eliminar el deseo. Sigue guardado; puedes reintentarlo.']);
         }
 
+        \App\Support\ActionResult::flash('wish', 'deleted', $entry->title, $space->id, 'completed');
         return to_route('wishes.index', ['space' => $space->id, 'list' => $listId]);
     }
 

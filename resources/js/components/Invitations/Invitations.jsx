@@ -1,10 +1,13 @@
 // Bandeja persistente de invitaciones del usuario autenticado.
 
-import { router, usePage } from "@inertiajs/react";
+import { useActionFeedback } from "../../components/ActionFeedback/ActionFeedback";
+
+import { usePage } from "@inertiajs/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./Invitations.module.css";
 
 export default function Invitations() {
+  const feedback = useActionFeedback();
   const { invitations = [], errors } = usePage().props;
   const [position, setPosition] = useState({ side: "left", height: 1 });
   const [floating, setFloating] = useState(null);
@@ -23,7 +26,9 @@ export default function Invitations() {
     const to = tray.current.getBoundingClientRect();
     slide.current = tray.current.animate(
       [
-        { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` },
+        {
+          transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`,
+        },
         { transform: "translate(0, 0)" },
       ],
       { duration: 160, easing: "ease-out" },
@@ -41,9 +46,10 @@ export default function Invitations() {
       y: event.clientY,
       offset: event.clientY - bounds.top,
       offsetX: event.clientX - bounds.left,
-      inset: bounds.left < window.innerWidth / 2
-        ? bounds.left
-        : window.innerWidth - bounds.right,
+      inset:
+        bounds.left < window.innerWidth / 2
+          ? bounds.left
+          : window.innerWidth - bounds.right,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
@@ -51,8 +57,11 @@ export default function Invitations() {
   function moveDrag(event) {
     const start = drag.current;
     if (start?.id !== event.pointerId) return;
-    if (!suppressClick.current &&
-      Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) return;
+    if (
+      !suppressClick.current &&
+      Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6
+    )
+      return;
 
     suppressClick.current = true;
     tray.current.open = false;
@@ -66,27 +75,58 @@ export default function Invitations() {
     const start = drag.current;
     if (start?.id !== event.pointerId || !suppressClick.current) return;
     releasePoint.current = tray.current.getBoundingClientRect();
-    const travel = window.innerHeight - event.currentTarget.offsetHeight - start.inset * 2;
-    const height = Math.min(1, Math.max(0,
-      (event.clientY - start.offset - start.inset) / Math.max(1, travel),
-    ));
-    setPosition({ side: event.clientX < window.innerWidth / 2 ? "left" : "right", height });
+    const travel =
+      window.innerHeight - event.currentTarget.offsetHeight - start.inset * 2;
+    const height = Math.min(
+      1,
+      Math.max(
+        0,
+        (event.clientY - start.offset - start.inset) / Math.max(1, travel),
+      ),
+    );
+    setPosition({
+      side: event.clientX < window.innerWidth / 2 ? "left" : "right",
+      height,
+    });
     setFloating(null);
   }
 
   function moveWithKeyboard(event) {
     const { key } = event;
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(key)) return;
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(key))
+      return;
     event.preventDefault();
     setPosition(({ side, height }) => ({
-      side: key === "ArrowLeft" ? "left" : key === "ArrowRight" ? "right" : side,
-      height: key === "ArrowUp" ? Math.max(0, height - 0.1)
-        : key === "ArrowDown" ? Math.min(1, height + 0.1) : height,
+      side:
+        key === "ArrowLeft" ? "left" : key === "ArrowRight" ? "right" : side,
+      height:
+        key === "ArrowUp"
+          ? Math.max(0, height - 0.1)
+          : key === "ArrowDown"
+            ? Math.min(1, height + 0.1)
+            : height,
     }));
   }
 
   function respond(id, response) {
-    router.patch(`/invitaciones/${id}`, { response }, { preserveScroll: true });
+    const action = () =>
+      feedback.visit(
+        "patch",
+        `/invitaciones/${id}`,
+        { response },
+        { preserveScroll: true },
+      );
+    if (response === "rejected")
+      feedback.confirm(
+        {
+          action: "rejected",
+          type: "invitation",
+          label:
+            invitations.find((item) => item.id === id)?.space || "invitación",
+        },
+        action,
+      );
+    else action();
   }
 
   return (
@@ -98,7 +138,11 @@ export default function Invitations() {
       data-panel-direction={position.height < 0.5 ? "down" : "up"}
       style={{
         "--invitation-height": position.height,
-        ...(floating && { left: floating.left, top: floating.top, right: "auto" }),
+        ...(floating && {
+          left: floating.left,
+          top: floating.top,
+          right: "auto",
+        }),
       }}
     >
       <summary

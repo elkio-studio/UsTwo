@@ -1,8 +1,10 @@
 // Página para añadir una película desde el catálogo o de forma manual.
 
+import useForm from "../../../hooks/useFeedbackForm";
+
 import collectionUrl from "../../../utils/collectionUrl";
 import { useState } from "react";
-import { useForm } from "@inertiajs/react";
+
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
 import CatalogSearchForm from "../CatalogSearch/CatalogSearchForm/CatalogSearchForm";
 import CollectionEntryEditor from "../MovieEditor/CollectionEntryEditor/CollectionEntryEditor";
@@ -15,8 +17,11 @@ export default function AddCollectionEntry({
 }) {
   const [manual, setManual] = useState(false);
   const [selected, setSelected] = useState(null);
-  const form = useForm({ title: "", release_year: "", watched_on: "" });
-  const matches = form.errors.match ? candidates : [];
+  const form = useForm(
+    { title: "", release_year: "", watched_on: "" },
+    manual ? ["title", "release_year", "watched_on"] : [],
+  );
+  const matches = form.businessErrors.match ? candidates : [];
 
   const item = series ? "serie" : "película";
   const moviesUrl = collectionUrl(spaceId, series);
@@ -28,7 +33,7 @@ export default function AddCollectionEntry({
       watched_on: manual ? data.watched_on : null,
       ...extra,
     }));
-    form.post(moviesUrl, { preserveScroll: true, replace: true });
+    return form.post(moviesUrl, { preserveScroll: true, replace: true });
   }
 
   return (

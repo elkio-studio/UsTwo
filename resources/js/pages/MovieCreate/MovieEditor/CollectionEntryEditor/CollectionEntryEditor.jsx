@@ -58,11 +58,6 @@ export default function CollectionEntryEditor({
           />
         </>
       )}
-      {(form.errors.catalog || form.errors.save || form.errors.match) && (
-        <p role="alert">
-          {form.errors.catalog || form.errors.save || form.errors.match}
-        </p>
-      )}
       {matches.length > 0 ? (
         <MovieMatches
           {...{ matches, item, manual }}

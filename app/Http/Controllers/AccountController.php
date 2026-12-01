@@ -54,6 +54,7 @@ class AccountController extends Controller
             $request->session()->regenerate(true);
         }
 
+        \App\Support\ActionResult::flash('account', 'updated', null, null, 'completed');
         return to_route('account.show');
     }
 }

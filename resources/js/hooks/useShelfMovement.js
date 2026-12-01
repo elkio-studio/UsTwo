@@ -1,7 +1,8 @@
+import { useActionFeedback } from "../components/ActionFeedback/ActionFeedback";
+import { feedbackText } from "../utils/feedbackMessages";
 // Coordinación única del estado y guardado del movimiento de cajones.
 
 import { useEffect, useRef, useState } from "react";
-import { router } from "@inertiajs/react";
 import { positionsFor, slotAt } from "../utils/shelfMovement";
 
 import useShelfGhost from "./useShelfGhost";
@@ -9,6 +10,7 @@ import useShelfPointer from "./useShelfPointer";
 import useShelfKeyboard from "./useShelfKeyboard";
 
 export default function useShelfMovement(activeSpace, drawers, blocked) {
+  const feedback = useActionFeedback();
   const root = useRef(null);
   const current = useRef(null);
   const pending = useRef(null);
@@ -110,7 +112,8 @@ export default function useShelfMovement(activeSpace, drawers, blocked) {
     clearPending();
     update({ ...state, target, mode: "saving" });
     setMessage("Guardando posiciones…");
-    router.put(
+    feedback.visit(
+      "put",
       `/espacios/${latest.current.activeSpace.id}/cajones/mover`,
       {
         drawer: state.path,
@@ -121,31 +124,26 @@ export default function useShelfMovement(activeSpace, drawers, blocked) {
         preserveScroll: true,
         onSuccess: () => {
           update(null);
-          setMessage("Posiciones guardadas.");
+          setMessage("");
           focusDrawer(state.path);
         },
         onError: (errors) => {
           update(null);
-          setError(
-            errors.movement ??
-              Object.values(errors)[0] ??
-              "No se pudo mover el cajón.",
-          );
-          router.reload({
+          setError("");
+          feedback.review({
             only: ["activeSpace"],
             onFinish: () => focusDrawer(state.path),
           });
+          return true;
         },
         onCancel: () => {
           update(null);
-          setError("No se completó el movimiento. Revisa la distribución.");
+          feedback.report(feedbackText.uncertain);
         },
         onFinish: () => {
           if (current.current?.mode === "saving") {
             update(null);
-            setError(
-              "No se pudo confirmar el guardado. Recarga antes de reintentar.",
-            );
+            focusDrawer(state.path);
           }
         },
       },
