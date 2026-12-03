@@ -1,5 +1,6 @@
 // Confirmación de coincidencias antes de guardar o vincular.
 
+import ActionButton from "../../../../components/ActionButton/ActionButton";
 import { useActionFeedback } from "../../../../components/ActionFeedback/ActionFeedback";
 
 import styles from "./MovieMatches.module.css";
@@ -17,7 +18,7 @@ export default function MovieMatches({
     <fieldset className={styles.candidates}>
       <legend>¿Es la misma {item}?</legend>
       {matches.map((movie) => (
-        <button
+        <ActionButton
           key={movie.id}
           type="button"
           disabled={processing}
@@ -35,9 +36,9 @@ export default function MovieMatches({
           {manual ? "Abrir" : "Vincular con"} {movie.title} ·{" "}
           {movie.release_year ?? "Año desconocido"} · vista el{" "}
           {movie.watched_on}
-        </button>
+        </ActionButton>
       ))}
-      <button
+      <ActionButton
         disabled={processing}
         type="button"
         onClick={() =>
@@ -56,11 +57,11 @@ export default function MovieMatches({
         }
       >
         Ninguna corresponde, guardar otra
-      </button>
+      </ActionButton>
       {!manual && (
-        <button disabled={processing} type="button" onClick={onBack}>
+        <ActionButton disabled={processing} type="button" onClick={onBack}>
           Volver a los resultados
-        </button>
+        </ActionButton>
       )}
     </fieldset>
   );

@@ -7,17 +7,40 @@ import CollectionGrid from "../../../components/CollectionGrid/CollectionGrid";
 import CollectionCard from "../../../components/CollectionCard/CollectionCard";
 import ReadingCover from "../ReadingCover/ReadingCover";
 import "../../../../css/global.css";
+import ActionLink from "../../../components/ActionLink/ActionLink";
+import CollectionEmptyState from "../../../components/CollectionEmptyState/CollectionEmptyState";
 import styles from "./ReadingsView.module.css";
 
 const tabs = [
-  { category: "books", title: "Libros", empty: "Todavía no hay libros en esta estantería." },
-  { category: "manga", title: "Manga", empty: "Todavía no hay manga en esta estantería." },
-  { category: "comics", title: "Cómics", empty: "Todavía no hay cómics en esta estantería." },
+  {
+    category: "books",
+    title: "Libros",
+    empty: "Todavía no hay libros en esta estantería.",
+  },
+  {
+    category: "manga",
+    title: "Manga",
+    empty: "Todavía no hay manga en esta estantería.",
+  },
+  {
+    category: "comics",
+    title: "Cómics",
+    empty: "Todavía no hay cómics en esta estantería.",
+  },
 ];
 
-export default function ReadingsView({ spaceId, spaceSlug, readings, people, activeCategory }) {
+export default function ReadingsView({
+  spaceId,
+  spaceSlug,
+  readings,
+  people,
+  activeCategory,
+}) {
   const [active, setActive] = useRemember(
-    Math.max(0, tabs.findIndex((tab) => tab.category === activeCategory)),
+    Math.max(
+      0,
+      tabs.findIndex((tab) => tab.category === activeCategory),
+    ),
     `Readings:${spaceId}`,
   );
   const url = `/espacios/${spaceId}/lecturas`;
@@ -65,9 +88,12 @@ export default function ReadingsView({ spaceId, spaceSlug, readings, people, act
         ))}
       </div>
       {tabs.map(({ category, title, empty }, index) => {
-        const entries = readings.filter((reading) => reading.category === category);
+        const entries = readings.filter(
+          (reading) => reading.category === category,
+        );
         return (
           <section
+            className={styles.panel}
             key={category}
             role="tabpanel"
             id={`${id}-panel-${index}`}
@@ -75,9 +101,15 @@ export default function ReadingsView({ spaceId, spaceSlug, readings, people, act
             tabIndex={0}
             hidden={active !== index}
           >
-            <Link className={styles.add} href={`${url}/nueva/${category}`}>
-              {{ books: "Añadir libro", manga: "Añadir manga", comics: "Añadir cómic" }[category]}
-            </Link>
+            <ActionLink tone="primary" href={`${url}/nueva/${category}`}>
+              {
+                {
+                  books: "Añadir libro",
+                  manga: "Añadir manga",
+                  comics: "Añadir cómic",
+                }[category]
+              }
+            </ActionLink>
             {entries.length ? (
               <CollectionGrid>
                 {entries.map((reading) => (
@@ -85,13 +117,20 @@ export default function ReadingsView({ spaceId, spaceSlug, readings, people, act
                     key={reading.id}
                     title={reading.title}
                     href={`${url}/${reading.id}`}
-                    poster={<ReadingCover title={reading.title} url={reading.cover_url} />}
+                    poster={
+                      <ReadingCover
+                        title={reading.title}
+                        url={reading.cover_url}
+                      />
+                    }
                     people={people}
                     ratings={reading.ratings}
                   />
                 ))}
               </CollectionGrid>
-            ) : <p className={styles.empty}>{empty}</p>}
+            ) : (
+              <CollectionEmptyState>{empty}</CollectionEmptyState>
+            )}
           </section>
         );
       })}

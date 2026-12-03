@@ -6,6 +6,8 @@ import MovieCard from "../MovieCard/MovieCard";
 import CollectionGrid from "../../../components/CollectionGrid/CollectionGrid";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
 import "../../../../css/global.css";
+import ActionLink from "../../../components/ActionLink/ActionLink";
+import CollectionEmptyState from "../../../components/CollectionEmptyState/CollectionEmptyState";
 import styles from "./WatchedCollection.module.css";
 
 export default function WatchedCollection({
@@ -29,13 +31,13 @@ export default function WatchedCollection({
       <p className={styles.intro}>
         Las {collection} que hemos visto, con nuestras propias puntuaciones.
       </p>
-      <Link className={styles.add} href={`${url}/nueva`}>
+      <ActionLink tone="primary" href={`${url}/nueva`}>
         Añadir {movies.length ? item : `la primera ${item}`}
-      </Link>
+      </ActionLink>
       {movies.length === 0 ? (
-        <p className={styles.empty}>
+        <CollectionEmptyState>
           Todavía no hay {collection} en esta colección.
-        </p>
+        </CollectionEmptyState>
       ) : (
         <CollectionGrid>
           {movies.map((movie) => (

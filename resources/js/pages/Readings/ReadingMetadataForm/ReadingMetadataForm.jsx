@@ -2,17 +2,20 @@
 
 import useForm from "../../../hooks/useFeedbackForm";
 
+import MetadataSection from "../../../components/MetadataSection/MetadataSection";
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import Field from "../../../components/Field/Field";
 
 const fields = [
-  { name: "title", label: "Título", maxLength: 255 },
+  { name: "title", label: "Título", maxLength: 50 },
   { name: "author", label: "Autoría", maxLength: 255 },
   { name: "publication_date", label: "Fecha de publicación", type: "date" },
   {
     name: "description",
     label: "Descripción",
     multiline: true,
-    maxLength: 20000,
+    showCount: true,
+    maxLength: 500,
   },
 ];
 
@@ -34,12 +37,7 @@ export default function ReadingMetadataForm({
   );
 
   return (
-    <details className={className} open={form.hasErrors || undefined}>
-      <summary>Editar datos comunes</summary>
-      <p>
-        Los datos del catálogo están protegidos. Puedes completar los que faltan
-        y corregir los añadidos a mano.
-      </p>
+    <MetadataSection className={className} open={form.hasErrors || undefined}>
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -67,10 +65,14 @@ export default function ReadingMetadataForm({
         {form.errors.metadata_version && (
           <p role="alert">Recarga la ficha antes de guardar.</p>
         )}
-        <button disabled={form.processing || Object.keys(changes).length === 0}>
+        <ActionButton
+          type="submit"
+          tone="primary"
+          disabled={form.processing || Object.keys(changes).length === 0}
+        >
           Guardar datos comunes
-        </button>
+        </ActionButton>
       </form>
-    </details>
+    </MetadataSection>
   );
 }

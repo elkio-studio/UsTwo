@@ -1,11 +1,15 @@
+// Alta manual o desde catálogo de una lectura.
+
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 import useForm from "../../../hooks/useFeedbackForm";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@inertiajs/react";
-import Field from "../../../components/Field/Field";
+import ActionLink from "../../../components/ActionLink/ActionLink";
+import ReadingManualFields from "../ReadingManualFields/ReadingManualFields";
+import ReadingSelectionReview from "../ReadingSelectionReview/ReadingSelectionReview";
+import FormActions from "../../../components/FormActions/FormActions";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
 import ReadingSearch from "../ReadingSearch/ReadingSearch";
-import ReadingInformation from "../ReadingInformation/ReadingInformation";
 import "../../../../css/global.css";
 import styles from "./ReadingCreate.module.css";
 
@@ -97,77 +101,49 @@ export default function ReadingCreate({ category, spaceId }) {
         />
       )}
       {manual && (
-        <button
+        <ActionButton
           type="button"
           disabled={form.processing}
           onClick={() => changeMode(false)}
         >
           Volver al catálogo
-        </button>
+        </ActionButton>
       )}
       {(manual || selected) && (
         <form className={styles.form} onSubmit={save}>
           {selected ? (
-            <div>
-              <h3 ref={previewHeading} tabIndex={-1}>
-                Revisar ficha
-              </h3>
-              <ReadingInformation reading={selected} />
-            </div>
+            <ReadingSelectionReview
+              reading={selected}
+              headingRef={previewHeading}
+            />
           ) : (
             <>
-              <Field
-                label="Título"
-                name="title"
-                required
-                autoFocus
-                maxLength={255}
-                value={form.data.title}
+              <ReadingManualFields
+                data={form.data}
+                errors={form.errors}
                 onChange={changeField}
-                error={form.errors.title}
-              />
-              <Field
-                label="Autoría (opcional)"
-                name="author"
-                maxLength={255}
-                value={form.data.author}
-                onChange={changeField}
-                error={form.errors.author}
-              />
-              <Field
-                label="Fecha de publicación (opcional)"
-                name="publication_date"
-                type="date"
-                value={form.data.publication_date}
-                onChange={changeField}
-                error={form.errors.publication_date}
-              />
-              <Field
-                label="Descripción (opcional)"
-                name="description"
-                multiline
-                maxLength={20000}
-                value={form.data.description}
-                onChange={changeField}
-                error={form.errors.description}
               />
             </>
           )}
-          <div className={styles.actions}>
-            <button disabled={form.processing}>
+          <FormActions>
+            <ActionButton
+              type="submit"
+              tone="primary"
+              disabled={form.processing}
+            >
               {form.processing ? "Guardando…" : "Guardar lectura"}
-            </button>
+            </ActionButton>
             {selected && (
-              <button
+              <ActionButton
                 type="button"
                 disabled={form.processing}
                 onClick={() => changeMode(false)}
               >
                 Elegir otra ficha
-              </button>
+              </ActionButton>
             )}
-            <Link href={backUrl}>Cancelar</Link>
-          </div>
+            <ActionLink href={backUrl}>Cancelar</ActionLink>
+          </FormActions>
         </form>
       )}
     </JournalLayout>

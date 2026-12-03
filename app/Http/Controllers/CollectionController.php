@@ -27,7 +27,7 @@ abstract class CollectionController extends Controller
     public function index(Space $space)
     {
         $movies = $this->entries($space)->with('ratings:id,'.static::FOREIGN_KEY.',user_id,score')
-            ->orderByDesc('watched_on')->orderByDesc('id')->paginate(12, ['id', 'title', 'poster_path']);
+            ->orderByDesc('watched_on')->orderByDesc('id')->paginate(14, ['id', 'title', 'poster_path']);
 
         if ($movies->currentPage() > $movies->lastPage()) {
             return redirect($movies->url($movies->lastPage()));
@@ -93,7 +93,7 @@ abstract class CollectionController extends Controller
         $metadata = $tmdbId
             ? $tmdb->find($tmdbId, static::SERIES)
             : $request->validate([
-                'title' => 'required|string|max:255',
+                'title' => 'required|string|max:50',
                 'release_year' => 'nullable|integer|between:1000,9999',
             ]);
         $year = $metadata['release_year'] ?? null;
@@ -182,8 +182,8 @@ abstract class CollectionController extends Controller
 
         $data = $request->validate([
             'metadata_version' => 'required|integer|min:0',
-            'title' => 'sometimes|required|string|max:255',
-            'overview' => 'sometimes|nullable|string|max:20000',
+            'title' => 'sometimes|required|string|max:50',
+            'overview' => 'sometimes|nullable|string|max:500',
             'release_year' => 'sometimes|nullable|integer|between:1000,9999',
             'watched_on' => 'sometimes|required|date_format:Y-m-d|before_or_equal:today',
         ]);
@@ -229,7 +229,7 @@ abstract class CollectionController extends Controller
 
         $data = Validator::make($request->all(), [
             'score' => 'present|nullable|integer|between:0,100',
-            'note' => 'present|nullable|string|max:5000',
+            'note' => 'present|nullable|string|max:500',
             'user_id' => 'prohibited',
         ])->validate();
 

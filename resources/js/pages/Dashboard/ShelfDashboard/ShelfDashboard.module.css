@@ -1,5 +1,6 @@
 .index {
   --color-brand: var(--color-warm-linen);
+  --color-action-text: var(--color-warm-ink);
   --color-surface: var(--dashboard-wall);
   --color-control-border: var(--color-warm-border);
   --color-divider: var(--color-warm-border);

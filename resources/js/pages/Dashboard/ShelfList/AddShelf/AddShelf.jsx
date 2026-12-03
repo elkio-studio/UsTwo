@@ -1,5 +1,6 @@
 // Formulario para crear una estantería.
 
+import ActionButton from "../../../../components/ActionButton/ActionButton";
 import useForm from "../../../../hooks/useFeedbackForm";
 
 import Field from "../../../../components/Field/Field";
@@ -21,12 +22,14 @@ export default function AddShelf() {
         <Field
           label="Nombre de la estantería"
           required
-          maxLength={100}
+          maxLength={50}
           value={create.data.name}
           onChange={(event) => create.setData("name", event.target.value)}
           error={create.errors.name}
         />
-        <button disabled={create.processing}>Crear estantería</button>
+        <ActionButton type="submit" tone="primary" disabled={create.processing}>
+          Crear estantería
+        </ActionButton>
       </form>
     </details>
   );

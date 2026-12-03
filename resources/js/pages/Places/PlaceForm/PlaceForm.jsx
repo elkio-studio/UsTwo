@@ -1,6 +1,8 @@
 // Formulario de alta de un sitio visitado.
 
-import { useId } from "react";
+import SelectField from "../../../components/SelectField/SelectField";
+import ActionButton from "../../../components/ActionButton/ActionButton";
+import { useId, useRef } from "react";
 import Field from "../../../components/Field/Field";
 import styles from "./PlaceForm.module.css";
 
@@ -13,20 +15,31 @@ export default function PlaceForm({
   nameRef,
 }) {
   const { data, errors, setData } = form;
-  const listId = useId();
+  const listControl = useRef(null);
+  const noteHint = useId();
   const update = (key) => (event) => setData(key, event.target.value);
   function updateCoordinate(key, value) {
     setData({ ...data, [key]: value, mode: "manual" });
   }
 
   return (
-    <form onSubmit={onSave}>
+    <form
+      onSubmit={(event) => {
+        if (!editing && lists.length && !data.list_id) {
+          event.preventDefault();
+          form.setError("list_id", "Elige una lista para guardar el sitio.");
+          listControl.current?.focus();
+          return;
+        }
+        onSave(event);
+      }}
+    >
       <h2>{editing ? "Editar sitio" : "Guardar sitio visitado"}</h2>
       <Field
         label="Nombre del sitio"
         ref={nameRef}
         required={editing || data.mode !== "map"}
-        maxLength={255}
+        maxLength={50}
         value={data.name}
         onChange={update("name")}
         error={errors.name}
@@ -53,50 +66,40 @@ export default function PlaceForm({
         onChange={(event) => updateCoordinate("longitude", event.target.value)}
         error={errors.longitude}
       />
+      <p id={noteHint}>Máximo 500 caracteres.</p>
       <Field
         label="Nota (opcional)"
         multiline
-        maxLength={5000}
+        showCount
+        maxLength={500}
+        aria-describedby={noteHint}
         value={data.note}
         onChange={update("note")}
         error={errors.note}
       />
       {editing ? null : lists.length ? (
-        <p className={styles.listField}>
-          <label htmlFor={listId}>Lista</label>
-          <select
-            id={listId}
-            required
+        <div className={styles.listField}>
+          <SelectField
+            label="Lista"
             value={data.list_id}
-            onInvalid={(event) => {
-              event.preventDefault();
-              form.setError("list_id", event.currentTarget.validationMessage);
-              event.currentTarget.focus();
+            controlRef={listControl}
+            options={lists.map((list) => ({
+              value: list.id,
+              label: (list.emoji ? list.emoji + " " : "") + list.name,
+            }))}
+            error={errors.list_id}
+            onChange={(value) => {
+              setData("list_id", value);
+              form.clearErrors("list_id");
             }}
-            onChange={update("list_id")}
-            aria-invalid={!!errors.list_id}
-            aria-describedby={errors.list_id ? listId + "-error" : undefined}
-          >
-            <option value="">Elige una lista</option>
-            {lists.map((list) => (
-              <option key={list.id} value={list.id}>
-                {list.emoji ? list.emoji + " " : ""}
-                {list.name}
-              </option>
-            ))}
-          </select>
-          {errors.list_id && (
-            <span id={listId + "-error"} role="alert">
-              {errors.list_id}
-            </span>
-          )}
-        </p>
+          />
+        </div>
       ) : (
         <>
           <Field
             label="Nombre de la primera lista"
             required
-            maxLength={255}
+            maxLength={50}
             value={data.list_name}
             onChange={update("list_name")}
             error={errors.list_name}
@@ -112,11 +115,17 @@ export default function PlaceForm({
         </>
       )}
       {errors.save && <p role="alert">{errors.save}</p>}
-      <button disabled={form.processing}>Guardar sitio</button>
+      <ActionButton type="submit" tone="primary" disabled={form.processing}>
+        Guardar sitio
+      </ActionButton>
       {editing && (
-        <button type="button" disabled={form.processing} onClick={onCancel}>
+        <ActionButton
+          type="button"
+          disabled={form.processing}
+          onClick={onCancel}
+        >
           Cancelar edición
-        </button>
+        </ActionButton>
       )}
     </form>
   );

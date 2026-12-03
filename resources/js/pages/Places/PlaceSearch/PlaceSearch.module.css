@@ -1,0 +1,24 @@
+.results {
+  display: grid;
+  gap: var(--space-small);
+  padding: 0;
+  list-style: none;
+}
+
+.results .result {
+  width: 100%;
+  min-height: var(--control-min-height);
+  justify-content: flex-start;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.results .result:hover:not(:disabled) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--palette-cinema-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

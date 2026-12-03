@@ -48,7 +48,9 @@ main.page[data-theme] > h1 {
   border-radius: var(--radius-control);
   background: var(--cinema-wall);
   color: var(--color-warm-linen);
-  transition: opacity 180ms ease-out, visibility 180ms;
+  transition:
+    opacity 180ms ease-out,
+    visibility 180ms;
 }
 
 .layout[data-panel-open="false"] > .panel {
@@ -60,33 +62,6 @@ main.page[data-theme] > h1 {
 
 .panel [data-field] {
   max-width: none;
-}
-
-.siteActions {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-small);
-}
-
-.details .siteActions button {
-  margin: 0;
-  padding-inline: var(--space-small);
-}
-
-.details button {
-  margin: 0 var(--space-small) var(--space-small) 0;
-}
-
-.coordinates {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-small);
-  text-align: center;
-}
-
-.note {
-  white-space: pre-wrap;
 }
 
 @media (width < 52rem) {

@@ -1,7 +1,9 @@
 // Vista de Sitios de una estantería.
 
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
-import { feedbackText } from "../../../utils/feedbackMessages";
+import useReverseGeocoding from "../../../hooks/useReverseGeocoding";
+import PlaceDetails from "../PlaceDetails/PlaceDetails";
 import useForm from "../../../hooks/useFeedbackForm";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -57,12 +59,14 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
   const deletion = useForm({}, []);
   const nameField = useRef(null);
   const placeHeading = useRef(null);
-  const reverse = useRef(null);
+  const reverse = useReverseGeocoding({
+    url: url + "/inversa",
+    report: feedback.report,
+  });
   const suggestedName = useRef(null);
   const current = useRef(form.data);
   current.current = form.data;
 
-  useEffect(() => () => reverse.current?.abort(), []);
   useLayoutEffect(() => {
     const from = toggleStart.current;
     toggleStart.current = null;
@@ -89,7 +93,7 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
 
   function chooseResult(result) {
     setSelectedId(null);
-    reverse.current?.abort();
+    reverse.cancel();
     setReverseMessage("");
     if (!editing) suggestedName.current = result.name;
     form.setData({
@@ -104,13 +108,11 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
   async function choosePoint(latitude, longitude) {
     setPanelOpen(true);
     setSelectedId(null);
-    reverse.current?.abort();
+    reverse.cancel();
     if (editing) {
       form.setData({ ...current.current, latitude, longitude, mode: "map" });
       return;
     }
-    const controller = new AbortController();
-    reverse.current = controller;
     setReverseMessage("");
     const initialName =
       current.current.name === suggestedName.current
@@ -124,43 +126,30 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
       longitude,
       mode: "map",
     });
-    try {
-      const response = await fetch(
-        url + "/inversa?" + new URLSearchParams({ latitude, longitude }),
-        {
-          headers: { Accept: "application/json" },
-          signal: controller.signal,
-        },
-      );
-      if (!response.ok) throw new Error();
-      const [result] = await response.json();
-      if (
-        controller.signal.aborted ||
-        current.current.mode !== "map" ||
-        current.current.latitude !== latitude ||
-        current.current.longitude !== longitude
-      )
-        return;
-      if (!result) {
-        setReverseMessage("Este punto no tiene un nombre sugerido.");
-      } else if (!initialName && !current.current.name) {
-        suggestedName.current = result.name;
-        form.setData("name", result.name);
-      }
-    } catch {
-      if (
-        !controller.signal.aborted &&
+    const result = await reverse.lookup(
+      latitude,
+      longitude,
+      () =>
         current.current.mode === "map" &&
         current.current.latitude === latitude &&
-        current.current.longitude === longitude
-      ) {
-        feedback.report(feedbackText.geocoding);
-      }
+        current.current.longitude === longitude,
+    );
+    if (
+      result === undefined ||
+      current.current.mode !== "map" ||
+      current.current.latitude !== latitude ||
+      current.current.longitude !== longitude
+    )
+      return;
+    if (!result) setReverseMessage("Este punto no tiene un nombre sugerido.");
+    else if (!initialName && !current.current.name) {
+      suggestedName.current = result.name;
+      form.setData("name", result.name);
     }
   }
 
   function clearForm() {
-    reverse.current?.abort();
+    reverse.cancel();
     suggestedName.current = null;
     setReverseMessage("");
     setEditing(null);
@@ -205,7 +194,7 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
   function save(event) {
     event.preventDefault();
     if (deletion.processing) return;
-    reverse.current?.abort();
+    reverse.cancel();
     form.clearErrors();
     const options = {
       preserveScroll: true,
@@ -234,7 +223,7 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
       title="Sitios"
       back={{ href: "/" + spaceSlug, label: "Volver a la estantería" }}
     >
-      <button
+      <ActionButton
         type="button"
         aria-expanded={panelOpen}
         aria-controls="places-panel"
@@ -246,7 +235,7 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
         }}
       >
         {panelOpen ? "Plegar panel" : "Abrir panel"}
-      </button>
+      </ActionButton>
       <div className={styles.layout} data-panel-open={panelOpen}>
         <PlacesMap
           tilesKey={tilesKey}
@@ -265,40 +254,18 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
           <PlaceSearch url={url + "/buscar"} onSelect={chooseResult} />
           {reverseMessage && <p role="status">{reverseMessage}</p>}
           {selected && (
-            <section className={styles.details}>
-              <h2 tabIndex={-1} ref={placeHeading}>
-                {selected.name}
-              </h2>
-              <p className={styles.coordinates}>
-                <span>Latitud {selected.latitude}</span>
-                <span aria-hidden="true">|</span>
-                <span>Longitud {selected.longitude}</span>
-              </p>
-              {selected.note && <p className={styles.note}>{selected.note}</p>}
-              <div className={styles.siteActions}>
-                <button type="button" onClick={() => editPlace(selected)}>
-                  Editar sitio
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    feedback.confirm(
-                      {
-                        action: "deleted",
-                        type: "place",
-                        label: selected.name,
-                      },
-                      () => removePlace(selected),
-                    )
-                  }
-                >
-                  Eliminar sitio
-                </button>
-                <button type="button" onClick={() => setSelectedId(null)}>
-                  Añadir sitio
-                </button>
-              </div>
-            </section>
+            <PlaceDetails
+              place={selected}
+              headingRef={placeHeading}
+              onEdit={() => editPlace(selected)}
+              onDelete={() =>
+                feedback.confirm(
+                  { action: "deleted", type: "place", label: selected.name },
+                  () => removePlace(selected),
+                )
+              }
+              onAdd={() => setSelectedId(null)}
+            />
           )}
           <div hidden={!!selected}>
             <PlaceForm

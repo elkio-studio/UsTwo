@@ -2,22 +2,6 @@
   color: var(--cinema-muted);
 }
 
-.empty {
-  margin-block: 1.5rem;
-  padding: 1rem;
-  border: 1px dashed var(--color-divider);
-}
-
-.add {
-  display: inline-block;
-  background: var(--color-brand);
-  color: var(--color-warm-ink);
-  padding: 0.55rem 0.9rem;
-  border-radius: var(--radius-control);
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
-}
-
 .pagination {
   display: flex;
   align-items: center;

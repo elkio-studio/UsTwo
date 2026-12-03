@@ -2,10 +2,12 @@
 
 import useForm from "../../../hooks/useFeedbackForm";
 
+import MetadataSection from "../../../components/MetadataSection/MetadataSection";
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import Field from "../../../components/Field/Field";
 
 const fields = [
-  { name: "title", label: "Título", required: true, maxLength: 255 },
+  { name: "title", label: "Título", required: true, maxLength: 50 },
   {
     name: "release_year",
     label: "Año de estreno (opcional)",
@@ -23,7 +25,8 @@ const fields = [
     name: "overview",
     label: "Sinopsis (opcional)",
     multiline: true,
-    maxLength: 20000,
+    showCount: true,
+    maxLength: 500,
   },
 ];
 
@@ -37,6 +40,11 @@ export default function MovieMetadataForm({
     fields.map(({ name }) => [name, movie[name] ?? ""]),
   );
   const form = useForm(values, editableMetadata);
+  const editableFields = fields.filter(({ name }) =>
+    editableMetadata.includes(name),
+  );
+  const onlyDate =
+    editableFields.length === 1 && editableFields[0].name === "watched_on";
   const changes = Object.fromEntries(
     Object.entries(form.data).filter(
       ([name, value]) =>
@@ -45,13 +53,15 @@ export default function MovieMetadataForm({
     ),
   );
 
+  if (editableFields.length === 0) return null;
+
   return (
-    <details className={className} open={form.hasErrors || undefined}>
-      <summary>Editar datos comunes</summary>
-      <p>
-        Los datos del catálogo están protegidos. Puedes completar los que faltan
-        y corregir los añadidos a mano.
-      </p>
+    <MetadataSection
+      className={className}
+      open={form.hasErrors || undefined}
+      summary={onlyDate ? "Cambiar fecha de visionado" : undefined}
+      description={onlyDate ? null : undefined}
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -63,14 +73,12 @@ export default function MovieMetadataForm({
           form.patch(url, { preserveScroll: true });
         }}
       >
-        {fields.map(({ name, ...field }) => (
+        {editableFields.map(({ name, ...field }) => (
           <Field
             key={name}
             {...field}
-            disabled={!editableMetadata.includes(name) || form.processing}
-            value={
-              editableMetadata.includes(name) ? form.data[name] : values[name]
-            }
+            disabled={form.processing}
+            value={form.data[name]}
             onChange={(event) => form.setData(name, event.target.value)}
             error={form.errors[name]}
           />
@@ -78,10 +86,14 @@ export default function MovieMetadataForm({
         {form.errors.metadata_version && (
           <p role="alert">Recarga la ficha antes de guardar.</p>
         )}
-        <button disabled={form.processing || Object.keys(changes).length === 0}>
-          Guardar datos comunes
-        </button>
+        <ActionButton
+          type="submit"
+          tone="primary"
+          disabled={form.processing || Object.keys(changes).length === 0}
+        >
+          {onlyDate ? "Guardar fecha" : "Guardar datos comunes"}
+        </ActionButton>
       </form>
-    </details>
+    </MetadataSection>
   );
 }

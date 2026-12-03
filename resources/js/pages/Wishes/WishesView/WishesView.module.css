@@ -3,7 +3,6 @@
   padding-block: var(--space-medium);
 }
 
-.add,
 .listChoices > a {
   display: inline-flex;
   align-items: center;
@@ -14,7 +13,6 @@
   text-decoration: none;
 }
 
-.add:hover,
 .listChoices > a:hover {
   text-decoration: none;
 }
@@ -29,7 +27,7 @@
 
 .listChoices > a[aria-current="page"] {
   background: var(--color-link);
-  color: var(--color-surface);
+  color: var(--color-warm-ink);
 }
 
 .listChoices {

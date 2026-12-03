@@ -26,41 +26,20 @@
 }
 
 .panel {
-  --color-control-border: var(--palette-cinema-border);
+  --color-control-border: var(--journal-panel-border);
   --color-surface: var(--palette-space-panel-surface);
-  --color-focus: var(--palette-shelf-focus);
+  --color-focus: var(--journal-panel-focus);
   --color-error: var(--palette-warm-error);
-  --color-danger: var(--palette-warm-error);
-  --space-panel-light: var(--palette-space-panel-light);
-  --space-panel-shadow: var(--palette-space-panel-shadow);
-  --space-panel-texture: url("../../../../../images/estanteria/cajon/frente-roble.webp");
   inset: calc(100% + 0.4rem) 0 auto auto;
   width: min(23rem, 100vw - 2rem);
   max-height: calc(100svh - 8rem);
-  background:
-    linear-gradient(
-      135deg,
-      var(--space-panel-light),
-      var(--space-panel-shadow)
-    ),
-    var(--space-panel-texture) center / cover,
-    var(--color-surface);
-  color: var(--color-warm-linen);
+  background: var(--journal-panel-background);
+  color: var(--journal-panel-text);
 }
 
 .panel label {
   display: grid;
   gap: 0.25rem;
-}
-
-.panel select {
-  max-width: 100%;
-  min-height: 2rem;
-  border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: inherit;
-  font: inherit;
 }
 
 .panel form {
@@ -93,12 +72,16 @@
 
 .management form {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 0.7rem;
   border: 1px solid var(--color-control-border);
 }
 
 .management form [data-field] {
   margin-top: 0;
+  width: 100%;
 }
 
 .panel h3 {
@@ -121,10 +104,12 @@
   border-top: 1px solid var(--color-control-border);
 }
 
+.management form > button {
+  margin-top: auto;
+}
+
 .panel button.danger {
   margin-top: 0.75rem;
-  background: transparent;
-  color: var(--color-danger);
 }
 
 @media (max-width: 42rem) {
@@ -135,4 +120,27 @@
   .panel {
     inset-inline: auto 0;
   }
+}
+.selectorLabel {
+  margin: 0 0 var(--space-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.leave {
+  margin-top: var(--space-medium);
+  padding-top: var(--space-medium);
+  border-top: var(--border-width) solid var(--color-control-border);
+}
+
+.selector nav ul {
+  margin: 0;
+}
+.panel .selector li {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.panel details > summary:hover {
+  background: var(--color-warm-hover);
 }

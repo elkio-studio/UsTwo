@@ -1,9 +1,13 @@
+// Búsqueda de lecturas y selección de colección o ficha del catálogo.
+
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 import { feedbackText, httpMessage } from "../../../utils/feedbackMessages";
-import { useEffect, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import useLiveSearch from "../../../hooks/useLiveSearch";
 import Field from "../../../components/Field/Field";
 import { readCurrentJson, STALE_RESPONSE } from "../../../utils/feedback";
-import ReadingCover from "../ReadingCover/ReadingCover";
+import ReadingSearchResults from "../ReadingSearchResults/ReadingSearchResults";
 import styles from "./ReadingSearch.module.css";
 
 export default function ReadingSearch({ category, url, onSelect, onManual }) {
@@ -15,10 +19,29 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
   const [busy, setBusy] = useState(false);
   const request = useRef(null);
   const field = useRef(null);
+  const searchHint = useId();
+  const minimum = category === "books" ? 3 : 1;
   const comics = category === "comics";
   const choosingVolume = comics && !volume;
 
-  useEffect(() => () => request.current?.abort(), []);
+  function invalidate() {
+    request.current?.abort();
+    request.current = null;
+  }
+  const live = useLiveSearch({
+    query,
+    enabled: Boolean(volume) || query.trim().length >= minimum,
+    contextKey: JSON.stringify([url, category, volume?.id]),
+    allowEmpty: Boolean(volume),
+    onQueryChange: setQuery,
+    onSearch: search,
+    onInvalidate: invalidate,
+    onReset() {
+      setResults(null);
+      setError("");
+      setBusy(false);
+    },
+  });
 
   async function load(path, params, onSuccess) {
     request.current?.abort();
@@ -35,8 +58,14 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
           signal: controller.signal,
         },
       );
+      if (controller.signal.aborted || request.current !== controller) return;
       const data = await readCurrentJson(response, controller.signal);
-      if (data === STALE_RESPONSE) return;
+      if (
+        data === STALE_RESPONSE ||
+        controller.signal.aborted ||
+        request.current !== controller
+      )
+        return;
       if (!response.ok) {
         if (data.errors?.q?.[0]) setError(data.errors.q[0]);
         else
@@ -47,17 +76,20 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
           );
         return;
       }
-      if (!controller.signal.aborted) onSuccess(data);
+      if (!controller.signal.aborted && request.current === controller)
+        onSuccess(data);
     } catch (error) {
-      if (!controller.signal.aborted) feedback.report(feedbackText.catalog);
+      if (!controller.signal.aborted && request.current === controller)
+        feedback.report(feedbackText.catalog);
     } finally {
-      if (!controller.signal.aborted) setBusy(false);
+      if (!controller.signal.aborted && request.current === controller)
+        setBusy(false);
     }
   }
 
   function search(term, page = 1, selectedVolume = volume) {
     if (page === 1) setResults(null);
-    load(
+    return load(
       "",
       {
         q: term,
@@ -71,11 +103,12 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
   }
 
   function choose(item) {
+    live.cancel();
+    setBusy(false);
     if (choosingVolume) {
       setVolume(item);
       setQuery("");
       field.current?.focus();
-      search("", 1, item);
       return;
     }
     load("/ficha", { id: item.id }, onSelect);
@@ -86,16 +119,18 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          search(query.trim());
+          live.searchNow();
         }}
       >
         {volume && (
           <p>
             <strong>{volume.title}</strong> {volume.context}{" "}
-            <button
+            <ActionButton
               type="button"
               disabled={busy}
               onClick={() => {
+                live.cancel();
+                setBusy(false);
                 setVolume(null);
                 setQuery("");
                 setResults(null);
@@ -104,7 +139,7 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
               }}
             >
               Cambiar colección
-            </button>
+            </ActionButton>
           </p>
         )}
         <Field
@@ -118,11 +153,23 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
                 : "Título"
           }
           error={error}
+          aria-describedby={category === "books" ? searchHint : undefined}
           value={query}
           maxLength={volume ? 24 : 120}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => live.change(event.target.value)}
+          onCompositionStart={live.onCompositionStart}
+          onCompositionEnd={live.onCompositionEnd}
         />
-        <button disabled={busy || (!volume && !query.trim())}>Buscar</button>
+        {category === "books" && (
+          <p id={searchHint}>Escribe al menos 3 letras para buscar libros.</p>
+        )}
+        <ActionButton
+          type="submit"
+          tone="primary"
+          disabled={busy || (!volume && query.trim().length < minimum)}
+        >
+          Buscar
+        </ActionButton>
       </form>
       {comics && (
         <a data-link-kind="external" href="https://comicvine.gamespot.com/">
@@ -136,54 +183,27 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
       )}
       {busy && <p role="status">Consultando el catálogo…</p>}
       {results && (
-        <div aria-busy={busy}>
-          {results.items.length ? (
-            <ul className={styles.results}>
-              {results.items.map((item) => (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => choose(item)}
-                  >
-                    <ReadingCover title={item.title} url={item.cover_url} />
-                    <span>
-                      {item.title}
-                      {item.context && <small>{item.context}</small>}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p role="status">Sin coincidencias.</p>
-          )}
-          <div className={styles.pagination}>
-            {results.page > 1 && (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => search(results.term, results.page - 1)}
-              >
-                Anterior
-              </button>
-            )}
-            {results.hasMore && results.page < 100 && (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => search(results.term, results.page + 1)}
-              >
-                Siguiente
-              </button>
-            )}
-          </div>
-        </div>
+        <ReadingSearchResults
+          results={results}
+          busy={busy}
+          onChoose={choose}
+          onPage={(page) => {
+            live.cancel();
+            search(results.term, page);
+          }}
+        />
       )}
       <div>
-        <button type="button" onClick={onManual}>
+        <ActionButton
+          type="button"
+          onClick={() => {
+            live.cancel();
+            setBusy(false);
+            onManual();
+          }}
+        >
           Añadir a mano
-        </button>
+        </ActionButton>
       </div>
     </div>
   );

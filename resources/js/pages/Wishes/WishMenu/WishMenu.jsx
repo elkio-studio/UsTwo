@@ -1,6 +1,7 @@
 // Anclaje y foco compartidos por los menús de deseos y listas.
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import IconButton from "../../../components/IconButton/IconButton";
 import styles from "./WishMenu.module.css";
 
 export default function WishMenu({
@@ -113,17 +114,21 @@ export default function WishMenu({
 
   return (
     <div ref={root} className={styles.actions}>
-      <button
+      <IconButton
         ref={trigger}
         type="button"
-        aria-label={label}
+        label={label}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         disabled={processing}
         onClick={() => (open ? onClose() : onOpen())}
       >
-        ⋯
-      </button>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="12" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="19" cy="12" r="2" />
+        </svg>
+      </IconButton>
       {open && (
         <div
           id={id}

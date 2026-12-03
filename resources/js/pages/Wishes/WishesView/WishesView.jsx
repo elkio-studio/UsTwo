@@ -1,5 +1,6 @@
 // Colección de deseos de la estantería y selección de lista.
 
+import ActionLink from "../../../components/ActionLink/ActionLink";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
 import { Link } from "@inertiajs/react";
 import { useRef } from "react";
@@ -31,13 +32,13 @@ export default function WishesView({
       title="Deseos"
       back={{ href: "/" + spaceSlug, label: "Volver a la estantería" }}
     >
-      <Link
+      <ActionLink
+        tone="primary"
         ref={addLink}
         href={`/espacios/${spaceId}/deseos/nuevo`}
-        className={styles.add}
       >
         Añadir enlace
-      </Link>
+      </ActionLink>
       {lists.length > 0 && (
         <nav
           ref={navigation}

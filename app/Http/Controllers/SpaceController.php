@@ -46,7 +46,7 @@ class SpaceController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate(['name' => 'required|string|max:100']);
+        $data = $request->validate(['name' => 'required|string|max:50']);
         $space = retry(3, fn () => DB::transaction(function () use ($request, $data) {
             $space = Space::create($data + ['owner_id' => $request->user()->id]);
             $space->members()->attach($request->user()->id);
@@ -78,7 +78,7 @@ class SpaceController extends Controller
     public function rename(Request $request, Space $space)
     {
         abort_unless($space->owner_id === $request->user()->id, 403);
-        $data = $request->validate(['name' => 'required|string|max:100']);
+        $data = $request->validate(['name' => 'required|string|max:50']);
 
         if ($space->name !== $data['name']) {
             retry(3, function () use ($space, $data) {
@@ -227,8 +227,12 @@ class SpaceController extends Controller
 
         $invitation = DB::transaction(function () use ($space, $recipient) {
             $lockedSpace = Space::whereKey($space->id)->lockForUpdate()->firstOrFail();
-            if (! $recipient || $lockedSpace->members()->whereKey($recipient->id)->exists()) {
+            if (! $recipient) {
                 throw ValidationException::withMessages(['username' => 'No se puede invitar a ese nombre de usuario.']);
+            }
+
+            if ($lockedSpace->members()->whereKey($recipient->id)->exists()) {
+                throw ValidationException::withMessages(['username' => 'Ese usuario ya está invitado y forma parte de esta estantería.']);
             }
 
             $lockedSpace->invitations()->where('user_id', $recipient->id)->where('status', '!=', 'pending')->delete();

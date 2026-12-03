@@ -3,7 +3,8 @@
 import { useActionFeedback } from "../../../../components/ActionFeedback/ActionFeedback";
 import useForm from "../../../../hooks/useFeedbackForm";
 
-import { router } from "@inertiajs/react";
+import ActionButton from "../../../../components/ActionButton/ActionButton";
+import ShelfChoices from "../../ShelfChoices/ShelfChoices";
 import InviteToShelf from "../InviteToShelf/InviteToShelf";
 import RenameShelf from "../RenameShelf/RenameShelf";
 import ShelfMembers from "../ShelfMembers/ShelfMembers";
@@ -38,28 +39,30 @@ export default function ShelfManagementMenu({
         name="ustwo-panels"
         className={styles.menu}
         open={editing || undefined}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.preventDefault();
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector(":scope > summary")?.focus();
+          }
+        }}
       >
         <summary>Estantería</summary>
         <div className={styles.panel}>
           {activeSpace && (
-            <label>
-              Estantería activa
-              <select
-                value={activeSpace.slug}
-                onChange={(event) => router.visit(`/${event.target.value}`)}
-              >
-                {spaces.map(({ id, name, slug }) => (
-                  <option key={id} value={slug}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <section className={styles.selector}>
+              <p className={styles.selectorLabel}>Tus estanterías</p>
+              <nav aria-label="Cambiar de estantería">
+                <ShelfChoices spaces={spaces} activeSlug={activeSpace.slug} />
+              </nav>
+            </section>
           )}
           {activeSpace && !isOwner && (
-            <button type="button" onClick={(event) => action(event, "left")}>
-              Salir de la estantería
-            </button>
+            <div className={styles.leave}>
+              <button type="button" onClick={(event) => action(event, "left")}>
+                Salir de la estantería
+              </button>
+            </div>
           )}
           {isOwner && (
             <details open={editing || rename.hasErrors || undefined}>
@@ -72,13 +75,14 @@ export default function ShelfManagementMenu({
                 {...{ spaceUrl, members, outgoing }}
                 space={activeSpace}
               />
-              <button
+              <ActionButton
                 type="button"
+                tone="danger"
                 className={styles.danger}
                 onClick={(event) => action(event, "deleted")}
               >
                 Borrar estantería
-              </button>
+              </ActionButton>
             </details>
           )}
         </div>

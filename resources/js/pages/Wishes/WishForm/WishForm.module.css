@@ -3,119 +3,14 @@
   display: grid;
   gap: 0.65rem;
 }
-
 .layout {
   max-width: 44rem;
 }
-
 .form [data-field] {
   max-width: none;
   margin: 0;
   gap: 0.2rem;
 }
-
-.form > p,
-.listError {
+.form > p {
   margin: 0;
-}
-
-.submitActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-medium) 1.5rem;
-  margin-block-start: var(--space-small);
-}
-
-.submitActions a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-min-height);
-  padding: 0.45rem 0.75rem;
-}
-
-.notice {
-  display: grid;
-  gap: var(--space-small);
-  padding: var(--space-medium);
-  border: var(--border-width) solid var(--color-error);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-error);
-}
-
-.notice p {
-  margin: 0;
-}
-
-.notice button {
-  justify-self: start;
-}
-
-.listChoice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-small);
-}
-
-.listChoice > label,
-.listError {
-  grid-column: 1 / -1;
-}
-.listError {
-  color: var(--color-error);
-}
-.select {
-  position: relative;
-  min-width: 0;
-}
-.select::after {
-  content: "";
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
-
-.listChoice select {
-  width: 100%;
-  appearance: none;
-  min-height: var(--control-min-height);
-  padding: 0.45rem 0.75rem;
-  padding-inline-end: 2.5rem;
-  background: var(--color-surface);
-  color: var(--color-warm-linen);
-  color-scheme: dark;
-  border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius-control);
-  font: inherit;
-}
-
-.listChoice button {
-  justify-self: start;
-}
-
-.listChoice option {
-  background: var(--color-surface);
-  color: var(--color-warm-linen);
-}
-
-@media (max-width: 30rem) {
-  .listChoice {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .submitActions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-small);
-  }
-  .submitActions a {
-    justify-content: center;
-  }
 }

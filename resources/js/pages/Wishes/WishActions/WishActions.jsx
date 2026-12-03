@@ -1,5 +1,6 @@
 // Acciones de un deseo; confirmación compartida y destino conservado.
 
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useCallback, useRef, useState } from "react";
 import { Link } from "@inertiajs/react";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
@@ -26,9 +27,9 @@ export default function WishActions({ spaceId, wish, onDeleted }) {
       >
         <div className={styles.buttons}>
           <Link href={`${url}/editar`}>Editar</Link>
-          <button
+          <ActionButton
             type="button"
-            className={styles.danger}
+            tone="danger"
             onClick={() => {
               setOpen(false);
               feedback.confirm(
@@ -47,7 +48,7 @@ export default function WishActions({ spaceId, wish, onDeleted }) {
             }}
           >
             Eliminar
-          </button>
+          </ActionButton>
         </div>
       </WishMenu>
     </>

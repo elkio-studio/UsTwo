@@ -2,7 +2,7 @@
   display: block;
   width: 100%;
   min-height: var(--control-min-height);
-  padding: .45rem .75rem;
+  padding: 0.45rem 0.75rem;
   border: var(--border-width) solid var(--color-warm-border);
   border-radius: var(--radius-control);
   color: var(--color-warm-ink);
@@ -16,5 +16,9 @@
 }
 
 .form {
-  padding-inline: .75rem;
+  padding-inline: 0.75rem;
+}
+
+.summary:hover {
+  background: var(--color-warm-hover);
 }

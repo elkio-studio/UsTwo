@@ -1,7 +1,9 @@
 // Formulario de acceso y registro, incluida la visibilidad de contraseña.
 
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useState } from "react";
 import { useForm } from "@inertiajs/react";
+import IconButton from "../../../components/IconButton/IconButton";
 import Field from "../../../components/Field/Field";
 import styles from "./AccessForm.module.css";
 
@@ -40,20 +42,20 @@ export default function AccessForm({ registering, onModeChange }) {
         role="group"
         aria-label="Opciones de acceso"
       >
-        <button
+        <ActionButton
           type="button"
           aria-pressed={!registering}
           onClick={() => chooseMode(false)}
         >
           Iniciar sesión
-        </button>
-        <button
+        </ActionButton>
+        <ActionButton
           type="button"
           aria-pressed={registering}
           onClick={() => chooseMode(true)}
         >
           Crear cuenta
-        </button>
+        </ActionButton>
       </div>
       <h1>{registering ? "Crea tu cuenta" : "Qué bien que vuelvas"}</h1>
       {registering && (
@@ -104,9 +106,8 @@ export default function AccessForm({ registering, onModeChange }) {
             type: showPassword ? "text" : "password",
             autoComplete: registering ? "new-password" : "current-password",
             action: (
-              <button
-                type="button"
-                aria-label={
+              <IconButton
+                label={
                   showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
                 }
                 onClick={() => setShowPassword(!showPassword)}
@@ -124,14 +125,14 @@ export default function AccessForm({ registering, onModeChange }) {
                   <circle cx="12" cy="12" r="2.8" />
                   {!showPassword && <path d="m4 4 16 16" />}
                 </svg>
-              </button>
+              </IconButton>
             ),
           })}
           {registering && <small>Usa al menos 12 caracteres.</small>}
         </div>
-        <button type="submit" disabled={form.processing}>
+        <ActionButton type="submit" disabled={form.processing}>
           {registering ? "Crear mi cuenta" : "Entrar"}
-        </button>
+        </ActionButton>
       </form>
     </section>
   );

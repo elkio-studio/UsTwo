@@ -1,5 +1,6 @@
 // Página para añadir una película desde el catálogo o de forma manual.
 
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import useForm from "../../../hooks/useFeedbackForm";
 
 import collectionUrl from "../../../utils/collectionUrl";
@@ -62,7 +63,7 @@ export default function AddCollectionEntry({
         }}
       />
       {manual && (
-        <button
+        <ActionButton
           type="button"
           disabled={form.processing}
           onClick={() => {
@@ -72,7 +73,7 @@ export default function AddCollectionEntry({
           }}
         >
           Volver al catálogo
-        </button>
+        </ActionButton>
       )}
       {(manual || (selected && matches.length > 0)) && (
         <CollectionEntryEditor

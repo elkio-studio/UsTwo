@@ -12,7 +12,7 @@ class WishListController extends Controller
 {
     public function store(Request $request, Space $space)
     {
-        $data = $request->validate(['name' => 'required|string|max:255']);
+        $data = $request->validate(['name' => 'required|string|max:50']);
         try {
             $list = DB::transaction(function () use ($space, $request, $data) {
                 $locked = $this->lockSpace($request, $space);
@@ -27,7 +27,7 @@ class WishListController extends Controller
     public function update(Request $request, Space $space, int $listId)
     {
         $space->wishLists()->findOrFail($listId);
-        $data = $request->validate(['name' => 'required|string|max:255']);
+        $data = $request->validate(['name' => 'required|string|max:50']);
         try {
             $selected = DB::transaction(function () use ($request, $space, $listId, $data) {
                 $locked = $this->lockSpace($request, $space);

@@ -151,7 +151,7 @@ class WishController extends Controller
     {
         return $request->validate([
             'list_id' => 'required|integer|min:1', 'url' => ['required', 'string', new WishUrl],
-            'title' => 'required|string|max:255', 'description' => 'nullable|string|max:5000',
+            'title' => 'required|string|max:50', 'description' => 'nullable|string|max:500',
             'price' => ['nullable', function ($attribute, $value, $fail) {
                 if (WishPrice::minor($value) === null) $fail('Indica un precio entre 0 y 99999999,99, con hasta dos decimales.');
             }],

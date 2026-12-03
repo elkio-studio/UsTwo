@@ -1,5 +1,6 @@
 // Formulario de alta manual y confirmación de coincidencias.
 
+import ActionButton from "../../../../components/ActionButton/ActionButton";
 import Field from "../../../../components/Field/Field";
 import MovieMatches from "../MovieMatches/MovieMatches";
 import styles from "./CollectionEntryEditor.module.css";
@@ -32,7 +33,7 @@ export default function CollectionEntryEditor({
           <Field
             label="Título"
             required
-            maxLength={255}
+            maxLength={50}
             value={form.data.title}
             onChange={(event) => changeIdentity("title", event.target.value)}
             error={form.errors.title}
@@ -66,7 +67,9 @@ export default function CollectionEntryEditor({
           onBack={onBack}
         />
       ) : (
-        <button disabled={form.processing}>Guardar {item}</button>
+        <ActionButton type="submit" tone="primary" disabled={form.processing}>
+          Guardar {item}
+        </ActionButton>
       )}
     </form>
   );

@@ -1,5 +1,6 @@
 // Resultados de TMDB y selección de una ficha.
 
+import CatalogResult from "../../../../components/CatalogResult/CatalogResult";
 import CollectionPoster from "../../../../components/CollectionPoster/CollectionPoster";
 import styles from "./CatalogResults.module.css";
 
@@ -19,24 +20,23 @@ export default function CatalogResults({
       </p>
       <ul className={styles.choices}>
         {results.map((movie) => (
-          <li key={movie.tmdb_id}>
-            <button
-              type="button"
-              disabled={processing}
-              aria-pressed={selected?.tmdb_id === movie.tmdb_id}
-              onClick={() => onSelect(movie)}
-            >
+          <CatalogResult
+            key={movie.tmdb_id}
+            title={movie.title}
+            context={
+              movie.release_year ? String(movie.release_year) : undefined
+            }
+            disabled={processing}
+            selected={selected?.tmdb_id === movie.tmdb_id}
+            onSelect={() => onSelect(movie)}
+            poster={
               <CollectionPoster
                 path={movie.poster_path}
                 title={movie.title}
                 size="w185"
               />
-              <span>
-                {movie.title}
-                {movie.release_year ? ` (${movie.release_year})` : ""}
-              </span>
-            </button>
-          </li>
+            }
+          />
         ))}
       </ul>
     </>

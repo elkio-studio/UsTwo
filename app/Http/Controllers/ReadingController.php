@@ -71,7 +71,7 @@ class ReadingController extends Controller
         $reading = $space->readings()->findOrFail($readingId);
         $data = $request->validate([
             'score' => 'present|nullable|integer|between:0,100',
-            'note' => 'present|nullable|string|max:5000',
+            'note' => 'present|nullable|string|max:500',
             'user_id' => 'prohibited',
         ]);
 
@@ -107,6 +107,9 @@ class ReadingController extends Controller
         ]);
         $volume = $data['volume'] ?? null;
         $query = $data['q'] ?? '';
+        if ($data['category'] === 'books' && mb_strlen(trim($query)) < 3) {
+            throw ValidationException::withMessages(['q' => 'Escribe al menos 3 letras para buscar libros.']);
+        }
         if ($volume !== null && $query !== '' && ! preg_match('/^[\pL\pN.\- ]{1,24}$/uD', $query)) {
             throw ValidationException::withMessages(['q' => 'Introduce un número de cómic válido.']);
         }
@@ -143,8 +146,8 @@ class ReadingController extends Controller
         $data = $request->validate([
             'category' => ['required', Rule::in(Reading::CATEGORIES)],
             'selection' => ['nullable', 'string', 'max:180000'],
-            'title' => ['required_without:selection', 'nullable', 'string', 'max:255'],
-            'description' => ['nullable', 'string', 'max:20000'],
+            'title' => ['required_without:selection', 'nullable', 'string', 'max:50'],
+            'description' => ['nullable', 'string', 'max:500'],
             'author' => ['nullable', 'string', 'max:255'],
             'publication_date' => ['nullable', 'date_format:Y-m-d'],
             'confirm_title' => ['nullable', 'boolean'],
@@ -195,10 +198,10 @@ class ReadingController extends Controller
 
         $changes = $request->validate([
             'metadata_version' => ['required', 'integer', 'min:0'],
-            'title' => ['sometimes', 'required', 'string', 'max:255'],
+            'title' => ['sometimes', 'required', 'string', 'max:50'],
             'author' => ['sometimes', 'nullable', 'string', 'max:255'],
             'publication_date' => ['sometimes', 'nullable', 'date_format:Y-m-d'],
-            'description' => ['sometimes', 'nullable', 'string', 'max:20000'],
+            'description' => ['sometimes', 'nullable', 'string', 'max:500'],
         ]);
         $version = (int) $changes['metadata_version'];
         unset($changes['metadata_version']);

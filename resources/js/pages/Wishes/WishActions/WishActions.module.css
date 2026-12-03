@@ -12,8 +12,3 @@
 .buttons button {
   padding: 0.3rem 0.65rem;
 }
-.buttons .danger {
-  background: var(--color-danger);
-  border-color: var(--color-error);
-  color: var(--color-warm-linen);
-}

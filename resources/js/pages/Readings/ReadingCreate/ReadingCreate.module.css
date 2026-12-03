@@ -3,9 +3,3 @@
   gap: var(--space-medium);
   margin-block: var(--space-medium);
 }
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-small);
-}

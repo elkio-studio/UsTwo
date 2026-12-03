@@ -1,11 +1,14 @@
 // Búsqueda de sitios por nombre o dirección.
 
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 import { feedbackText, httpMessage } from "../../../utils/feedbackMessages";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import useLiveSearch from "../../../hooks/useLiveSearch";
 import Field from "../../../components/Field/Field";
 import { readCurrentJson, STALE_RESPONSE } from "../../../utils/feedback";
+import styles from "./PlaceSearch.module.css";
 
 export default function PlaceSearch({ url, onSelect }) {
   const feedback = useActionFeedback();
@@ -17,10 +20,26 @@ export default function PlaceSearch({ url, onSelect }) {
   const request = useRef(null);
   const hintId = useId();
 
-  useEffect(() => () => request.current?.abort(), []);
+  function invalidate() {
+    request.current?.abort();
+    request.current = null;
+  }
+  const live = useLiveSearch({
+    query,
+    contextKey: url,
+    onQueryChange: setQuery,
+    onSearch: search,
+    onInvalidate: invalidate,
+    onReset() {
+      setResults([]);
+      setMessage("");
+      setFieldError("");
+      setLoading(false);
+    },
+  });
 
-  async function search(event) {
-    event.preventDefault();
+  async function search(term) {
+    invalidate();
     const controller = new AbortController();
     request.current = controller;
     setLoading(true);
@@ -30,20 +49,26 @@ export default function PlaceSearch({ url, onSelect }) {
 
     try {
       const response = await fetch(
-        url + "?" + new URLSearchParams({ q: query }),
+        url + "?" + new URLSearchParams({ q: term }),
         {
           signal: controller.signal,
           headers: { Accept: "application/json" },
         },
       );
+      if (controller.signal.aborted || request.current !== controller) return;
       const data = await readCurrentJson(response, controller.signal);
-      if (data === STALE_RESPONSE) return;
+      if (
+        data === STALE_RESPONSE ||
+        controller.signal.aborted ||
+        request.current !== controller
+      )
+        return;
       if (!response.ok) {
         if (data.errors?.q?.[0]) setFieldError(data.errors.q[0]);
         else
           feedback.report(
             response.status === 422
-              ? feedbackText.geocoding
+              ? feedbackText.geocodingSearch
               : httpMessage(response.status),
           );
         return;
@@ -51,20 +76,26 @@ export default function PlaceSearch({ url, onSelect }) {
       setResults(data);
       if (!data.length)
         setMessage(
-          "Sin resultados. Prueba con parte del nombre y la ciudad, o elige un punto en el mapa.",
+          "No hay coincidencias precisas con los datos indicados. Añade ciudad y país, revisa el código postal si lo has incluido o elige un punto en el mapa.",
         );
     } catch (error) {
-      if (!controller.signal.aborted) {
-        feedback.report(feedbackText.geocoding);
+      if (!controller.signal.aborted && request.current === controller) {
+        feedback.report(feedbackText.geocodingSearch);
       }
     } finally {
-      if (!controller.signal.aborted) setLoading(false);
+      if (!controller.signal.aborted && request.current === controller)
+        setLoading(false);
     }
   }
 
   return (
     <section aria-label="Buscar una ubicación">
-      <form onSubmit={search}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          live.searchNow();
+        }}
+      >
         <Field
           label="Nombre o dirección"
           type="search"
@@ -73,21 +104,35 @@ export default function PlaceSearch({ url, onSelect }) {
           aria-describedby={hintId}
           error={fieldError}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => live.change(event.target.value)}
+          onCompositionStart={live.onCompositionStart}
+          onCompositionEnd={live.onCompositionEnd}
         />
         <p id={hintId}>
-          Añade la ciudad o el código postal para afinar la búsqueda.
+          Añade ciudad, código postal y país para distinguir direcciones con
+          nombres similares.
         </p>
-        <button disabled={loading}>{loading ? "Buscando…" : "Buscar"}</button>
+        <ActionButton type="submit" tone="primary" disabled={loading}>
+          {loading ? "Buscando…" : "Buscar"}
+        </ActionButton>
       </form>
+      {loading && <p role="status">Buscando ubicaciones…</p>}
       {message && <p role="status">{message}</p>}
       {results.length > 0 && (
-        <ul>
+        <ul className={styles.results}>
           {results.map((result, index) => (
             <li key={index}>
-              <button type="button" onClick={() => onSelect(result)}>
+              <ActionButton
+                type="button"
+                className={styles.result}
+                onClick={() => {
+                  live.cancel();
+                  setLoading(false);
+                  onSelect(result);
+                }}
+              >
                 {result.address}
-              </button>
+              </ActionButton>
             </li>
           ))}
         </ul>

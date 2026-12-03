@@ -1,5 +1,6 @@
 // Formulario de nombre de la estantería.
 
+import ActionButton from "../../../../components/ActionButton/ActionButton";
 import Field from "../../../../components/Field/Field";
 
 export default function RenameShelf({ spaceUrl, rename }) {
@@ -13,12 +14,14 @@ export default function RenameShelf({ spaceUrl, rename }) {
       <Field
         label="Nombre"
         required
-        maxLength={100}
+        maxLength={50}
         value={rename.data.name}
         onChange={(event) => rename.setData("name", event.target.value)}
         error={rename.errors.name}
       />
-      <button disabled={rename.processing}>Guardar nombre</button>
+      <ActionButton type="submit" tone="primary" disabled={rename.processing}>
+        Guardar nombre
+      </ActionButton>
     </form>
   );
 }

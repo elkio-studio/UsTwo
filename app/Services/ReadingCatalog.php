@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use GuzzleHttp\TransferStats;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -18,10 +19,13 @@ class ReadingCatalog
         $offset = ($page - 1) * self::PAGE_SIZE;
 
         if ($category === 'books') {
-            $result = $this->request('https://openlibrary.org/search.json', [
-                'q' => $query, 'limit' => self::PAGE_SIZE, 'offset' => $offset,
-                'fields' => 'key,title,author_name,first_publish_year,cover_i',
-            ]);
+            $key = 'reading-catalog:books:'.hash('sha256', $query.':'.$offset);
+            $result = Cache::remember($key, now()->addMinutes(15), fn () =>
+                $this->request('https://openlibrary.org/search.json', [
+                    'q' => 'title:('.addcslashes($query, '+-!(){}[]^"~*?:\\/|&').'*)',
+                    'limit' => self::PAGE_SIZE, 'offset' => $offset,
+                    'fields' => 'key,title,author_name,first_publish_year,cover_i',
+                ]));
 
             return $this->results($result['docs'] ?? [], $result['numFound'] ?? 0, $offset, function (array $row): array {
                 $id = basename($row['key'] ?? '');
@@ -56,8 +60,8 @@ class ReadingCatalog
         }
 
         if ($volume === null) {
-            $result = $this->comicVine('search', [
-                'query' => $query, 'resources' => 'volume', 'page' => $page,
+            $result = $this->comicVine('volumes', [
+                'filter' => 'name:'.$query, 'offset' => $offset,
                 'limit' => self::PAGE_SIZE, 'field_list' => 'id,name,start_year,publisher,image',
             ]);
 
@@ -69,11 +73,12 @@ class ReadingCatalog
             ]);
         }
 
-        $filter = 'volume:'.$volume.($query === '' ? '' : ',issue_number:'.$query);
-        $result = $this->comicVine('issues', [
-            'filter' => $filter, 'offset' => $offset, 'limit' => self::PAGE_SIZE,
-            'field_list' => 'id,name,issue_number,cover_date,volume,image',
-        ]);
+        $result = $query === ''
+            ? $this->comicVine('issues', [
+                'filter' => 'volume:'.$volume, 'offset' => $offset, 'limit' => self::PAGE_SIZE,
+                'field_list' => 'id,name,issue_number,cover_date,volume,image',
+            ])
+            : $this->comicIssuesByPrefix($volume, $query, $offset);
 
         return $this->results($result['results'], $result['number_of_total_results'] ?? 0, $offset, fn ($row) => [
             'id' => (string) ($row['id'] ?? ''),
@@ -81,6 +86,41 @@ class ReadingCatalog
             'context' => $row['cover_date'] ?? null,
             'cover_url' => $this->coverUrl($row['image']['original_url'] ?? null),
         ]);
+    }
+
+    private function comicIssuesByPrefix(string $volume, string $prefix, int $offset): array
+    {
+        $matches = [];
+        $cursor = 0;
+        do {
+            // Escanear páginas completas: filtrar solo los 12 visibles perdería coincidencias.
+            $key = 'reading-catalog:issues:'.$volume.':'.$cursor;
+            try {
+                // Dos consultas concurrentes reutilizan la misma descarga en frío.
+                $batch = Cache::lock($key.':lock', 10)->block(7, fn () =>
+                    Cache::remember($key, now()->addMinutes(15), fn () =>
+                        $this->comicVine('issues', [
+                            'filter' => 'volume:'.$volume, 'offset' => $cursor, 'limit' => 100,
+                            'sort' => 'id:asc',
+                            'field_list' => 'id,name,issue_number,cover_date,volume,image',
+                        ])));
+            } catch (LockTimeoutException) {
+                $this->unavailable('La colección se está consultando. Inténtalo de nuevo en unos segundos.');
+            }
+            $rows = $batch['results'];
+            foreach ($rows as $row) {
+                if (is_array($row) && str_starts_with(mb_strtolower((string) ($row['issue_number'] ?? '')), mb_strtolower($prefix))) {
+                    $matches[] = $row;
+                }
+            }
+            $cursor += count($rows);
+            $total = (int) ($batch['number_of_total_results'] ?? $cursor);
+        } while ($rows !== [] && $cursor < $total && count($matches) <= $offset + self::PAGE_SIZE);
+
+        return [
+            'results' => array_slice($matches, $offset, self::PAGE_SIZE),
+            'number_of_total_results' => count($matches),
+        ];
     }
 
     public function preview(string $category, string $id): array

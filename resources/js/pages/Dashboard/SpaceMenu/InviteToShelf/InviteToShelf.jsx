@@ -1,5 +1,6 @@
 // Formulario de invitación; resultados comunes y errores solo bajo el campo.
 
+import ActionButton from "../../../../components/ActionButton/ActionButton";
 import Field from "../../../../components/Field/Field";
 
 export default function InviteToShelf({ spaceUrl, invite }) {
@@ -22,9 +23,9 @@ export default function InviteToShelf({ spaceUrl, invite }) {
         onChange={(event) => invite.setData("username", event.target.value)}
         error={invite.errors.username}
       />
-      <button disabled={invite.processing}>
+      <ActionButton type="submit" tone="primary" disabled={invite.processing}>
         {invite.processing ? "Enviando…" : "Invitar"}
-      </button>
+      </ActionButton>
     </form>
   );
 }

@@ -9,6 +9,7 @@ use Closure;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
@@ -30,21 +31,14 @@ class PlaceController extends Controller
     {
         $data = $request->validate(['q' => 'required|string|max:255']);
 
-        $parameters = ['text' => $data['q']];
-        $results = $geoapify->geocode('search', $parameters);
-
-        if (count($results) < 5) {
-            try {
-                $suggestions = $geoapify->geocode('autocomplete', $parameters);
-                $results = collect([...$results, ...$suggestions])
-                    ->uniqueStrict(fn (array $place) => [$place['address'], $place['latitude'], $place['longitude']])
-                    ->take(5)->values()->all();
-            } catch (ValidationException $exception) {
-                if ($results === []) {
-                    throw $exception;
-                }
-            }
-        }
+        $query = trim($data['q']);
+        $key = 'place-search:v1:'.hash('sha256', mb_strtolower($query));
+        $results = Cache::remember($key, now()->addMinutes(5), function () use ($geoapify, $query) {
+            $parameters = ['text' => $query];
+            $results = $geoapify->geocode('search', $parameters);
+            // No retrasar una coincidencia válida para completar cinco sugerencias.
+            return $results === [] ? $geoapify->geocode('autocomplete', $parameters) : $results;
+        });
 
         return response()->json($results);
     }
@@ -63,10 +57,10 @@ class PlaceController extends Controller
         $data = $request->validate([
             ...$this->coordinates(),
             'mode' => 'required|in:search,map,manual',
-            'name' => 'required_unless:mode,map|nullable|string|max:255',
-            'note' => 'nullable|string|max:5000',
+            'name' => 'required_unless:mode,map|nullable|string|max:50',
+            'note' => 'nullable|string|max:500',
             'list_id' => 'nullable|integer|min:1',
-            'list_name' => 'required_without:list_id|nullable|string|max:255',
+            'list_name' => 'required_without:list_id|nullable|string|max:50',
             'list_emoji' => 'nullable|string|max:32',
         ]);
 
@@ -104,8 +98,8 @@ class PlaceController extends Controller
             $place = $this->placeInSpace($space, $placeId);
             $place->update($request->validate([
                 ...$this->coordinates(),
-                'name' => 'required|string|max:255',
-                'note' => 'nullable|string|max:5000',
+                'name' => 'required|string|max:50',
+                'note' => 'nullable|string|max:500',
             ]));
         });
 
@@ -177,7 +171,7 @@ class PlaceController extends Controller
 
     private function listRules(): array
     {
-        return ['name' => 'required|string|max:255', 'emoji' => 'nullable|string|max:32'];
+        return ['name' => 'required|string|max:50', 'emoji' => 'nullable|string|max:32'];
     }
 
     private function coordinates(): array

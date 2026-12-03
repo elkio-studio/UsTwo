@@ -1,5 +1,6 @@
 // Creación explícita de una lista sin navegar ni perder el deseo en preparación.
 
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 
 import { useEffect, useId, useRef, useState } from "react";
@@ -7,7 +8,8 @@ import Field from "../../../components/Field/Field";
 import wishRequest from "../../../utils/wishRequest";
 import { router } from "@inertiajs/react";
 import { createRequestGate } from "../../../utils/feedback";
-import styles from "./WishListForm.module.css";
+import FormDialog from "../../../components/FormDialog/FormDialog";
+import FormActions from "../../../components/FormActions/FormActions";
 
 export default function WishListForm({ url, onCreated, onCancel }) {
   const feedback = useActionFeedback();
@@ -75,36 +77,35 @@ export default function WishListForm({ url, onCreated, onCancel }) {
   }
 
   return (
-    <dialog
+    <FormDialog
       id="wish-list-creation"
       ref={dialog}
-      className={styles.dialog}
-      aria-labelledby={titleId}
+      title="Crear lista"
+      titleId={titleId}
       onCancel={(event) => {
         event.preventDefault();
         cancel();
       }}
     >
-      <form onSubmit={create} className={styles.form} aria-busy={loading}>
-        <h2 id={titleId}>Crear lista</h2>
+      <form onSubmit={create} aria-busy={loading}>
         <Field
           label="Nombre de la lista"
           autoFocus
           required
-          maxLength={255}
+          maxLength={50}
           value={name}
           onChange={(event) => setName(event.target.value)}
           error={error}
         />
-        <div className={styles.actions}>
-          <button disabled={loading}>
+        <FormActions>
+          <ActionButton type="submit" tone="primary" disabled={loading}>
             {loading ? "Creando…" : "Crear lista"}
-          </button>
-          <button type="button" disabled={loading} onClick={cancel}>
+          </ActionButton>
+          <ActionButton type="button" disabled={loading} onClick={cancel}>
             Cancelar
-          </button>
-        </div>
+          </ActionButton>
+        </FormActions>
       </form>
-    </dialog>
+    </FormDialog>
   );
 }
