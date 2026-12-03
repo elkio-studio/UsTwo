@@ -173,7 +173,7 @@ coincidencias y la orientación durante el movimiento se conservan. Acceso,
 registro y cierre de sesión quedan fuera de esta migración. No cambian permisos,
 cascadas ni reglas de edición de las colecciones.
 Los invitados pueden salir de ella. La persona invitada responde desde el
-botón circular de la esquina inferior izquierda. El menú de tu `@usuario`
+desplegable de su `@usuario` en el header, junto a las acciones de cuenta. El menú de tu `@usuario`
 abre **Mi cuenta**, donde puedes cambiar tus credenciales y consultar tu rol
 en cada estantería. El botón `+` permite colocar o mover Películas y
 Series en huecos libres. Mover un cajón conserva su colección.
@@ -210,6 +210,15 @@ ya vinculadas sin cambiar sus títulos, fechas ni valoraciones.
 Si PHP en Windows devuelve el error cURL 60, configura `curl.cainfo` en
 el `php.ini` independiente de UsTwo con un archivo PEM de certificados raíz
 de confianza. Mantén habilitada la verificación TLS.
+
+Si devuelve cURL 77, comprueba que la ruta del PEM existe: la instalación
+de Codex puede conservar en `php.ini` la ruta anterior a su ubicación bajo
+LocalCache. En el arranque del servidor PHP local, añade antes de `-S`
+`-d "curl.cainfo=$php85Dir/ustwo-windows-ca.pem"` y
+`-d "openssl.cafile=$php85Dir/ustwo-windows-ca.pem"`, comprobando primero
+que ese archivo existe junto al PHP 8.5 utilizado. Esto corrige solo el proceso,
+sin editar `.env` o el `php.ini` y sin desactivar TLS. El 03/12/2026 se
+verificaron los cinco catálogos/buscadores y una tesela con esa configuración.
 
 En otra terminal, desde la misma raíz:
 
