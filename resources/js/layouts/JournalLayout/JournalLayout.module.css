@@ -1,4 +1,15 @@
 .journal {
+  --journal-panel-background:
+    linear-gradient(
+      135deg,
+      var(--palette-space-panel-light),
+      var(--palette-space-panel-shadow)
+    ),
+    url("../../../images/estanteria/cajon/frente-roble.webp") center / cover,
+    var(--palette-space-panel-surface);
+  --journal-panel-text: var(--color-warm-linen);
+  --journal-panel-border: var(--palette-cinema-border);
+  --journal-panel-focus: var(--palette-shelf-focus);
   width: min(100% - 2rem, 48rem);
   margin-inline: auto;
   padding-bottom: 4rem;
@@ -22,6 +33,8 @@
 }
 
 .header {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -68,7 +81,7 @@
   color: inherit;
 }
 
-.journal[data-theme="shelf"] .actions>button {
+.journal[data-theme="shelf"] .actions > button {
   border-color: var(--palette-shelf-control-border);
   background: var(--shelf-wall);
 }
@@ -87,6 +100,8 @@
 }
 
 .actions {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

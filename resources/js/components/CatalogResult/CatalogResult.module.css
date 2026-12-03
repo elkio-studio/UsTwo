@@ -1,0 +1,8 @@
+.title,
+.context {
+  display: block;
+}
+
+.context {
+  margin-top: 0.2rem;
+}

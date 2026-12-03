@@ -1,0 +1,26 @@
+.dialog {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  margin: auto;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-control-border);
+  border-radius: var(--radius-control);
+}
+.dialog::backdrop {
+  background: var(--palette-shelf-backdrop);
+}
+.dialog h2 {
+  margin: 0 0 var(--space-medium);
+  font-family: var(--font-display);
+}
+.dialog form {
+  display: grid;
+  gap: var(--space-medium);
+}
+.dialog form [data-field] {
+  margin: 0;
+  max-width: none;
+}

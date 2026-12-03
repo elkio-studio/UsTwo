@@ -1,5 +1,6 @@
 // Edición de usuario y contraseña de la sesión.
 
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import useForm from "../../../hooks/useFeedbackForm";
 
 import { usePage } from "@inertiajs/react";
@@ -74,7 +75,9 @@ export default function CredentialsForm({ className }) {
             }
           />
         )}
-        <button disabled={form.processing}>Guardar cambios</button>
+        <ActionButton type="submit" tone="primary" disabled={form.processing}>
+          Guardar cambios
+        </ActionButton>
       </form>
     </section>
   );

@@ -1,7 +1,9 @@
 // Edición de la valoración personal.
 
+import ActionButton from "../../components/ActionButton/ActionButton";
 import useForm from "../../hooks/useFeedbackForm";
 
+import { useId } from "react";
 import Field from "../Field/Field";
 
 export default function CollectionRatingForm({
@@ -10,6 +12,7 @@ export default function CollectionRatingForm({
   className,
   readOnly = false,
 }) {
+  const hintId = useId();
   const rating = useForm(
     {
       score: ownRating?.score ?? "",
@@ -42,15 +45,22 @@ export default function CollectionRatingForm({
         <Field
           label="Tu nota"
           multiline
+          showCount
           disabled={readOnly}
-          maxLength={5000}
+          maxLength={500}
+          aria-describedby={hintId}
           value={rating.data.note}
           onChange={(event) => rating.setData("note", event.target.value)}
           error={rating.errors.note}
         />
-        <button disabled={readOnly || rating.processing}>
+        <p id={hintId}>Máximo 500 caracteres.</p>
+        <ActionButton
+          type="submit"
+          tone="primary"
+          disabled={readOnly || rating.processing}
+        >
           Guardar mi valoración
-        </button>
+        </ActionButton>
       </form>
     </details>
   );

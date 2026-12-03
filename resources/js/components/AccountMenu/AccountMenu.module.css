@@ -1,0 +1,87 @@
+.accountMenu {
+  position: relative;
+}
+
+.accountMenu > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control-min-height);
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  list-style: none;
+  cursor: var(--cursor-interactive);
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  position: absolute;
+  z-index: 20;
+  inset: calc(100% + 0.4rem) 0 auto auto;
+  width: min(23rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 8rem);
+  overflow: auto;
+  padding: var(--space-medium);
+  border: 1px solid var(--journal-panel-border);
+  border-radius: var(--radius-control);
+  background: var(--journal-panel-background);
+  color: var(--journal-panel-text);
+  --color-focus: var(--journal-panel-focus);
+  --color-control-border: var(--color-warm-border);
+  --color-surface: var(--palette-space-panel-surface);
+  --color-error: var(--palette-warm-error);
+}
+
+.accountActions a,
+.accountActions button {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+  padding: 0.45rem 0.75rem;
+  border: var(--border-width) solid var(--color-warm-border);
+  border-radius: var(--radius-control);
+  background: var(--color-warm-linen);
+  color: var(--color-warm-ink);
+  --color-focus: var(--color-warm-focus);
+  text-decoration: none;
+}
+
+.accountActions :is(a, button):hover {
+  background: var(--color-warm-hover);
+}
+
+.accountActions {
+  display: grid;
+  gap: 0.35rem;
+}
+.invitations {
+  margin-top: var(--space-small);
+  padding: var(--space-medium) 0.5rem 0.5rem;
+  border-top: var(--border-width) solid var(--color-warm-border);
+  overflow-wrap: anywhere;
+}
+.badge {
+  min-width: 1.4rem;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: var(--palette-badge-background);
+  color: var(--color-warm-ink);
+  text-align: center;
+}
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 42rem) {
+  .accountMenu {
+    position: static;
+  }
+  .panel {
+    width: min(22rem, 100%);
+  }
+}

@@ -1,0 +1,13 @@
+.list {
+  overflow-wrap: anywhere;
+}
+.list ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+.list li + li {
+  margin-top: var(--space-medium);
+  padding-top: var(--space-medium);
+  border-top: var(--border-width) solid var(--color-warm-border);
+}

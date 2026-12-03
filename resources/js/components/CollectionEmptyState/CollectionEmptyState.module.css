@@ -1,0 +1,6 @@
+.empty {
+  margin-block: 1.5rem;
+  padding: 1rem;
+  border: var(--border-width) dashed var(--color-divider);
+  overflow-wrap: anywhere;
+}

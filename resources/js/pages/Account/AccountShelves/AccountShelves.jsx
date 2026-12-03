@@ -1,5 +1,6 @@
 // Estanterías de la cuenta, roles y acciones de pertenencia.
 
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 
 import { Link } from "@inertiajs/react";
@@ -24,7 +25,7 @@ export default function AccountShelves({ spaces, className }) {
                 {isOwner ? (
                   <Link href={`/${slug}?editar=1`}>Editar estantería</Link>
                 ) : (
-                  <button
+                  <ActionButton
                     type="button"
                     onClick={(event) =>
                       feedback.confirm(
@@ -40,7 +41,7 @@ export default function AccountShelves({ spaces, className }) {
                     }
                   >
                     Salir de la estantería
-                  </button>
+                  </ActionButton>
                 )}
               </div>
             </li>
