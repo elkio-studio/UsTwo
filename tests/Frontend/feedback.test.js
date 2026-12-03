@@ -204,3 +204,20 @@ test("errores HTTP y generales se traducen sin exponer mensajes internos", () =>
     feedbackText.conflict,
   );
 });
+
+test("los fallos de búsqueda e inversa conservan mensajes distintos y reconocidos", () => {
+  assert.notEqual(feedbackText.geocodingSearch, feedbackText.geocodingReverse);
+  assert.match(feedbackText.geocodingSearch, /pulsa Buscar/);
+  assert.match(
+    feedbackText.geocodingReverse,
+    /coordenadas seleccionadas se conservan/,
+  );
+  assert.equal(
+    generalErrorMessage(feedbackText.geocodingSearch),
+    feedbackText.geocodingSearch,
+  );
+  assert.equal(
+    generalErrorMessage(feedbackText.geocodingReverse),
+    feedbackText.geocodingReverse,
+  );
+});

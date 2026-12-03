@@ -100,6 +100,21 @@ class SharedSpacesTest extends TestCase
         $this->get('/mi/cuenta')->assertRedirect('/acceso');
     }
 
+    public function test_shelf_names_accept_50_and_reject_51_without_truncating_legacy(): void
+    {
+        $this->withoutVite();
+        $owner = $this->account('owner');
+        $space = $this->space($owner, 'Casa');
+        $this->actingAs($owner)->post('/espacios', ['name' => str_repeat('a', 51)])->assertSessionHasErrors('name');
+        $this->post('/espacios', ['name' => str_repeat('a', 50)])->assertRedirect();
+        $this->patch('/espacios/'.$space->id, ['name' => str_repeat('b', 50)])->assertRedirect();
+        $this->patch('/espacios/'.$space->id, ['name' => str_repeat('b', 51)])->assertSessionHasErrors('name');
+        $this->assertSame(str_repeat('b', 50), $space->fresh()->name);
+        $space->update(['name' => str_repeat('l', 80)]);
+        $this->get('/')->assertOk();
+        $this->assertSame(80, strlen($space->fresh()->name));
+    }
+
     public function test_invitation_results_distinguish_creation_and_pending_without_duplicates(): void
     {
         $this->withoutVite();
@@ -128,6 +143,9 @@ class SharedSpacesTest extends TestCase
         $this->actingAs($guest)->post($url, ['username' => 'owner'])->assertNotFound()
             ->assertInertiaFlashMissing('actionResult');
         $space->members()->attach($guest);
+        $this->actingAs($owner)->post($url, ['username' => 'guest'])
+            ->assertSessionHasErrors(['username' => 'Ese usuario ya está invitado y forma parte de esta estantería.']);
+        $this->actingAs($guest);
         $this->post($url, ['username' => 'owner'])->assertForbidden()
             ->assertInertiaFlashMissing('actionResult');
         $this->post('/salir');

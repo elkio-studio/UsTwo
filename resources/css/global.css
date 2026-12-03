@@ -14,8 +14,9 @@
   --color-control-border: #62786c;
   --color-surface: #fffdfa;
   --color-link: #24564f;
-  --color-focus: #1d4ed8;
+  --color-focus: var(--color-warm-focus);
   --color-brand: #24564f;
+  --color-action-text: var(--color-surface);
   --color-divider: #a4b8ae;
   --color-error: #9b242b;
   --color-notice-success-border: #15803d;
@@ -30,6 +31,9 @@
   --color-warm-border: #9d7659;
   --color-warm-surface: #fff9ed;
   --color-warm-focus: #99401d;
+  --color-warm-hover: #d9b891;
+  --color-action-danger: #a52e32;
+  --color-action-success: #24564f;
   --color-reading-cover: #dedede;
 
   /* Espaciado, controles e interacción */
@@ -195,7 +199,13 @@ body:has([data-theme="cinema"]) {
   color: var(--color-warm-linen);
 }
 
+[data-theme="shelf"] {
+  --color-focus: var(--palette-shelf-focus);
+}
+
 [data-theme="cinema"] {
+  --color-text: var(--color-warm-linen);
+  --color-action-text: var(--color-warm-ink);
   --color-link: var(--palette-cinema-link);
   --color-brand: var(--palette-cinema-link);
   --color-divider: var(--palette-cinema-border);

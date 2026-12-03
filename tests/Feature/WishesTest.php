@@ -189,6 +189,23 @@ class WishesTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_wish_titles_lists_and_descriptions_use_the_content_limits(): void
+    {
+        $this->actingAs($this->owner);
+        $this->postJson($this->base.'/listas', ['name' => str_repeat('a', 51)])->assertUnprocessable()->assertJsonValidationErrors('name');
+        $this->postJson($this->base.'/listas', ['name' => str_repeat('a', 50)])->assertCreated();
+        $list = $this->space->wishLists()->sole();
+        $input = ['list_id' => $list->id, 'url' => 'https://example.com', 'title' => str_repeat('a', 50), 'description' => str_repeat('a', 500)];
+        $this->post($this->base, $input)->assertRedirect();
+        $wish = Wish::sole();
+        $this->patch($this->base.'/'.$wish->id, array_replace($input, ['title' => str_repeat('a', 51)]))->assertSessionHasErrors('title');
+        $this->patch($this->base.'/'.$wish->id, array_replace($input, ['description' => str_repeat('a', 501)]))->assertSessionHasErrors('description');
+        $this->assertSame(500, strlen($wish->fresh()->description));
+        $wish->update(['title' => str_repeat('l', 80), 'description' => str_repeat('l', 700)]);
+        $this->patch($this->base.'/'.$wish->id, array_replace($input, ['title' => $wish->title, 'description' => $wish->description]))->assertSessionHasErrors(['title', 'description']);
+        $this->assertSame(700, strlen($wish->fresh()->description));
+    }
+
     public function test_edit_validation_keeps_every_previous_value_and_input(): void
     {
         Http::preventStrayRequests();
@@ -198,7 +215,7 @@ class WishesTest extends TestCase
         $url = $this->base.'/'.$wish->id;
         $valid = ['list_id' => $list->id, 'url' => 'https://example.com', 'title' => 'Conservar input'];
         $cases = [
-            ['title' => '   '], ['title' => str_repeat('x', 256)], ['description' => str_repeat('x', 5001)],
+            ['title' => '   '], ['title' => str_repeat('x', 51)], ['description' => str_repeat('x', 501)],
             ['url' => 'javascript:alert(1)'], ['url' => 'https://user:pass@example.com'],
             ['url' => 'https://127.1'], ['url' => 'https://example.com\\@localhost'],
             ['price' => '-1'], ['price' => '1.234'], ['price' => '100000000'], ['price' => '1e3'],
@@ -312,7 +329,7 @@ class WishesTest extends TestCase
             'space_id' => 999999, 'id' => 999999])->assertRedirect($this->base.'?list='.$two->id);
         $this->assertDatabaseHas('wish_lists', ['id' => $one->id, 'name' => 'Renombrada', 'space_id' => $this->space->id]);
         $this->assertSame($before, $wish->fresh()->getAttributes());
-        foreach (['   ', str_repeat('x', 256)] as $name) {
+        foreach (['   ', str_repeat('x', 51)] as $name) {
             $this->from($this->base)->patch($url, ['name' => $name])->assertSessionHasErrors('name');
             $this->assertSame('Renombrada', $one->fresh()->name);
             $this->assertSame($before, $wish->fresh()->getAttributes());

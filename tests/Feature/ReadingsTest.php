@@ -137,7 +137,7 @@ class ReadingsTest extends TestCase
         config(['services.comic_vine.key' => 'test-credential']);
         Http::preventStrayRequests();
         Http::fake([
-            'comicvine.gamespot.com/api/search/*' => Http::response(['status_code' => 1, 'results' => [
+            'comicvine.gamespot.com/api/volumes/*' => Http::response(['status_code' => 1, 'results' => [
                 ['id' => 796, 'name' => 'Batman', 'start_year' => '1940'],
                 ['id' => 91273, 'name' => 'Batman', 'start_year' => '2016', 'publisher' => ['name' => 'DC Comics']],
             ]]),
@@ -161,7 +161,7 @@ class ReadingsTest extends TestCase
             ->assertJsonPath('items.1.context', '2016 · DC Comics');
         $this->getJson($url.'/catalogo?category=comics&volume=91273&q=4')->assertOk()
             ->assertJsonPath('items.0.id', '542596');
-        Http::assertSent(fn ($request) => str_contains(urldecode($request->url()), 'filter=volume:91273,issue_number:4'));
+        Http::assertSent(fn ($request) => str_contains(urldecode($request->url()), 'filter=volume:91273'));
         $selection = $this->preview($url, 'comics', '542596')->assertJsonPath('reading.cover_url', 'https://example.com/batman.jpg')->json('selection');
         $input = ['category' => 'comics', 'selection' => $selection];
         $this->post($url, $input)->assertRedirect($url.'?category=comics');
@@ -175,6 +175,72 @@ class ReadingsTest extends TestCase
         $this->post($url, ['category' => 'comics', 'selection' => $collection])->assertRedirect($url.'?category=comics');
         $this->assertDatabaseCount('readings', 3);
         $this->assertDatabaseHas('readings', ['provider' => 'comic_vine', 'record_type' => 'issue', 'external_id' => '200']);
+    }
+
+    public function test_manual_reading_content_is_limited_to_50_and_500(): void
+    {
+        $member = $this->account();
+        $url = $this->shelf('Casa', $member);
+        $this->actingAs($member);
+        foreach (['books', 'manga', 'comics'] as $category) {
+            $title = $category[0].str_repeat('a', 49);
+            $this->post($url, ['category' => $category, 'title' => $title.'x'])->assertSessionHasErrors('title');
+            $this->post($url, ['category' => $category, 'title' => $title, 'description' => str_repeat('a', 501)])->assertSessionHasErrors('description');
+            $this->post($url, ['category' => $category, 'title' => $title, 'description' => str_repeat('a', 500)])->assertRedirect();
+            $reading = Reading::where('category', $category)->sole();
+            $this->patchMetadata($url.'/'.$reading->id, ['title' => $title.'x'])->assertSessionHasErrors('title');
+            $this->patchMetadata($url.'/'.$reading->id, ['description' => str_repeat('a', 501)])->assertSessionHasErrors('description');
+            $this->assertSame(500, strlen($reading->fresh()->description));
+        }
+    }
+
+    public function test_short_book_queries_do_not_reach_the_provider(): void
+    {
+        $member = $this->account();
+        $url = $this->shelf('Casa', $member);
+        Http::preventStrayRequests();
+        $this->actingAs($member)->getJson($url.'/catalogo?category=books&q=ha')
+            ->assertUnprocessable()->assertJsonValidationErrors('q');
+        Http::assertNothingSent();
+    }
+
+    public function test_partial_book_and_comic_titles_use_partial_provider_queries(): void
+    {
+        config(['services.comic_vine.key' => 'test-credential']);
+        $catalog = app(\App\Services\ReadingCatalog::class);
+        Http::preventStrayRequests();
+        Http::fake([
+            'openlibrary.org/search.json*' => Http::response(['docs' => [], 'numFound' => 0]),
+            'comicvine.gamespot.com/api/volumes/*' => Http::response(['status_code' => 1, 'results' => []]),
+        ]);
+        $catalog->search('books', 'har', 1, null);
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'openlibrary.org') && $r['q'] === 'title:(har*)' && ! isset($r['title']));
+        $catalog->search('comics', 'spide', 2, null);
+        Http::assertSent(fn ($r) => str_contains($r->url(), '/volumes/') && $r['filter'] === 'name:spide' && $r['offset'] === 12);
+    }
+
+    public function test_comic_issue_prefix_search_scans_all_provider_pages_and_paginates_matches(): void
+    {
+        config(['services.comic_vine.key' => 'test-credential']);
+        Http::preventStrayRequests();
+        Http::fake(['comicvine.gamespot.com/api/issues/*' => function ($request) {
+            $start = (int) $request['offset'] + 1;
+            $end = min($start + 99, 130);
+            return Http::response(['status_code' => 1, 'number_of_total_results' => 130,
+                'results' => array_map(fn ($n) => ['id' => $n, 'issue_number' => (string) $n, 'volume' => ['name' => 'Prueba']], range($start, $end)),
+            ]);
+        }]);
+        $catalog = app(\App\Services\ReadingCatalog::class);
+        $first = $catalog->search('comics', '1', 1, '98765');
+        $this->assertCount(12, $first['items']);
+        $this->assertSame(['1','10','11','12','13','14','15','16','17','18','19','100'], array_column($first['items'], 'id'));
+        $this->assertTrue($first['hasMore']);
+        $second = $catalog->search('comics', '1', 2, '98765');
+        $this->assertSame('101', $second['items'][0]['id']);
+        $last = $catalog->search('comics', '1', 4, '98765');
+        $this->assertSame('125', $last['items'][0]['id']);
+        $this->assertFalse($last['hasMore']);
+        Http::assertSentCount(2);
     }
 
     public function test_an_empty_catalog_and_rate_limit_keep_manual_entry_available(): void
@@ -317,10 +383,10 @@ class ReadingsTest extends TestCase
             [$reading, $url, $entry] = $this->savedReading($member, ['category' => $category]);
             $reading->ratings()->create(['user_id' => $member->id, 'score' => 70, 'note' => 'Personal']);
             $this->actingAs($member)->from($entry)->patchMetadata($entry, [
-                'author' => 'Autora', 'publication_date' => '2020-01-02', 'description' => str_repeat('a', 20000),
+                'author' => 'Autora', 'publication_date' => '2020-01-02', 'description' => str_repeat('a', 500),
             ])->assertRedirect($entry);
-            $this->assertSame(20000, strlen($reading->fresh()->description));
-            $this->patchMetadata($entry, ['author' => 'No guardar', 'description' => str_repeat('a', 20001)])
+            $this->assertSame(500, strlen($reading->fresh()->description));
+            $this->patchMetadata($entry, ['author' => 'No guardar', 'description' => str_repeat('a', 501)])
                 ->assertSessionHasErrors('description');
             $this->assertSame('Autora', $reading->fresh()->author);
             $this->patchMetadata($entry, ['author' => '', 'publication_date' => '', 'description' => ''])->assertRedirect($entry);
@@ -487,7 +553,7 @@ class ReadingsTest extends TestCase
         $stranger = $this->account('ale');
         $ratingUrl = $entry.'/valoracion';
         $other = $this->shelf('Otra', $owner).'/'.$reading->id.'/valoracion';
-        $input = ['score' => 42, 'note' => str_repeat('a', 5000)];
+        $input = ['score' => 42, 'note' => str_repeat('a', 500)];
 
         $this->put($ratingUrl, $input)->assertRedirect('/acceso');
         $this->actingAs($stranger)->put($ratingUrl, $input)->assertNotFound();
@@ -497,8 +563,14 @@ class ReadingsTest extends TestCase
         foreach ([-1, 101, 4.5] as $score) {
             $this->put($ratingUrl, ['score' => $score, 'note' => null])->assertSessionHasErrors('score');
         }
-        $this->put($ratingUrl, ['score' => null, 'note' => str_repeat('a', 5001)])->assertSessionHasErrors('note');
+        $this->put($ratingUrl, ['score' => null, 'note' => str_repeat('a', 501)])->assertSessionHasErrors('note');
         $this->assertDatabaseHas('reading_ratings', ['reading_id' => $reading->id, 'user_id' => $owner->id] + $input);
+        $legacy = str_repeat('l', 3000);
+        $reading->ratings()->where('user_id', $owner->id)->update(['note' => $legacy]);
+        $this->get($entry)->assertInertia(fn (Assert $page) => $page->where('reading.ratings.0.note', $legacy));
+        $this->put($ratingUrl, ['score' => 80, 'note' => $legacy])
+            ->assertSessionHasErrors('note')->assertSessionHasInput('note', $legacy);
+        $this->assertDatabaseHas('reading_ratings', ['reading_id' => $reading->id, 'score' => 42, 'note' => $legacy]);
         $this->put($ratingUrl, ['score' => null, 'note' => null])->assertRedirect($url.'?category=books');
         $this->assertDatabaseHas('reading_ratings', ['reading_id' => $reading->id, 'user_id' => $owner->id, 'score' => null, 'note' => null]);
 

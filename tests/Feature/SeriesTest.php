@@ -82,12 +82,15 @@ class SeriesTest extends TestCase
         $this->put($detail.'/valoracion', ['score' => 90, 'note' => null])->assertRedirect($this->url);
         $this->assertDatabaseHas('series_ratings', ['series_id' => $series->id, 'user_id' => $this->guest->id, 'score' => 90]);
 
-        foreach (range(1, 12) as $number) {
+        foreach (range(1, 14) as $number) {
             $this->space->series()->create(['title' => "Serie {$number}", 'watched_on' => '2024-02-01']);
         }
         $this->get($this->url)->assertInertia(fn (Assert $page) => $page->where('series', true)
-            ->has('movies', 12)->where('movies.0.title', 'Serie 12')->where('pagination.last', 2));
-        $this->get($this->url.'?page=2')->assertInertia(fn (Assert $page) => $page->has('movies', 1)->where('movies.0.title', 'Editada'));
+            ->has('movies', 14)->where('movies.0.title', 'Serie 14')->where('pagination.last', 2)
+            ->where('pagination.previous', null)->where('pagination.next', url($this->url).'?page=2'));
+        $this->get($this->url.'?page=2')->assertInertia(fn (Assert $page) => $page->has('movies', 1)->where('movies.0.title', 'Editada')
+            ->where('pagination.previous', url($this->url).'?page=1')->where('pagination.next', null));
+        $this->get($this->url.'?page=3')->assertRedirect($this->url.'?page=2');
         $this->delete($detail)->assertSessionHasErrors('confirmed');
         $this->delete($detail, ['confirmed' => true])->assertRedirect($this->url);
         $this->assertDatabaseMissing('series_ratings', ['series_id' => $series->id]);

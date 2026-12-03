@@ -77,14 +77,14 @@ class MvpTest extends TestCase
             $entry->ratings()->create(['user_id' => $this->angel->id, 'score' => 80, 'note' => 'Conservar']);
             $url = '/espacios/'.$this->space->id.'/'.($collection === 'movies' ? 'peliculas' : 'series').'/'.$entry->id;
             $this->actingAs($this->alejandra)->from($url);
-            $this->patchMetadata($url, ['title' => 'Corregida', 'overview' => str_repeat('a', 20000)])
+            $this->patchMetadata($url, ['title' => 'Corregida', 'overview' => str_repeat('a', 500)])
                 ->assertRedirect($url);
             $this->assertSame('Corregida', $entry->fresh()->title);
-            $this->assertSame(20000, strlen($entry->fresh()->overview));
+            $this->assertSame(500, strlen($entry->fresh()->overview));
             $this->assertSame('2024-01-01', $entry->fresh()->watched_on);
-            foreach ([['title' => ' '], ['overview' => str_repeat('a', 20001)], ['release_year' => 999], ['watched_on' => 'invalid']] as $invalid) {
+            foreach ([['title' => ' '], ['overview' => str_repeat('a', 501)], ['release_year' => 999], ['watched_on' => 'invalid']] as $invalid) {
                 $this->patchMetadata($url, $invalid + ['overview' => 'No guardar'])->assertSessionHasErrors(array_key_first($invalid));
-                $this->assertSame(20000, strlen($entry->fresh()->overview));
+                $this->assertSame(500, strlen($entry->fresh()->overview));
             }
             $this->patchMetadata($url, ['overview' => '', 'release_year' => null])->assertRedirect($url);
             $this->assertNull($entry->fresh()->overview);
@@ -186,12 +186,19 @@ class MvpTest extends TestCase
             $url = '/espacios/'.$this->space->id.'/'.$path.'/'.$entry->id;
             $ratingUrl = $url.'/valoracion';
             $this->actingAs($this->angel)->from($url);
-            $this->put($ratingUrl, ['score' => 100, 'note' => str_repeat('a', 5000)])->assertRedirect();
+            $this->put($ratingUrl, ['score' => 100, 'note' => str_repeat('a', 500)])->assertRedirect();
             $before = $entry->ratings()->orderBy('user_id')->get(['user_id', 'score', 'note'])->toArray();
-            foreach ([['score' => -1, 'note' => null], ['score' => 101, 'note' => null], ['score' => 4.5, 'note' => null], ['score' => 80, 'note' => str_repeat('a', 5001)]] as $invalid) {
+            foreach ([['score' => -1, 'note' => null], ['score' => 101, 'note' => null], ['score' => 4.5, 'note' => null], ['score' => 80, 'note' => str_repeat('a', 501)]] as $invalid) {
                 $this->put($ratingUrl, $invalid)->assertSessionHasErrors();
                 $this->assertSame($before, $entry->ratings()->orderBy('user_id')->get(['user_id', 'score', 'note'])->toArray());
             }
+            $legacy = str_repeat('l', 3000);
+            $entry->ratings()->where('user_id', $this->angel->id)->update(['note' => $legacy]);
+            $this->get($url)->assertInertia(fn (Assert $page) => $page->where('movie.ratings.0.note', $legacy));
+            $this->put($ratingUrl, ['score' => 80, 'note' => $legacy])
+                ->assertSessionHasErrors('note')->assertSessionHasInput('note', $legacy);
+            $this->assertSame($legacy, $entry->ratings()->where('user_id', $this->angel->id)->value('note'));
+            $before = $entry->ratings()->orderBy('user_id')->get(['user_id', 'score', 'note'])->toArray();
             $fail = true;
             $table = $collection === 'movies' ? 'movie_ratings' : 'series_ratings';
             DB::connection()->beforeExecuting(function ($sql) use ($table, &$fail) {
@@ -226,17 +233,37 @@ class MvpTest extends TestCase
         $response->assertRedirect(route('movies.show', [$this->space, Movie::where('release_year', 2024)->firstOrFail()]));
     }
 
+    public function test_manual_collection_titles_accept_50_and_preserve_legacy_metadata(): void
+    {
+        $this->actingAs($this->angel);
+        foreach (['movies' => 'peliculas', 'series' => 'series'] as $collection => $path) {
+            $base = '/espacios/'.$this->space->id.'/'.$path;
+            $this->post($base, ['title' => str_repeat('a', 51), 'watched_on' => '2024-01-01'])->assertSessionHasErrors('title');
+            $this->post($base, ['title' => str_repeat('a', 50), 'watched_on' => '2024-01-01'])->assertRedirect();
+            $entry = $this->space->{$collection}()->sole();
+            $url = $base.'/'.$entry->id;
+            $this->patchMetadata($url, ['title' => str_repeat('b', 50)])->assertRedirect();
+            $this->patchMetadata($url, ['title' => str_repeat('b', 51)])->assertSessionHasErrors('title');
+            $entry->update(['title' => str_repeat('l', 80), 'overview' => str_repeat('l', 700)]);
+            $this->patchMetadata($url, ['watched_on' => '2024-01-02'])->assertRedirect();
+            $this->assertSame(80, strlen($entry->fresh()->title));
+            $this->assertSame(700, strlen($entry->fresh()->overview));
+        }
+    }
+
     public function test_movie_list_is_paginated_in_watch_order(): void
     {
-        foreach (range(1, 13) as $number) {
+        foreach (range(1, 15) as $number) {
             $this->space->movies()->create(['title' => 'Película '.$number, 'watched_on' => '2024-01-01']);
         }
 
         $this->actingAs($this->angel)->get($this->moviesUrl)->assertInertia(fn (Assert $page) => $page
-            ->has('movies', 12)->where('movies.0.title', 'Película 13')
-            ->where('pagination.page', 1)->where('pagination.last', 2));
+            ->has('movies', 14)->where('movies.0.title', 'Película 15')
+            ->where('pagination.page', 1)->where('pagination.last', 2)
+            ->where('pagination.previous', null)->where('pagination.next', url($this->moviesUrl).'?page=2'));
         $this->get($this->moviesUrl.'?page=2')->assertInertia(fn (Assert $page) => $page
-            ->has('movies', 1)->where('movies.0.title', 'Película 1')->where('pagination.next', null));
+            ->has('movies', 1)->where('movies.0.title', 'Película 1')->where('pagination.next', null)
+            ->where('pagination.previous', url($this->moviesUrl).'?page=1'));
         $this->get($this->moviesUrl.'?page=3')->assertRedirect($this->moviesUrl.'?page=2');
     }
 

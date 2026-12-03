@@ -58,8 +58,10 @@ export const feedbackText = {
     "La ficha seleccionada ya no está disponible. Elige otra ficha antes de guardar.",
   catalog:
     "No se pudo consultar el catálogo. Puedes volver a intentarlo o añadir la ficha manualmente.",
-  geocoding:
-    "No se pudo consultar el lugar. Puedes indicar el nombre y las coordenadas manualmente.",
+  geocodingSearch:
+    "No se pudo completar la búsqueda. Conservamos lo escrito; pulsa Buscar para reintentarlo o elige un punto en el mapa.",
+  geocodingReverse:
+    "No se pudo obtener un nombre para ese punto. Las coordenadas seleccionadas se conservan; escribe el nombre para guardarlo.",
 };
 export function resultMessage(result) {
   if (
@@ -75,7 +77,7 @@ export function resultMessage(result) {
       ? ` «${result.label}»`
       : "";
   if (result.outcome === "already_pending")
-    return `Ya hay una invitación pendiente${label}.`;
+    return `Ese usuario ya está invitado${label}.`;
   if (result.outcome === "already_absent")
     return `Ese acceso o invitación ya no está disponible${label}.`;
   if (result.outcome === "unchanged")
