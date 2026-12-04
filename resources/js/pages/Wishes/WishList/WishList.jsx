@@ -6,8 +6,9 @@ import styles from "./WishList.module.css";
 
 export default function WishList({ list, spaceId }) {
   const heading = useRef(null);
+  const section = useRef(null);
   return (
-    <section aria-labelledby="selected-wish-list">
+    <section ref={section} tabIndex={-1} className={styles.list} aria-labelledby="selected-wish-list">
       <h2 id="selected-wish-list" ref={heading} tabIndex={-1}>
         {list.name}
       </h2>
@@ -18,7 +19,12 @@ export default function WishList({ list, spaceId }) {
               key={wish.id}
               wish={wish}
               spaceId={spaceId}
-              onDeleted={() => heading.current?.focus()}
+              onDeleted={() => {
+                const target = heading.current?.getClientRects().length
+                  ? heading.current
+                  : section.current;
+                target?.focus();
+              }}
             />
           ))}
         </ul>

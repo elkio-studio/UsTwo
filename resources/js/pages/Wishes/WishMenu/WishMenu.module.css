@@ -7,6 +7,12 @@
 .actions > button {
   min-width: var(--control-min-height);
   padding-inline: 0.5rem;
+  border: 0;
+  background: transparent;
+}
+.actions > button:hover:not(:disabled) {
+  box-shadow: none;
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 .panel {
   position: absolute;

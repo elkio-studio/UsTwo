@@ -11,20 +11,22 @@
   min-height: var(--control-min-height);
   padding: 0.55rem 0.75rem;
   list-style: none;
-  border: var(--border-width) solid var(--color-warm-border);
-  border-radius: var(--radius-control);
-  background: var(--color-warm-linen);
-  color: var(--color-warm-ink);
+  border: var(--form-control-border-width, var(--border-width)) solid
+    var(--color-warm-border);
+  border-bottom-width: var(--form-control-bottom-width, var(--border-width));
+  border-radius: var(--form-control-radius, var(--radius-control));
+  background: var(--form-control-background, var(--color-warm-linen));
+  color: var(--form-control-color, var(--color-warm-ink));
   cursor: pointer;
   overflow-wrap: anywhere;
-  --color-focus: var(--color-warm-focus);
+  --color-focus: var(--form-control-focus, var(--color-warm-focus));
 }
 .selector > summary::-webkit-details-marker {
   display: none;
 }
 .selector > summary:hover,
 .options button:hover {
-  background: var(--color-warm-hover);
+  background: var(--form-control-hover, var(--color-warm-hover));
 }
 .options {
   display: grid;
@@ -34,8 +36,8 @@
   overflow: auto;
   padding: 0;
   border: 0;
-  color: var(--color-warm-ink);
-  --color-focus: var(--color-warm-focus);
+  color: var(--form-control-color, var(--color-warm-ink));
+  --color-focus: var(--form-control-focus, var(--color-warm-focus));
 }
 .options button {
   display: flex;
@@ -43,9 +45,11 @@
   gap: var(--space-small);
   min-height: var(--control-min-height);
   padding: 0.5rem 0.75rem;
-  background: var(--color-warm-linen);
-  border: var(--border-width) solid var(--color-warm-border);
-  border-radius: var(--radius-control);
+  background: var(--form-control-background, var(--color-warm-linen));
+  border: var(--form-control-border-width, var(--border-width)) solid
+    var(--color-warm-border);
+  border-bottom-width: var(--form-control-bottom-width, var(--border-width));
+  border-radius: var(--form-control-radius, var(--radius-control));
   cursor: pointer;
   overflow-wrap: anywhere;
 }
@@ -69,6 +73,29 @@
   text-align: start;
 }
 .options button[aria-pressed="true"] {
-  border-color: var(--color-warm-focus);
+  border-color: var(--form-control-selected-marker, var(--color-warm-focus));
+  background: var(
+    --form-control-selected-background,
+    var(--color-warm-surface)
+  );
+  box-shadow: inset 7px 0 0
+    var(--form-control-selected-marker, var(--color-warm-focus));
   font-weight: var(--font-weight-semibold);
+}
+
+.compact[open] > summary {
+  display: none;
+}
+.compact .options {
+  margin-top: 0;
+}
+.options button[aria-pressed="true"]:hover {
+  background: var(--form-control-hover, var(--color-warm-hover));
+}
+@media (width < 52rem) {
+  .compact > summary,
+  .compact .options button {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.875rem;
+  }
 }

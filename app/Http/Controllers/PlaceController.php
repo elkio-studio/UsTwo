@@ -32,7 +32,7 @@ class PlaceController extends Controller
         $data = $request->validate(['q' => 'required|string|max:255']);
 
         $query = trim($data['q']);
-        $key = 'place-search:v1:'.hash('sha256', mb_strtolower($query));
+        $key = 'place-search:v2:'.hash('sha256', mb_strtolower($query));
         $results = Cache::remember($key, now()->addMinutes(5), function () use ($geoapify, $query) {
             $parameters = ['text' => $query];
             $results = $geoapify->geocode('search', $parameters);

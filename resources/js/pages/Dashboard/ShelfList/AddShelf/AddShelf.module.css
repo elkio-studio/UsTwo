@@ -3,14 +3,12 @@
   width: 100%;
   min-height: var(--control-min-height);
   padding: 0.45rem 0.75rem;
-  border: var(--border-width) solid var(--color-warm-border);
-  border-radius: var(--radius-control);
-  color: var(--color-warm-ink);
+  border: 0;
+  color: var(--color-link);
   text-align: start;
   text-decoration: none;
   overflow-wrap: anywhere;
-  border-style: dashed;
-  background: var(--color-warm-surface);
+  background: transparent;
   cursor: var(--cursor-interactive);
   list-style: none;
 }
@@ -20,5 +18,5 @@
 }
 
 .summary:hover {
-  background: var(--color-warm-hover);
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }

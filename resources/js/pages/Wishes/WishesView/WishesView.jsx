@@ -3,6 +3,7 @@
 import ActionLink from "../../../components/ActionLink/ActionLink";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
 import { Link } from "@inertiajs/react";
+import ChoiceLinks from "../../../components/ChoiceLinks/ChoiceLinks";
 import { useRef } from "react";
 import WishList from "../WishList/WishList";
 import WishListActions from "../WishListActions/WishListActions";
@@ -17,12 +18,18 @@ export default function WishesView({
 }) {
   const selected = lists.find((list) => list.id === selectedListId);
   const navigation = useRef(null);
+  const mobileChoice = useRef(null);
   const addLink = useRef(null);
   function focusAfterDelete() {
     requestAnimationFrame(() => {
       const target =
-        navigation.current?.querySelector('[aria-current="page"]') ??
-        addLink.current;
+        [
+          ...(navigation.current?.querySelectorAll('[aria-current="page"]') ??
+            []),
+        ].find((link) => link.getClientRects().length) ??
+        (mobileChoice.current?.getClientRects().length
+          ? mobileChoice.current
+          : addLink.current);
       target?.focus();
     });
   }
@@ -34,6 +41,7 @@ export default function WishesView({
     >
       <ActionLink
         tone="primary"
+        className={styles.add}
         ref={addLink}
         href={`/espacios/${spaceId}/deseos/nuevo`}
       >
@@ -56,6 +64,40 @@ export default function WishesView({
               </Link>
             ))}
           </div>
+          <details
+            name="ustwo-panels"
+            className={styles.mobileChoice}
+            onToggle={(event) => {
+              if (event.currentTarget.open)
+                event.currentTarget
+                  .querySelector('[aria-current="page"]')
+                  ?.focus();
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape") return;
+              event.preventDefault();
+              event.currentTarget.open = false;
+              mobileChoice.current?.focus();
+            }}
+            onClick={(event) => {
+              if (!event.target.closest("a[href]")) return;
+              event.currentTarget.open = false;
+              mobileChoice.current?.focus();
+            }}
+          >
+            <summary ref={mobileChoice}>
+              <span>{selected?.name ?? "Tus listas"}</span>
+              <span aria-hidden="true">▾</span>
+            </summary>
+            <ChoiceLinks
+              options={lists.map((list) => ({
+                value: list.id,
+                label: list.name,
+                href: `/espacios/${spaceId}/deseos?list=${list.id}`,
+              }))}
+              activeValue={selectedListId}
+            />
+          </details>
           {selected && (
             <WishListActions
               key={selected.id}

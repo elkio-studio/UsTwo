@@ -3,6 +3,7 @@
 import { Head, Link } from "@inertiajs/react";
 import { useEffect, useRef } from "react";
 import AccountMenu from "../../components/AccountMenu/AccountMenu";
+import ActionLink from "../../components/ActionLink/ActionLink";
 import styles from "./JournalLayout.module.css";
 
 export default function JournalLayout({
@@ -63,10 +64,10 @@ export default function JournalLayout({
           )}
         </header>
         {back && (
-          <Link className={styles.back} href={back.href}>
+          <ActionLink tone="primary" className={styles.back} href={back.href}>
             <span aria-hidden="true">←</span>
             {back.label}
-          </Link>
+          </ActionLink>
         )}
         <h1 tabIndex={-1}>{title}</h1>
         {children}

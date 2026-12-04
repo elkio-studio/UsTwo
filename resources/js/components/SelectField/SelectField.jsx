@@ -11,6 +11,7 @@ export default function SelectField({
   error,
   placeholder = "Elige una opción",
   controlRef,
+  compactChoices = false,
 }) {
   const id = useId();
   const menu = useRef(null);
@@ -38,7 +39,14 @@ export default function SelectField({
       <span id={id + "-label"}>{label}</span>
       <details
         ref={menu}
-        className={styles.selector}
+        className={`${styles.selector} ${compactChoices ? styles.compact : ""}`}
+        onToggle={(event) => {
+          if (!compactChoices || !event.currentTarget.open) return;
+          const option =
+            event.currentTarget.querySelector('[aria-pressed="true"]') ??
+            event.currentTarget.querySelector("fieldset button");
+          option?.focus();
+        }}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.preventDefault();

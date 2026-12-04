@@ -38,7 +38,7 @@ export default function CollectionEntryDetail({
       <CollectionRatingForm
         ownRating={ownRating}
         url={url}
-        className={styles.section}
+        className={`${styles.section} ${styles.ratingSection}`}
       />
       <MovieMetadataForm
         movie={movie}

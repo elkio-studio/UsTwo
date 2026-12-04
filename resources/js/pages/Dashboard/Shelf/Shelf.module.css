@@ -6,6 +6,11 @@
   text-shadow: 0 2px 8px var(--shelf-wall);
 }
 
+.sceneHeading,
+.sceneTagline {
+  display: none;
+}
+
 .shelf {
   position: absolute;
   inset: 0;
@@ -358,6 +363,74 @@
     --candle-one-y: 19.7%;
     --candle-two-x: 77.4%;
     --candle-two-y: 22.2%;
+  }
+}
+
+@media (max-width: 42rem) {
+  .subtitle {
+    display: none;
+  }
+  .shelf {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    display: block;
+    container-type: normal;
+    flex: 0 0 auto;
+    width: calc(100% + 2rem);
+    min-height: 0;
+    margin-inline: -1rem;
+  }
+  .scene {
+    width: 100%;
+  }
+  .addDrawer,
+  .addDrawer:hover {
+    border: 0;
+    background: transparent;
+  }
+  .addDrawer::before {
+    inset: 6px;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    background:
+      linear-gradient(currentColor, currentColor) center / 10px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 10px no-repeat;
+    background-color: var(--shelf-wall);
+  }
+  .addDrawer:hover::before {
+    background-color: var(--shelf-focus);
+  }
+  .sceneHeading {
+    position: absolute;
+    z-index: 1;
+    inset: 3% 18% auto;
+    display: grid;
+    gap: 0.25rem;
+    text-align: center;
+    color: var(--shelf-text);
+    text-shadow: 0 2px 8px var(--shelf-wall);
+    pointer-events: none;
+  }
+  .sceneHeading > h1 {
+    margin: 0;
+    font: bold clamp(1rem, 5vw, 1.25rem) / 1.1 var(--font-display);
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .sceneTagline {
+    position: absolute;
+    inset: auto 8% 6%;
+    display: block;
+    margin: 0;
+    text-align: center;
+    color: var(--shelf-text);
+    text-shadow: 0 2px 8px var(--shelf-wall);
+    pointer-events: none;
+    font: italic 0.75rem / 1.3 var(--font-display);
   }
 }
 

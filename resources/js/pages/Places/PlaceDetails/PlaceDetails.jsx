@@ -4,13 +4,7 @@ import ActionButton from "../../../components/ActionButton/ActionButton";
 import FormActions from "../../../components/FormActions/FormActions";
 import styles from "./PlaceDetails.module.css";
 
-export default function PlaceDetails({
-  place,
-  headingRef,
-  onEdit,
-  onDelete,
-  onAdd,
-}) {
+export default function PlaceDetails({ place, headingRef, onEdit, onDelete }) {
   return (
     <section className={styles.details}>
       <h2 tabIndex={-1} ref={headingRef}>
@@ -27,7 +21,6 @@ export default function PlaceDetails({
         <ActionButton tone="danger" onClick={onDelete}>
           Eliminar sitio
         </ActionButton>
-        <ActionButton onClick={onAdd}>Añadir sitio</ActionButton>
       </FormActions>
     </section>
   );

@@ -79,6 +79,9 @@ export default function Shelf({ activeSpace }) {
         aria-busy={moving.movement?.mode === "saving"}
       >
         <div className={styles.scene}>
+          <div className={styles.sceneHeading}>
+            <h1 tabIndex={-1} title={activeSpace.name}>{activeSpace.name}</h1>
+          </div>
           <span className={styles.candle} aria-hidden="true" />
           <span className={styles.candle} aria-hidden="true" />
           <div className={styles.slots}>
@@ -103,6 +106,7 @@ export default function Shelf({ activeSpace }) {
               );
             })}
           </div>
+          <p className={styles.sceneTagline}>Lo que guardamos juntos</p>
         </div>
       </nav>
       <DrawerPlacementDialog

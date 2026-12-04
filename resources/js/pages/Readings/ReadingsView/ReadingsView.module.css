@@ -9,6 +9,8 @@
 }
 
 .tabs [aria-selected="true"] {
-  background: var(--color-link);
-  color: var(--color-warm-ink);
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 -2px 0 var(--color-link);
+  font-weight: var(--font-weight-semibold);
 }

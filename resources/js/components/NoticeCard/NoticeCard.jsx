@@ -4,9 +4,20 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { feedbackText } from "../../utils/feedbackMessages";
 import styles from "./NoticeCard.module.css";
 
-export default function NoticeCard({ notice, stack, onClose }) {
+export default function NoticeCard({ notice, stack, onClose, replacementFocus }) {
   const [announced, setAnnounced] = useState(false);
   const surface = useRef(null);
+  useLayoutEffect(() => {
+    const node = surface.current;
+    if (replacementFocus?.current) {
+      replacementFocus.current = false;
+      node?.querySelector("button")?.focus();
+    }
+    return () => {
+      if (replacementFocus && node?.contains(document.activeElement))
+        replacementFocus.current = true;
+    };
+  }, [notice.id, replacementFocus]);
   useEffect(() => {
     const timer = setTimeout(() => setAnnounced(true), 50);
     return () => clearTimeout(timer);
@@ -18,6 +29,10 @@ export default function NoticeCard({ notice, stack, onClose }) {
       "focus",
       !!surface.current?.contains(document.activeElement),
     );
+    return () => {
+      stack.pause(notice.id, "pointer", false);
+      stack.pause(notice.id, "focus", false);
+    };
   }, [notice, stack]);
 
   return (

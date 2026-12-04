@@ -13,22 +13,19 @@
   min-height: 44px;
   width: 100%;
   padding: 0.55rem 0.75rem;
-  border: var(--border-width) solid var(--color-warm-border);
-  border-radius: var(--radius-control);
-  background: var(--color-warm-linen);
-  color: var(--color-warm-ink);
+  border: 0;
+  border-bottom: var(--border-width) solid var(--color-divider);
+  background: transparent;
+  color: inherit;
   text-align: start;
   text-decoration: none;
   overflow-wrap: anywhere;
-  --color-focus: var(--color-warm-focus);
 }
 .choices a:hover {
-  background: var(--color-warm-hover);
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 .choices a[aria-current="page"] {
-  background: var(--color-warm-surface);
-  border-color: var(--color-warm-focus);
-  box-shadow: inset 7px 0 0 var(--color-warm-focus);
+  box-shadow: inset 7px 0 0 var(--color-link);
   font-weight: var(--font-weight-semibold);
 }
 .choices span {
@@ -37,7 +34,6 @@
 .choices small {
   font-size: 0.85em;
 }
-
 .choices a[aria-current="page"]:hover {
-  background: var(--color-warm-hover);
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }

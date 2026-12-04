@@ -5,3 +5,12 @@
   margin: var(--space-small) 0;
   list-style: none;
 }
+
+@media (max-width: 42rem) {
+  .list > h2 {
+    display: none;
+  }
+  .entries {
+    margin-block: 0;
+  }
+}

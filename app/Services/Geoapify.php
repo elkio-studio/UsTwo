@@ -68,10 +68,24 @@ class Geoapify
                 && is_string($result['formatted'] ?? null) && trim($result['formatted']) !== '')
             ->take(5)
             ->map(fn ($result) => [
-                'name' => mb_substr(($result['name'] ?? null) ?: $result['formatted'], 0, 255),
+                'name' => $this->placeName($result),
                 'address' => $result['formatted'],
                 'latitude' => (float) $result['lat'],
                 'longitude' => (float) $result['lon'],
             ])->values()->all();
+    }
+
+    private function placeName(array $result): string
+    {
+        $street = is_string($result['street'] ?? null) ? trim($result['street']) : '';
+        $number = $result['housenumber'] ?? null;
+        $number = is_string($number) || is_numeric($number) ? trim((string) $number) : '';
+
+        if ($street !== '') {
+            return $street.($number !== '' ? ', '.$number : '');
+        }
+
+        $name = ($result['name'] ?? null) ?: ($result['address_line1'] ?? '');
+        return is_string($name) ? trim($name) : '';
     }
 }

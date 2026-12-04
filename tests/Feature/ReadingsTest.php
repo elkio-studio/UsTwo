@@ -70,14 +70,23 @@ class ReadingsTest extends TestCase
         $this->from($url)->post($url, ['category' => 'books', 'title' => ' '])->assertSessionHasErrors('title');
 
         foreach (['books' => 'Harry Potter', 'manga' => 'Naruto', 'comics' => 'Batman #4'] as $category => $title) {
-            $this->followingRedirects()->post($url, compact('category', 'title'))
-                ->assertInertia(fn (Assert $page) => $page->component('Readings/Readings')
-                    ->where('activeCategory', $category)->where('readings.0.title', $title));
+            $response = $this->post($url, compact('category', 'title'));
+            if ($category === 'books') {
+                $created = Reading::where('title', $title)->sole();
+                $response->assertRedirect($url.'/'.$created->id);
+                $this->get($url.'/'.$created->id)->assertInertia(fn (Assert $page) => $page
+                    ->component('Readings/Detail')->where('reading.title', $title));
+            } else {
+                $response->assertRedirect($url.'?category='.$category);
+                $this->get($url.'?category='.$category)->assertInertia(fn (Assert $page) => $page
+                    ->component('Readings/Readings')->where('activeCategory', $category)->where('readings.0.title', $title));
+            }
         }
         $duplicateTitle = ['category' => 'books', 'title' => 'HARRY   POTTER'];
         $this->from($url)->post($url, $duplicateTitle)->assertSessionHasErrors('confirm_title');
         $this->assertDatabaseCount('readings', 3);
-        $this->post($url, $duplicateTitle + ['confirm_title' => true])->assertRedirect($url.'?category=books');
+        $response = $this->post($url, $duplicateTitle + ['confirm_title' => true]);
+        $response->assertRedirect($url.'/'.Reading::latest('id')->value('id'));
         $this->get($url)->assertInertia(fn (Assert $page) => $page->component('Readings/Readings')
             ->has('readings', 4)
             ->where('readings.1.category', 'comics')->where('readings.1.title', 'Batman #4')
@@ -94,6 +103,7 @@ class ReadingsTest extends TestCase
 
     public function test_book_and_manga_catalogs_return_the_expected_unit_and_metadata(): void
     {
+        $this->withoutVite();
         $member = $this->account();
         $url = $this->shelf('Casa', $member);
         $this->actingAs($member);
@@ -116,7 +126,14 @@ class ReadingsTest extends TestCase
 
         $this->getJson($url.'/catalogo?category=books&q=Harry')->assertOk()->assertJsonPath('items.0.id', 'OL1W');
         $book = $this->preview($url, 'books', 'OL1W')->assertJsonPath('reading.description', 'Una descripción.');
-        $this->post($url, ['category' => 'books', 'selection' => $book->json('selection')])->assertRedirect($url.'?category=books');
+        $response = $this->post($url, ['category' => 'books', 'selection' => $book->json('selection')]);
+        $savedBook = Reading::where('external_id', 'OL1W')->sole();
+        $response->assertRedirect($url.'/'.$savedBook->id);
+        $this->get($url.'/'.$savedBook->id)->assertInertia(fn (Assert $page) => $page
+            ->component('Readings/Detail')->where('reading.id', $savedBook->id));
+        $this->post($url, ['category' => 'books', 'selection' => $book->json('selection')])
+            ->assertSessionHasErrors(['selection' => 'Esta ficha del catálogo ya está guardada en la estantería.']);
+        $this->assertDatabaseCount('readings', 1);
         $this->assertDatabaseHas('readings', [
             'provider' => 'open_library', 'record_type' => 'work', 'external_id' => 'OL1W',
             'author' => 'J. K. Rowling', 'publication_date' => '1997',

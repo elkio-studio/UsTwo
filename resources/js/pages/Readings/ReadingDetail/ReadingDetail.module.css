@@ -3,3 +3,7 @@
   border-top: var(--border-width) solid var(--color-divider);
   padding-top: var(--space-medium);
 }
+
+.section.ratingSection {
+  border-top: 0;
+}

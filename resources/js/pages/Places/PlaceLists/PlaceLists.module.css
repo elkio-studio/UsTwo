@@ -25,6 +25,24 @@
   margin-block: 0;
 }
 
+.heading > button {
+  min-width: var(--control-min-height);
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+}
+.heading > button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.menu > button {
+  min-height: var(--control-min-height);
+  border: 0;
+  background: transparent;
+}
+.menu > button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
 .place,
 .more {
   background: transparent;

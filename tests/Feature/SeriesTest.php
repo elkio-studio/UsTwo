@@ -87,10 +87,10 @@ class SeriesTest extends TestCase
         }
         $this->get($this->url)->assertInertia(fn (Assert $page) => $page->where('series', true)
             ->has('movies', 14)->where('movies.0.title', 'Serie 14')->where('pagination.last', 2)
-            ->where('pagination.previous', null)->where('pagination.next', url($this->url).'?page=2'));
+            ->where('pagination.previous', null)->where('pagination.next', url($this->url).'?per_page=14&page=2'));
         $this->get($this->url.'?page=2')->assertInertia(fn (Assert $page) => $page->has('movies', 1)->where('movies.0.title', 'Editada')
-            ->where('pagination.previous', url($this->url).'?page=1')->where('pagination.next', null));
-        $this->get($this->url.'?page=3')->assertRedirect($this->url.'?page=2');
+            ->where('pagination.previous', url($this->url).'?per_page=14&page=1')->where('pagination.next', null));
+        $this->get($this->url.'?page=3')->assertRedirect($this->url.'?per_page=14&page=2');
         $this->delete($detail)->assertSessionHasErrors('confirmed');
         $this->delete($detail, ['confirmed' => true])->assertRedirect($this->url);
         $this->assertDatabaseMissing('series_ratings', ['series_id' => $series->id]);

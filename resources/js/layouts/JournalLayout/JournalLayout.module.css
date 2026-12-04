@@ -1,4 +1,13 @@
 .journal {
+  --form-control-border-width: 0px;
+  --form-control-bottom-width: var(--border-width);
+  --form-control-radius: 0;
+  --form-control-background: transparent;
+  --form-control-color: currentColor;
+  --form-control-focus: var(--color-focus);
+  --form-control-hover: color-mix(in srgb, currentColor 8%, transparent);
+  --form-control-selected-background: transparent;
+  --form-control-selected-marker: var(--color-link);
   --journal-panel-background:
     linear-gradient(
       135deg,
@@ -13,6 +22,14 @@
   width: min(100% - 2rem, 48rem);
   margin-inline: auto;
   padding-bottom: 4rem;
+}
+
+.journal :is(input, textarea)[aria-invalid="true"] {
+  border-bottom-color: var(--color-error);
+}
+
+.journal :is(input, textarea):focus-visible {
+  border-bottom-color: var(--color-focus);
 }
 
 .journal h1 {
@@ -57,9 +74,8 @@
   gap: 0.55rem;
   min-height: var(--control-min-height);
   padding: 0.4rem 0.75rem;
-  border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
+  border: 0;
+  background: transparent;
   text-decoration: none;
 }
 
@@ -82,11 +98,11 @@
 }
 
 .journal[data-theme="shelf"] .actions > button {
-  border-color: var(--palette-shelf-control-border);
-  background: var(--shelf-wall);
+  border: 0;
+  background: transparent;
 }
 
-.journal[data-theme="shelf"] h1 {
+.journal[data-theme="shelf"] > h1 {
   margin-block: 0 0.25rem;
   text-align: center;
   font-size: clamp(1.85rem, 4.5vw, 4rem);
@@ -111,5 +127,28 @@
 @media (max-width: 42rem) {
   .header {
     position: relative;
+    gap: var(--space-small);
+    padding-block: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .wordmark {
+    font-size: 1.4rem;
+  }
+  .journal h1 {
+    margin-block: 1rem 0.75rem;
+  }
+  .journal[data-theme="shelf"] {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+  .journal[data-theme="shelf"] .header {
+    width: 100%;
+  }
+  .journal[data-theme="shelf"] > h1 {
+    display: none;
+  }
+  .journal[data-theme="shelf"] .header {
+    margin-bottom: 0;
   }
 }

@@ -31,6 +31,75 @@ class WishesTest extends TestCase
         $this->base = '/espacios/'.$this->space->id.'/deseos';
     }
 
+    public function test_members_can_change_wish_status_reversibly_without_changing_other_fields(): void
+    {
+        $list = $this->space->wishLists()->create(['name' => 'Regalos']);
+        $otherList = $this->space->wishLists()->create(['name' => 'Otra']);
+        $wish = $list->wishes()->make(['title' => 'Libro', 'url' => 'https://example.test/libro']);
+        $wish->author_id = $this->owner->id;
+        $wish->status = 'pending';
+        $wish->save();
+        $member = $this->account('member');
+        $this->space->members()->attach($member);
+        $this->actingAs($member);
+
+        foreach (['purchased', 'purchased', 'pending'] as $status) {
+            $this->patch($this->base.'/'.$wish->id.'/estado', [
+                'status' => $status, 'title' => 'No modificar', 'author_id' => $member->id, 'list_id' => $otherList->id,
+            ])->assertRedirect($this->base.'?list='.$list->id)
+                ->assertInertiaFlash('actionResult.action', 'updated')
+                ->assertInertiaFlash('actionResult.scope.type', 'wish');
+            $this->assertDatabaseHas('wishes', [
+                'id' => $wish->id, 'status' => $status, 'title' => 'Libro',
+                'author_id' => $this->owner->id, 'wish_list_id' => $list->id,
+            ]);
+            $this->get($this->base.'?list='.$list->id)->assertInertia(fn (Assert $page) => $page
+                ->where('selectedListId', $list->id)->where('lists.0.wishes.0.status', $status));
+        }
+    }
+
+    public function test_wish_status_rejects_invalid_values_foreign_wishes_and_revoked_membership(): void
+    {
+        $list = $this->space->wishLists()->create(['name' => 'Regalos']);
+        $wish = $list->wishes()->make(['title' => 'Libro', 'url' => 'https://example.test/libro']);
+        $wish->author_id = $this->owner->id;
+        $wish->status = 'pending';
+        $wish->save();
+        $url = $this->base.'/'.$wish->id.'/estado';
+
+        $this->patchJson($url, ['status' => 'purchased'])->assertUnauthorized();
+        $this->actingAs($this->owner);
+        foreach (['bought', '', null, [], 'invalid'] as $status) {
+            $this->patchJson($url, ['status' => $status])->assertUnprocessable()->assertJsonValidationErrors('status');
+            $this->assertSame('pending', $wish->fresh()->status);
+        }
+        $this->patchJson($url, [])->assertUnprocessable()->assertJsonValidationErrors('status');
+
+        $foreign = Space::create(['name' => 'Otra casa', 'owner_id' => $this->owner->id]);
+        $foreign->members()->attach($this->owner);
+        $this->patchJson('/espacios/'.$foreign->id.'/deseos/'.$wish->id.'/estado', ['status' => 'purchased'])
+            ->assertNotFound();
+        $this->assertSame('pending', $wish->fresh()->status);
+        $this->space->members()->detach($this->owner);
+        $this->patchJson($url, ['status' => 'purchased'])->assertNotFound();
+        $this->assertSame('pending', $wish->fresh()->status);
+    }
+
+    public function test_failed_wish_status_write_keeps_previous_state_and_does_not_report_success(): void
+    {
+        $list = $this->space->wishLists()->create(['name' => 'Regalos']);
+        $wish = $list->wishes()->make(['title' => 'Libro', 'url' => 'https://example.test/libro']);
+        $wish->author_id = $this->owner->id;
+        $wish->status = 'pending';
+        $wish->save();
+        Wish::updating(function () {
+            throw new QueryException('test', 'update wishes', [], new \RuntimeException('Fallo simulado'));
+        });
+        $this->actingAs($this->owner)->patch($this->base.'/'.$wish->id.'/estado', ['status' => 'purchased'])
+            ->assertSessionHasErrors('save')->assertInertiaFlashMissing('actionResult');
+        $this->assertSame('pending', $wish->fresh()->status);
+    }
+
     public function test_manual_creation_lists_authorship_and_reload_never_use_the_network(): void
     {
         Http::preventStrayRequests();

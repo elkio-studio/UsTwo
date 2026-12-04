@@ -101,6 +101,27 @@ class WishController extends Controller
         return to_route('wishes.index', ['space' => $space->id, 'list' => $data['list_id']]);
     }
 
+    public function status(Request $request, Space $space, int $wish)
+    {
+        $this->wishesIn($space)->findOrFail($wish);
+        $data = $request->validate(['status' => ['required', Rule::in(['pending', 'purchased'])]]);
+        try {
+            $entry = DB::transaction(function () use ($request, $space, $wish, $data) {
+                $locked = $this->lockSpace($request, $space);
+                $entry = $this->wishesIn($locked)->lockForUpdate()->findOrFail($wish);
+                $entry->status = $data['status'];
+                $entry->save();
+
+                return $entry;
+            }, 3);
+        } catch (QueryException) {
+            throw ValidationException::withMessages(['save' => 'No se pudo cambiar el estado del deseo. Inténtalo de nuevo.']);
+        }
+
+        \App\Support\ActionResult::flash('wish', 'updated', $entry->title, $space->id, 'completed');
+        return to_route('wishes.index', ['space' => $space->id, 'list' => $entry->wish_list_id]);
+    }
+
     public function destroy(Request $request, Space $space, int $wish)
     {
         $entry = $this->wishesIn($space)->findOrFail($wish);

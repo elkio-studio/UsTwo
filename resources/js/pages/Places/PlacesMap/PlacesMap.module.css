@@ -11,6 +11,12 @@
   border-radius: var(--radius-control);
 }
 
+@media (width < 52rem) {
+  .map {
+    border-radius: 0;
+  }
+}
+
 @media (min-width: 52rem) {
   .map {
     border-radius: 0;

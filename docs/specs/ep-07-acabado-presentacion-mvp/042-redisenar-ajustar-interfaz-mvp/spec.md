@@ -1,7 +1,7 @@
 ---
 id: "042"
 title: "Rediseñar y ajustar la interfaz del MVP"
-status: approved
+status: completed
 ---
 
 # 042 — Rediseñar y ajustar la interfaz del MVP
@@ -50,14 +50,18 @@ con nombres lógicos que faciliten encontrarlos y editarlos después.
   arquitectura o cambios del modelo de datos y permisos.
   Excepción expresa: delta funcional 2500/14/búsqueda dinámica aprobado el
   03/12/2026, descrito más adelante. No añade rutas, dependencias ni migraciones.
+  Las peticiones posteriores del 04/12 añaden paginación móvil15, alta de Libros
+  hacia su ficha, sustitución inmediata de avisos móviles y cambio de estado
+  Pendiente/Comprado de Deseos mediante PATCH de estado. Este último reutiliza
+  la columna existente; no añade migraciones ni cambia permisos.
 - Rebranding, nuevos temas, reconstrucción de escenas o rediseño integral
   de recorridos. No se añaden animaciones ni efectos no esenciales.
 - Reorganización global de carpetas, extracción indiscriminada de cada bloque
   JSX, framework de componentes o abstracciones para necesidades futuras.
 - Preparación de la demo pública, datos y materiales de presentación (#63).
-- Cambiar los contratos de ActionFeedback/NoticeStack. Su refactor interno,
-  inicialmente aplazado, queda autorizado por la petición posterior de Ángel
-  registrada al final; conserva comportamiento, temporizadores, foco y navegación.
+- Cambiar los contratos de ActionFeedback/NoticeStack fuera de las peticiones
+  expresas posteriores de Ángel: refactor interno y sustitución inmediata de
+  avisos móviles. Se conservan navegación, semántica y foco según estos deltas.
 
 ## Actores
 
@@ -108,8 +112,8 @@ Las excepciones de cada colección se conservan cuando tienen función real.
   siguiente describen las responsabilidades previstas; el plan concretará su
   ubicación e interfaces sin ampliar esas responsabilidades.
 - Reutilizar primero `Field`, layouts, tarjetas, confirmaciones y avisos que ya
-  existen. Se conserva el contrato funcional aprobado en la spec 041 y las
-  exclusiones expresas de `ActionFeedback` y `NoticeStack`.
+  existen. Se conserva el contrato funcional de la spec 041 salvo los deltas
+  posteriores expresamente aprobados para ActionFeedback y NoticeStack.
 
 ## Inventario de extracciones y prioridades
 
@@ -279,9 +283,11 @@ y su tratamiento para estanterías existentes.
   conservan autoría, puntuación, datos persistidos y entrada ante errores.
   Las notas antiguas no se truncan; siguen visibles y requieren reducirse si
   exceden el nuevo límite al volver a guardar esa valoración.
-- **CA-11:** Películas y Series muestran hasta 14 entradas por página con el
-  orden vigente. Con 15 entradas, primera página 14 y segunda 1; navegación,
-  retorno de página inexistente y permisos se conservan. El grid sigue adaptable.
+- **CA-11:** Películas y Series muestran hasta 14 entradas por página en
+  escritorio y 15 en el viewport de tres columnas (hasta37rem), por decisión
+  posterior de Ángel. A375px se muestran cinco filas de tres. Los enlaces y
+  redirecciones conservan per_page; al adaptar inicialmente se conserva página,
+  y al cambiar de tamaño se vuelve a la primera. Orden y permisos se conservan.
 - **CA-12:** Los buscadores de Películas, Series, Libros, Manga, Cómics y Sitios
   consultan automáticamente tras 350 ms sin escribir, desde un carácter, salvo
   Libros: mínimo de 3 letras decidido por Ángel tras los errores del proveedor. Enter
@@ -789,3 +795,186 @@ al no cambiarlo en este refactor. Revisiones pre/post de diseño y técnica solo
 lectura: sin regresiones técnicas concretas. No acreditan DOM: quedan por probar
 portales/foco, confirmación de dos pasos, avisos diferidos/pause/ancla y movimiento
 de cajones con teclado/drag/touch tras esta extracción. Móvil/CA-09 no se cierran.
+
+## Revisión móvil de Ángel — 04/12/2026, 375 × 667
+
+Prueba realizada en emulación de iPhone SE desde DevTools; no acredita Safari
+en un dispositivo real. Ángel confirma acceso, menús, estanterías, invitaciones,
+cajones, paginación, fichas/formularios, confirmaciones y revisión general.
+
+Indicaciones recibidas, implementadas y pendientes de volver a validar en pantalla:
+- Reducir la escala de textos en móvil y bajar la escena de estantería para
+  separar título/subtítulo y aprovechar el espacio inferior.
+- Mostrar al menos tres portadas por fila a 375 px.
+- Revisar el alta desde Libros: actualmente seleccionar abre una revisión con
+  Guardar lectura; Ángel espera un comportamiento equivalente al de Películas.
+- Rehacer la composición móvil de Deseos.
+- Sitios debe usar el ancho disponible y llegar al borde inferior; su panel
+  debe superponerse desde abajo al mapa, con separación para Abrir panel.
+
+Propuestas aprobadas por Ángel e implementadas: avisos compactos con un
+único mensaje visible y acceso a los restantes; Deseos en fichas verticales,
+con título, precio/estado y usuario separados. Mantener campos a 16 px y áreas
+táctiles de 44 px al compactar la interfaz.
+
+Implementación del delta móvil:
+- Escala móvil: base15 px, títulos30 px, secundarios14 px, inputs16 px;
+  controles conservan mínimo44 px. Estilos acotados por media queries.
+- Estantería en flujo móvil bajo cabecera/título/lema, con altura mínima para
+  conservar los controles. CollectionGrid muestra tres columnas a375 px y
+  títulos de dos líneas visuales, conservando el texto completo en el enlace.
+- Deseos reutiliza SelectField en móvil y conserva navegación de escritorio;
+  cada ficha separa título/menú, precio/estado, autor y descripción plegable.
+  Tras borrar una lista, el foco vuelve a un control visible.
+- Sitios ocupa todo el ancho y la altura hasta abajo; panel inferior absoluto
+  con máximo70% y scroll propio. Abrir/cerrar no reduce el mapa. El enlace de
+  vuelta queda dentro del panel móvil, y el botón tiene separación del mapa.
+- Avisos: uno visible en móvil, contador, relojes pausados para los que esperan,
+  sin montar anuncios ocultos. Banda bajo altura medida del header; portales
+  modales usan margen propio. Mensajes completos con scroll si exceden el alto
+  máximo, cierre44 px y safe areas. Escritorio conserva el apilado anterior.
+- Libros guarda al seleccionar ficha con la selección recibida, conservando la
+  revisión ante errores y la confirmación de duplicados. Este comportamiento
+  también se aplica en escritorio; manga y cómics conservan su flujo.
+
+Verificación: Node42 correctas (incluye reloj de aviso en espera), build789ms
+y diff sin errores. Revisión estática de diseño pre/post sin hallazgos finales.
+No acredita Safari real, teclado virtual, rotación, scroll del panel ni apariencia
+a375×667: requieren nueva validación de Ángel. No se cierra la spec.
+
+Corrección tras prueba de Ángel: la escena de estantería desaparecía en móvil,
+dejando el fondo y un control aislado. Se sustituye el contenedor móvil con
+contención de tamaño/grid/flex por un bloque con ancho explícito y escena al
+100% con su aspect-ratio existente. Su altura deriva de esa proporción, sin
+depender de cqw/cqh del padre; fondo y ocho huecos conservan la misma geometría.
+Los contenedores internos de cajones mantienen sus unidades relativas.
+Si cabecera y nombre requieren más espacio, se permite scroll vertical en vez
+de colapsar la escena o solaparla. Escritorio conserva el tamaño anterior.
+La captura de Ángel invalida la disposición anterior. Ángel confirmó después
+la escena, título, lema y cajones corregidos a375×667; esta evidencia humana
+no se atribuye al build ni a pruebas automatizadas.
+
+## Estado consolidado para revisión de cierre — 04/12/2026
+
+Este apartado sustituye las descripciones intermedias de los ajustes siguientes:
+
+- Estantería móvil: título dentro de la parte superior de la escena, lema bajo
+  el mueble; controles de añadir más pequeños visualmente con objetivo44px.
+- Avisos móviles: el nuevo sustituye inmediatamente al anterior, descartándolo;
+  no hay contador ni cola visible. Escritorio conserva el apilado. Se conserva
+  foco útil al reemplazar, cerrar o abandonar la pila.
+- Libros: seleccionar guarda y abre la ficha creada. Un registro de catálogo
+  repetido indica que ya está guardado, sin crear una copia. El duplicado por
+  título conserva confirmación; Manga/Cómics mantienen su flujo.
+- Deseos: listado compacto sin tarjetas decorativas; menús sin recuadro.
+  Pendiente/Comprado es un botón persistente y reversible en móvil/escritorio,
+  autorizado por pertenencia a la estantería. El selector cerrado muestra solo
+  el título; abierto, solo opciones con Actual/marca lateral; elegir lo cierra.
+- ChoiceLinks reutiliza la presentación de opciones de estanterías y Deseos,
+  conservando enlaces semánticos y los consumidores existentes.
+- Sitios móvil: mapa hasta los bordes, panel inferior ajustable por arrastre,
+  controles de teclado y cierre al reducirlo casi del todo. Tirador cerrado
+  centrado al borde inferior: ancho64px, altura visual16px y objetivo44px.
+- Al abrir el panel se muestran listas desplegables y sus sitios; el buscador y
+  el alta están detrás de Añadir sitio. La lista se elige primero mediante
+  PlaceListChoice; sus campos externos conservan asociación y validación de
+  formulario. Edición y selección de punto en mapa abren el formulario.
+- Acciones de listas de Sitios sin recuadros: añadir, opciones, editar/eliminar.
+- El nombre sugerido usa calle y número, sin la dirección completa. Dirección
+  completa de resultados y coordenadas se conservan; búsqueda usa caché v2.
+  No se cambian ni truncan nombres manuales o registros existentes.
+- La norma visual prioritaria para listas/acciones se registra en
+  docs/convenciones-frontend.md. Excluye expresamente el formulario de Sitios,
+  campos/selectores de formulario y diálogos; no solicita migrar toda la web.
+
+Ángel ha confirmado en escritorio y en emulación375×667 los recorridos reportados
+de acceso, estanterías/cajones, invitaciones, colecciones, paginación14/15, Libros,
+Deseos, avisos y panel/listas/formulario de Sitios. Confirmó la versión final
+del tirador y el acceso a créditos antes de los últimos cambios de nombres.
+El ajuste calle/número y la retirada del borde de Editar/Eliminar lista se
+implementaron después de su último caso; no consta nueva prueba específica.
+
+Ángel pide cerrar la spec. La auditoría de solo lectura devuelve BLOCKED:
+CA-08 no tiene build/regresión del estado final y CA-05–07 no tienen toda la
+matriz acordada acreditada. Los resultados históricos (PHP123/3339, dos omitidas;
+Node42; build tras corregir Shelf) preceden cambios funcionales posteriores.
+Por instrucción vigente de Ángel no se han vuelto a ejecutar pruebas ni build;
+diffcheck correcto al preparar este cierre. No se usa navegador ni se consulta CI.
+La emulación no acredita teclado/rotación/Safari en un dispositivo real.
+
+T-45/T-46 (nuevos refactors generales de PlacesView/ReadingSearch) permanecen
+diferidos expresamente y no son requisitos del cierre actual. No se modifica
+el plan histórico ni se marca completed mientras siga pendiente resolver la
+verificación final o aceptar expresamente las excepciones correspondientes.
+
+### Confirmación humana posterior y último ajuste de escritorio
+
+Ángel confirma en el local: nombre sugerido solo calle/número, estado persistente
+de Deseos también en escritorio, los tamaños adicionales solicitados, teclado y
+zoom200%, y los casos de teléfono real (teclado, arrastre y rotación). Esta
+confirmación sustituye los pendientes humanos anteriores para esos casos;
+no se atribuye al agente observación de navegador ni medición de contraste.
+
+El único defecto reportado es visual: añadir/editar/eliminar listas de Sitios
+conservaban recuadros en escritorio porque el estilo se limitaba a móvil.
+Se retira esa limitación de las reglas de PlaceLists; las acciones quedan sin
+recuadro en todos los anchos. Los campos del formulario conservan sus bordes,
+según la exclusión aprobada del estilo de listas. Falta observar esta corrección
+tras el cambio. CA-08 sigue sin controles automáticos del estado final.
+
+Ángel aclara después que el estilo limpio debe aplicarse ahora a toda la web,
+no únicamente al listado de Sitios. Se migra la base de botones/enlaces/iconos,
+los controles de navegación/menús/paginación/pestañas y los listados de cuenta,
+valoraciones y resultados de catálogos: sin recuadro ni relleno permanente,
+con separadores cuando corresponde, selección y hover/foco perceptibles.
+Los tonos se expresan mediante texto por superficie (principal, éxito, peligro)
+para mantener legibilidad al retirar sus fondos. Los campos/selectores de
+formulario, superficies y excepciones de confirmación/diálogos y los gráficos
+aprobados de estantería/mapa se conservan. Se registra T-59 y se actualizan las
+convenciones. Ángel valida posteriormente esta ampliación y los formularios en
+su última respuesta. La validación no se hereda de estilos anteriores. La
+restricción de pruebas vigente entonces se revoca en la autorización final.
+
+Ángel amplía después el estilo limpio a los campos de todos los formularios,
+exceptuando únicamente Iniciar sesión y Crear cuenta (aclaración expresa de
+«login o create»). JournalLayout hereda variables de controles transparentes,
+sin marco y con línea inferior; global.css y SelectField consumen estas
+variables, conservando el estilo anterior como fallback para AccessLayout.
+También se retira el marco de los formularios de gestión de estanterías.
+Etiquetas, errores, selección, foco, tamaños, validación y asociaciones de
+campos permanecen; no se altera estructura de datos ni peticiones.
+Las superficies de diálogos y confirmaciones se conservan. T-60 queda validada
+por Ángel en su última respuesta; los controles finales figuran a continuación.
+
+## Verificación final y cierre solicitado — 04/12/2026
+
+Ángel confirma el acabado final («1. Funciona»), autoriza crear/ejecutar pruebas
+de frontend y backend y pide cerrar cuando sean correctas. Esta autorización
+sustituye expresamente la restricción anterior de no ejecutar pruebas/build.
+
+- Frontend: **47 pruebas correctas**, incluidas regresiones de foco y nombre de
+  duplicado, y avisos móviles con dos orígenes, relojes pausados y cancelados.
+- Backend: PHP8.5.12, SQLite en memoria, **129 pruebas/3545 aserciones, 0 fallos**.
+  Dos pruebas de DeploymentTest se omiten porque requieren PostgreSQL aislado
+  para el seeder de producción, ajeno al cambio de interfaz/local SQLite.
+- Compilación Vite correcta en806ms; Vite local restaurado al terminar.
+- Diffcheck correcto; sin !important ni hexadecimales en módulos CSS.
+- Nuevas pruebas HTTP cubren tamaño14/15, parámetros y redirecciones, Libros
+  hacia detalle/duplicado, permisos/errores/idempotencia de estado de Deseos y
+  sugerencias de calle/número/caché/inversa sin alterar nombres manuales.
+
+Las expectativas anteriores se actualizan donde la decisión aprobada cambió
+el contrato (URLs per_page y destino de Libros), sin eliminar comprobaciones
+de permisos, contenido o persistencia. El detalle está en tasks.md.
+La evidencia visual y de teclado/dispositivo es la reportada por Ángel;
+el agente no automatiza navegador/CI ni afirma pruebas DOM mediante Node.
+No se modifica .env ni la base de uso local. T-45/T-46 quedan fuera del cierre
+por aplazamiento humano expreso; el plan original permanece como referencia histórica.
+
+**Cerrada el04/12/2026.** Dictamen final de test_reviewer: **PASS**, sin bloqueos,
+tras revisar implementación, pruebas y documentación consolidada. Se cumple la
+condición de cierre de Ángel (validación humana y pruebas correctas). CA-08 queda
+acreditado con los controles actuales; T-11/T-57 completadas. Las omisiones de
+PostgreSQL y el origen humano de la evidencia visual quedan explícitos.
+Este cierre es documental/local: no implica commit, push, merge, despliegue ni
+cierre de issues remotas.

@@ -9,10 +9,3 @@
   gap: var(--space-medium);
   margin-block: 1.5rem;
 }
-
-.pagination a {
-  padding: 0.45rem 0.75rem;
-  border: var(--border-width) solid var(--color-control-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-}

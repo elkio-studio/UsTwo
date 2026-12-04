@@ -1,10 +1,8 @@
 // Formulario de alta de un sitio visitado.
 
-import SelectField from "../../../components/SelectField/SelectField";
 import ActionButton from "../../../components/ActionButton/ActionButton";
-import { useId, useRef } from "react";
+import { useId } from "react";
 import Field from "../../../components/Field/Field";
-import styles from "./PlaceForm.module.css";
 
 export default function PlaceForm({
   form,
@@ -13,9 +11,10 @@ export default function PlaceForm({
   editing,
   onCancel,
   nameRef,
+  listControl,
+  formId,
 }) {
   const { data, errors, setData } = form;
-  const listControl = useRef(null);
   const noteHint = useId();
   const update = (key) => (event) => setData(key, event.target.value);
   function updateCoordinate(key, value) {
@@ -24,10 +23,13 @@ export default function PlaceForm({
 
   return (
     <form
+      id={formId}
       onSubmit={(event) => {
         if (!editing && lists.length && !data.list_id) {
           event.preventDefault();
           form.setError("list_id", "Elige una lista para guardar el sitio.");
+          const selector = listControl.current?.closest("details");
+          if (selector) selector.open = false;
           listControl.current?.focus();
           return;
         }
@@ -77,43 +79,6 @@ export default function PlaceForm({
         onChange={update("note")}
         error={errors.note}
       />
-      {editing ? null : lists.length ? (
-        <div className={styles.listField}>
-          <SelectField
-            label="Lista"
-            value={data.list_id}
-            controlRef={listControl}
-            options={lists.map((list) => ({
-              value: list.id,
-              label: (list.emoji ? list.emoji + " " : "") + list.name,
-            }))}
-            error={errors.list_id}
-            onChange={(value) => {
-              setData("list_id", value);
-              form.clearErrors("list_id");
-            }}
-          />
-        </div>
-      ) : (
-        <>
-          <Field
-            label="Nombre de la primera lista"
-            required
-            maxLength={50}
-            value={data.list_name}
-            onChange={update("list_name")}
-            error={errors.list_name}
-          />
-          <Field
-            label="Emoji de la primera lista (opcional)"
-            maxLength={32}
-            value={data.list_emoji}
-            onChange={update("list_emoji")}
-            error={errors.list_emoji}
-          />
-          {errors.list_id && <p role="alert">{errors.list_id}</p>}
-        </>
-      )}
       {errors.save && <p role="alert">{errors.save}</p>}
       <ActionButton type="submit" tone="primary" disabled={form.processing}>
         Guardar sitio

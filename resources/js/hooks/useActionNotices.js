@@ -58,7 +58,7 @@ export default function useActionNotices(scope, epoch) {
             !active?.isConnected ||
             !active.getClientRects().length)
         )
-          document.querySelector("main h1")?.focus();
+          focusNoticeReturn(null);
       };
       const frame = requestAnimationFrame(() => {
         frames.current.delete(frame);

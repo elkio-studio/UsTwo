@@ -35,6 +35,47 @@ class VisitedPlacesTest extends TestCase
         Http::preventStrayRequests();
     }
 
+    public function test_suggested_place_names_use_street_and_number_but_keep_full_addresses_and_coordinates(): void
+    {
+        config(['services.geoapify.search_key' => 'test-credential']);
+        $results = [
+            ['street' => 'Calle Tomás Iglesias Pérez', 'housenumber' => 1, 'name' => 'Dirección larga',
+                'formatted' => 'Calle Tomás Iglesias Pérez, 1, 41018 Sevilla, España', 'lat' => 37.38, 'lon' => -5.97],
+            ['street' => 'Calle Cero', 'housenumber' => 0, 'formatted' => 'Calle Cero, 0, Ciudad, País', 'lat' => 38, 'lon' => -5],
+            ['street' => 'Calle sin número', 'formatted' => 'Calle sin número, Ciudad, País', 'lat' => 39, 'lon' => -4],
+            ['name' => 'Museo', 'formatted' => 'Museo, Ciudad, País', 'lat' => 40, 'lon' => -3],
+            ['address_line1' => 'Parque', 'formatted' => 'Parque, Ciudad, País', 'lat' => 41, 'lon' => -2],
+        ];
+        Http::fake(['api.geoapify.com/v1/geocode/*' => Http::response(['results' => $results])]);
+        $route = $this->url.'/buscar?q='.urlencode('Calle Tomás Iglesias Pérez 1 Sevilla');
+        $this->getJson($route)->assertOk()->assertJsonCount(5)
+            ->assertJsonPath('0.name', 'Calle Tomás Iglesias Pérez, 1')
+            ->assertJsonPath('0.address', $results[0]['formatted'])
+            ->assertJsonPath('0.latitude', 37.38)->assertJsonPath('0.longitude', -5.97)
+            ->assertJsonPath('1.name', 'Calle Cero, 0')->assertJsonPath('2.name', 'Calle sin número')
+            ->assertJsonPath('3.name', 'Museo')->assertJsonPath('4.name', 'Parque');
+        $this->getJson($route)->assertOk()->assertJsonPath('0.name', 'Calle Tomás Iglesias Pérez, 1');
+        Http::assertSentCount(1);
+        $this->getJson($this->url.'/inversa?latitude=37.38&longitude=-5.97')->assertOk()
+            ->assertJsonPath('0.name', 'Calle Tomás Iglesias Pérez, 1')
+            ->assertJsonPath('0.address', $results[0]['formatted']);
+        Http::assertSentCount(2);
+
+        $this->post($this->url, ['name' => 'Mi nombre manual, Sevilla', 'mode' => 'manual',
+            'latitude' => 37.38, 'longitude' => -5.97, 'list_name' => 'Viajes'])->assertRedirect($this->url);
+        $this->assertDatabaseHas('places', ['name' => 'Mi nombre manual, Sevilla']);
+    }
+
+    public function test_missing_provider_name_does_not_copy_postcode_city_or_country_into_the_name(): void
+    {
+        config(['services.geoapify.search_key' => 'test-credential']);
+        Http::fake(['api.geoapify.com/v1/geocode/*' => Http::response(['results' => [
+            ['formatted' => '41018 Sevilla, España', 'lat' => 37.38, 'lon' => -5.97],
+        ]])]);
+        $this->getJson($this->url.'/inversa?latitude=37.38&longitude=-5.97')->assertOk()
+            ->assertJsonPath('0.name', '')->assertJsonPath('0.address', '41018 Sevilla, España');
+    }
+
     public function test_first_save_creates_a_list_and_visited_place_and_later_lists_can_be_empty(): void
     {
         $this->post($this->url.'/listas', ['name' => 'Vacía'])->assertSessionHasErrors('name');

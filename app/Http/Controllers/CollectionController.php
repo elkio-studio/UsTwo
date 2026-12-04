@@ -24,10 +24,12 @@ abstract class CollectionController extends Controller
         return static::SERIES ? $space->series() : $space->movies();
     }
 
-    public function index(Space $space)
+    public function index(Request $request, Space $space)
     {
+        $perPage = $request->query('per_page') === '15' ? 15 : 14;
         $movies = $this->entries($space)->with('ratings:id,'.static::FOREIGN_KEY.',user_id,score')
-            ->orderByDesc('watched_on')->orderByDesc('id')->paginate(14, ['id', 'title', 'poster_path']);
+            ->orderByDesc('watched_on')->orderByDesc('id')->paginate($perPage, ['id', 'title', 'poster_path'])
+            ->appends(['per_page' => $perPage]);
 
         if ($movies->currentPage() > $movies->lastPage()) {
             return redirect($movies->url($movies->lastPage()));
@@ -38,6 +40,7 @@ abstract class CollectionController extends Controller
             'spaceSlug' => $space->slug,
             'movies' => $movies->items(),
             'pagination' => [
+                'perPage' => $perPage,
                 'page' => $movies->currentPage(),
                 'last' => $movies->lastPage(),
                 'previous' => $movies->previousPageUrl(),

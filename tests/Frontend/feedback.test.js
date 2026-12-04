@@ -205,6 +205,17 @@ test("errores HTTP y generales se traducen sin exponer mensajes internos", () =>
   );
 });
 
+test("un registro de catálogo ya guardado se explica sin confundirlo con un fallo ni con una coincidencia de título", () => {
+  const message = "Esta ficha del catálogo ya está guardada en la estantería.";
+  assert.equal(generalErrorMessage(message), message);
+  assert.notEqual(generalErrorMessage(message), feedbackText.failure);
+  assert.notEqual(generalErrorMessage(message), feedbackText.duplicate);
+  assert.equal(
+    generalErrorMessage("SQLSTATE duplicate key internal"),
+    feedbackText.failure,
+  );
+});
+
 test("los fallos de búsqueda e inversa conservan mensajes distintos y reconocidos", () => {
   assert.notEqual(feedbackText.geocodingSearch, feedbackText.geocodingReverse);
   assert.match(feedbackText.geocodingSearch, /pulsa Buscar/);

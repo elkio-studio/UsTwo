@@ -1,6 +1,7 @@
 // Vista de Sitios de una estantería.
 
 import ActionButton from "../../../components/ActionButton/ActionButton";
+import ActionLink from "../../../components/ActionLink/ActionLink";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 import useReverseGeocoding from "../../../hooks/useReverseGeocoding";
 import PlaceDetails from "../PlaceDetails/PlaceDetails";
@@ -10,6 +11,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
 import PlaceForm from "../PlaceForm/PlaceForm";
+import PlaceListChoice from "../PlaceListChoice/PlaceListChoice";
 import PlaceLists from "../PlaceLists/PlaceLists";
 import PlaceSearch from "../PlaceSearch/PlaceSearch";
 import PlacesMap from "../PlacesMap/PlacesMap";
@@ -50,6 +52,16 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
       window.matchMedia("(min-width: 52rem)").matches,
   );
   const panelToggle = useRef(null);
+  const layout = useRef(null);
+  const panel = useRef(null);
+  const panelHandle = useRef(null);
+  const placeEditor = useRef(null);
+  const listControl = useRef(null);
+  const addPlaceButton = useRef(null);
+  const [adding, setAdding] = useState(false);
+  const panelDrag = useRef(null);
+  const dragged = useRef(false);
+  const [panelSize, setPanelSize] = useState(60);
   const toggleStart = useRef(null);
   const [selectedId, setSelectedId] = useState(null);
   const [destination, setDestination] = useState(null);
@@ -86,10 +98,58 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
     );
   }, [panelOpen]);
   useEffect(() => {
-    if (!panelOpen) return;
+    if (!panelOpen || panelDrag.current) return;
     if (editing !== null) nameField.current?.focus();
     else if (selectedId !== null) placeHeading.current?.focus();
   }, [editing, panelOpen, selectedId]);
+
+  function closePanel() {
+    if (panel.current?.contains(document.activeElement))
+      panelHandle.current?.focus();
+    setPanelOpen(false);
+    setPanelSize(60);
+  }
+
+  function startPanelDrag(event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    const bounds = layout.current.getBoundingClientRect();
+    const height = bounds.height;
+    if (!height) return;
+    dragged.current = false;
+    const start = panelOpen
+      ? Math.min((height * panelSize) / 100, height - 44)
+      : Math.max(
+          0,
+          bounds.bottom - event.currentTarget.getBoundingClientRect().bottom,
+        );
+    panelDrag.current = {
+      id: event.pointerId,
+      y: event.clientY,
+      total: height,
+      start,
+      height: start,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function movePanel(event) {
+    const drag = panelDrag.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    const delta = drag.y - event.clientY;
+    if (Math.abs(delta) > 4) dragged.current = true;
+    if (!dragged.current) return;
+    drag.height = Math.max(0, Math.min(drag.total - 44, drag.start + delta));
+    setPanelSize((drag.height / drag.total) * 100);
+    setPanelOpen(drag.height > 0);
+  }
+
+  function finishPanelDrag(event) {
+    const drag = panelDrag.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    panelDrag.current = null;
+    if (!dragged.current) return;
+    if (drag.height < 80) closePanel();
+  }
 
   function chooseResult(result) {
     setSelectedId(null);
@@ -106,6 +166,7 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
   }
 
   async function choosePoint(latitude, longitude) {
+    setAdding(true);
     setPanelOpen(true);
     setSelectedId(null);
     reverse.cancel();
@@ -149,6 +210,9 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
   }
 
   function clearForm() {
+    if (placeEditor.current?.contains(document.activeElement))
+      addPlaceButton.current?.focus();
+    setAdding(false);
     reverse.cancel();
     suggestedName.current = null;
     setReverseMessage("");
@@ -160,6 +224,7 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
   function editPlace(place) {
     if (form.processing || deletion.processing) return;
     clearForm();
+    setAdding(true);
     setSelectedId(null);
     setEditing(place.id);
     form.setData({
@@ -236,7 +301,12 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
       >
         {panelOpen ? "Plegar panel" : "Abrir panel"}
       </ActionButton>
-      <div className={styles.layout} data-panel-open={panelOpen}>
+      <div
+        ref={layout}
+        className={styles.layout}
+        data-panel-open={panelOpen}
+        style={{ "--places-panel-height": panelOpen ? `${panelSize}%` : "0%" }}
+      >
         <PlacesMap
           tilesKey={tilesKey}
           lists={lists}
@@ -245,14 +315,107 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
           onSelect={selectPlace}
           destination={destination}
         />
+        <button
+          ref={panelHandle}
+          type="button"
+          className={styles.panelHandle}
+          aria-label={
+            panelOpen
+              ? "Ajustar o plegar panel de sitios"
+              : "Deslizar hacia arriba o pulsar para abrir el panel de sitios"
+          }
+          aria-expanded={panelOpen}
+          aria-controls="places-panel"
+          title="Arrastra para ajustar la altura del panel"
+          onPointerDown={startPanelDrag}
+          onPointerMove={movePanel}
+          onPointerUp={finishPanelDrag}
+          onPointerCancel={(event) => {
+            finishPanelDrag(event);
+            dragged.current = false;
+          }}
+          onLostPointerCapture={(event) => {
+            if (!panelDrag.current) return;
+            finishPanelDrag(event);
+            dragged.current = false;
+          }}
+          onClick={() => {
+            if (dragged.current) {
+              dragged.current = false;
+              return;
+            }
+            if (panelOpen) closePanel();
+            else setPanelOpen(true);
+          }}
+          onKeyDown={(event) => {
+            if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key))
+              return;
+            event.preventDefault();
+            if (
+              event.key === "Home" ||
+              (event.key === "ArrowDown" && (!panelOpen || panelSize <= 10))
+            ) {
+              closePanel();
+              return;
+            }
+            setPanelSize(
+              event.key === "End"
+                ? 100
+                : Math.max(
+                    10,
+                    Math.min(
+                      100,
+                      (panelOpen ? panelSize : 0) +
+                        (event.key === "ArrowUp" ? 10 : -10),
+                    ),
+                  ),
+            );
+            setPanelOpen(true);
+          }}
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path d="m6 15 6-6 6 6" />
+          </svg>
+        </button>
         <aside
+          ref={panel}
           id="places-panel"
           className={styles.panel}
           inert={!panelOpen}
           aria-label="Gestionar sitios y listas"
         >
-          <PlaceSearch url={url + "/buscar"} onSelect={chooseResult} />
-          {reverseMessage && <p role="status">{reverseMessage}</p>}
+          <ActionLink className={styles.panelBack} href={"/" + spaceSlug}>
+            Volver a la estantería
+          </ActionLink>
+          <ActionButton
+            ref={addPlaceButton}
+            className={styles.addPlace}
+            type="button"
+            aria-expanded={adding || editing !== null}
+            aria-controls="place-editor"
+            disabled={form.processing || deletion.processing}
+            onClick={() => {
+              if (editing !== null) clearForm();
+              else {
+                setSelectedId(null);
+                setAdding(!adding);
+              }
+            }}
+          >
+            {editing !== null
+              ? "Cerrar edición"
+              : adding
+                ? "Cerrar formulario"
+                : "Añadir sitio"}
+          </ActionButton>
           {selected && (
             <PlaceDetails
               place={selected}
@@ -264,11 +427,30 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
                   () => removePlace(selected),
                 )
               }
-              onAdd={() => setSelectedId(null)}
             />
           )}
-          <div hidden={!!selected}>
+          <div
+            ref={placeEditor}
+            id="place-editor"
+            className={styles.placeEditor}
+            data-open={adding || editing !== null}
+            hidden={!!selected}
+          >
+            {editing === null && (
+              <div className={styles.listChoice}>
+                <PlaceListChoice
+                  form={form}
+                  lists={lists}
+                  controlRef={listControl}
+                  formId="place-form"
+                />
+              </div>
+            )}
+            <PlaceSearch url={url + "/buscar"} onSelect={chooseResult} />
+            {reverseMessage && <p role="status">{reverseMessage}</p>}
             <PlaceForm
+              formId="place-form"
+              listControl={listControl}
               form={form}
               lists={lists}
               onSave={save}

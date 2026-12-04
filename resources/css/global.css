@@ -4,6 +4,7 @@
   --font-display: Georgia, serif;
   --font-size-base: 1rem;
   --font-size-heading: clamp(2.2rem, 7vw, 4rem);
+  --font-size-compact: 0.875rem;
   --font-weight-semibold: 600;
   --line-height-body: 1.6;
   --line-height-heading: 1.1;
@@ -34,6 +35,7 @@
   --color-warm-hover: #d9b891;
   --color-action-danger: #a52e32;
   --color-action-success: #24564f;
+  --color-action-success-text: var(--color-action-success);
   --color-reading-cover: #dedede;
 
   /* Espaciado, controles e interacción */
@@ -120,10 +122,30 @@ textarea {
   max-width: 100%;
   min-height: var(--control-min-height);
   padding: 0.45rem 0.75rem;
-  border: var(--border-width) solid var(--color-control-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface);
   color: inherit;
+}
+
+input,
+textarea {
+  border: var(--form-control-border-width, var(--border-width)) solid
+    var(--color-control-border);
+  border-bottom-width: var(--form-control-bottom-width, var(--border-width));
+  border-radius: var(--form-control-radius, var(--radius-control));
+  background: var(--form-control-background, var(--color-surface));
+}
+
+button {
+  border: 0;
+  background: transparent;
+}
+
+button:where(:hover:not(:disabled)) {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+summary:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
 button,
@@ -133,7 +155,7 @@ a[href] {
 
 button:disabled {
   cursor: var(--cursor-busy);
-  border-style: dashed;
+  opacity: 0.7;
 }
 
 a {
@@ -203,7 +225,15 @@ body:has([data-theme="cinema"]) {
   --color-focus: var(--palette-shelf-focus);
 }
 
+[data-theme="shelf"],
+[data-theme="shelf-index"] {
+  --color-link: var(--palette-cinema-link);
+  --color-error: var(--palette-warm-error);
+  --color-action-success-text: var(--color-notice-success-surface);
+}
+
 [data-theme="cinema"] {
+  --color-action-success-text: var(--color-notice-success-surface);
   --color-text: var(--color-warm-linen);
   --color-action-text: var(--color-warm-ink);
   --color-link: var(--palette-cinema-link);
@@ -229,4 +259,26 @@ body:has([data-theme="cinema"]) {
 [data-theme="cinema"] input,
 [data-theme="cinema"] textarea {
   color-scheme: dark;
+}
+
+@media (max-width: 42rem) {
+  :root {
+    --font-size-base: 0.9375rem;
+    --font-size-heading: 1.875rem;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+  }
+  h3 {
+    font-size: 1.125rem;
+  }
+  small {
+    font-size: var(--font-size-compact);
+  }
+  input,
+  textarea,
+  select {
+    font-size: 1rem;
+  }
 }

@@ -1,7 +1,8 @@
 // Listado de películas vistas y acceso a sus fichas.
 
 import collectionUrl from "../../../utils/collectionUrl";
-import { Link } from "@inertiajs/react";
+import { router } from "@inertiajs/react";
+import { useEffect, useRef } from "react";
 import MovieCard from "../MovieCard/MovieCard";
 import CollectionGrid from "../../../components/CollectionGrid/CollectionGrid";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
@@ -21,6 +22,43 @@ export default function WatchedCollection({
   const collection = series ? "series" : "películas";
   const item = series ? "serie" : "película";
   const url = collectionUrl(spaceId, series);
+  const pendingSize = useRef(null);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 37rem)");
+    function resize(initial = false) {
+      const perPage = media.matches ? 15 : 14;
+      if (pendingSize.current?.size === perPage) return;
+      pendingSize.current?.cancel?.();
+      pendingSize.current = null;
+      if (perPage === pagination.perPage) return;
+      const request = { size: perPage, cancel: null };
+      pendingSize.current = request;
+      router.get(
+        url,
+        { per_page: perPage, page: initial ? pagination.page : 1 },
+        {
+          replace: true,
+          preserveScroll: true,
+          preserveState: true,
+          onCancelToken: (token) => {
+            request.cancel = () => token.cancel();
+          },
+          onFinish: () => {
+            if (pendingSize.current === request) pendingSize.current = null;
+          },
+        },
+      );
+    }
+    const change = () => resize();
+    resize(true);
+    media.addEventListener("change", change);
+    return () => {
+      media.removeEventListener("change", change);
+      pendingSize.current?.cancel?.();
+      pendingSize.current = null;
+    };
+  }, [url, pagination.perPage, pagination.page]);
 
   return (
     <JournalLayout
@@ -51,21 +89,23 @@ export default function WatchedCollection({
           aria-label={`Paginación de ${collection}`}
         >
           {pagination.previous && (
-            <Link href={pagination.previous} rel="prev">
+            <ActionLink tone="primary" href={pagination.previous} rel="prev">
               ← Anterior
-            </Link>
+            </ActionLink>
           )}
           <span>
             Página {pagination.page} de {pagination.last}
           </span>
           {pagination.next && (
-            <Link href={pagination.next} rel="next">
+            <ActionLink tone="primary" href={pagination.next} rel="next">
               Siguiente →
-            </Link>
+            </ActionLink>
           )}
         </nav>
       )}
-      <Link href="/creditos">Créditos</Link>
+      <ActionLink tone="primary" href="/creditos">
+        Créditos
+      </ActionLink>
     </JournalLayout>
   );
 }

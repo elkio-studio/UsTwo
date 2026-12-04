@@ -17,14 +17,11 @@
 
 @media (max-width: 767px) {
   .stack {
-    top: calc(16px + env(safe-area-inset-top, 0px));
+    top: calc(12px + env(safe-area-inset-top, 0px));
     right: calc(16px + env(safe-area-inset-right, 0px));
     bottom: auto;
     left: calc(16px + env(safe-area-inset-left, 0px));
     width: auto;
-    max-height: calc(
-      100dvh - 32px - env(safe-area-inset-top, 0px) -
-        env(safe-area-inset-bottom, 0px)
-    );
+    max-height: min(12rem, calc(100dvh - 100px));
   }
 }

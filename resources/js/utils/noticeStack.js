@@ -7,6 +7,11 @@ export function noticeDuration(kind, mobile) {
   return kind === "error" ? (mobile ? 8000 : 10000) : mobile ? 4000 : 6000;
 }
 
+export function discardPreviousMobileNotices(notices, stack, mobile) {
+  if (!mobile) return;
+  for (const notice of notices.slice(0, -1)) stack.close(notice.id);
+}
+
 // Combina presentación; los relojes y callbacks siguen perteneciendo al origen.
 export function updateNoticeSource(previous, source, notices, stack, closeRef) {
   const own = new Map(

@@ -46,6 +46,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/deseos/listas/{listId}', [WishListController::class, 'destroy'])->whereNumber('listId');
         Route::get('/deseos/{wish}/editar', [WishController::class, 'edit'])->whereNumber('wish')->name('wishes.edit');
         Route::patch('/deseos/{wish}', [WishController::class, 'update'])->whereNumber('wish')->name('wishes.update');
+        Route::patch('/deseos/{wish}/estado', [WishController::class, 'status'])->whereNumber('wish');
         Route::delete('/deseos/{wish}', [WishController::class, 'destroy'])->whereNumber('wish')->name('wishes.destroy');
         Route::get('/lecturas', [ReadingController::class, 'index'])->name('readings.index');
         Route::get('/lecturas/nueva/{category}', [ReadingController::class, 'create'])

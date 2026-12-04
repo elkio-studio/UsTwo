@@ -64,14 +64,62 @@ test("un disparador oculto no retiene el foco: se comprueba el resumen visible",
 test("si desaparece el disparador, el foco vuelve al título de destino", () => {
   const original = globalThis.document;
   const heading = {
+    getClientRects: () => [1],
     focus: () => {
       globalThis.document.activeElement = heading;
     },
   };
-  globalThis.document = { activeElement: null, querySelector: () => heading };
+  globalThis.document = {
+    activeElement: null,
+    querySelectorAll: () => [heading],
+  };
   try {
     focusShelfOrigin({ isConnected: false, closest: () => null });
     assert.equal(globalThis.document.activeElement, heading);
+  } finally {
+    globalThis.document = original;
+  }
+});
+
+test("el retorno ignora el título de escritorio oculto y enfoca el título móvil visible", () => {
+  const original = globalThis.document;
+  const hidden = {
+    getClientRects: () => [],
+    focus: () => assert.fail("Título oculto"),
+  };
+  const visible = {
+    getClientRects: () => [1],
+    focus: () => {
+      document.activeElement = visible;
+    },
+  };
+  globalThis.document = {
+    activeElement: null,
+    querySelectorAll: () => [hidden, visible],
+  };
+  try {
+    focusShelfOrigin(null);
+    assert.equal(document.activeElement, visible);
+    document.activeElement = null;
+    focusNoticeReturn(null);
+    assert.equal(document.activeElement, visible);
+  } finally {
+    globalThis.document = original;
+  }
+});
+
+test("cerrar un aviso sin encabezado visible no intenta enfocar contenido oculto", () => {
+  const original = globalThis.document;
+  const current = {};
+  globalThis.document = {
+    activeElement: current,
+    querySelectorAll: () => [
+      { getClientRects: () => [], focus: () => assert.fail("Oculto") },
+    ],
+  };
+  try {
+    focusNoticeReturn(null);
+    assert.equal(document.activeElement, current);
   } finally {
     globalThis.document = original;
   }

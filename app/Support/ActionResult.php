@@ -17,7 +17,7 @@ final class ActionResult
             'SeriesController' => ['store', 'update', 'rating', 'destroy'],
             'ReadingController' => ['store', 'update', 'rating', 'destroy'],
             'PlaceController' => ['store', 'update', 'destroy', 'storeList', 'updateList', 'destroyList'],
-            'WishController' => ['store', 'update', 'destroy'],
+            'WishController' => ['store', 'update', 'status', 'destroy'],
             'WishListController' => ['store', 'update', 'destroy'],
         ];
         $route = $request->route();

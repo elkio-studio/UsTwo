@@ -54,6 +54,7 @@ export const feedbackText = {
     "El contenido ha cambiado. Revísalo y vuelve a confirmar antes de continuar.",
   duplicate:
     "Hay una ficha con datos parecidos. Revisa las coincidencias antes de guardarla otra vez.",
+  alreadySaved: "Esta ficha del catálogo ya está guardada en la estantería.",
   selection:
     "La ficha seleccionada ya no está disponible. Elige otra ficha antes de guardar.",
   catalog:

@@ -44,6 +44,12 @@ export function createShelfActionGate() {
   };
 }
 
+function visibleHeading() {
+  return [...document.querySelectorAll("main h1")].find(
+    (heading) => heading.getClientRects().length,
+  );
+}
+
 export function focusShelfOrigin(trigger) {
   if (trigger?.isConnected && !trigger.disabled) {
     trigger.focus();
@@ -56,7 +62,7 @@ export function focusShelfOrigin(trigger) {
     if (document.activeElement === summary) return;
     panel = panel.parentElement?.closest("details");
   }
-  const heading = document.querySelector("main h1");
+  const heading = visibleHeading();
   heading?.focus();
 }
 
@@ -70,7 +76,7 @@ export function focusNoticeReturn(modal) {
         (node) =>
           !node.closest("[data-ustwo-notice]") && node.getClientRects().length,
       ) ?? modal)
-    : document.querySelector("main h1");
+    : visibleHeading();
   if (destination === modal && modal) modal.tabIndex = -1;
   destination?.focus();
   if (modal && document.activeElement !== destination) {

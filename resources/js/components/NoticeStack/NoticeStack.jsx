@@ -27,6 +27,10 @@ export function NoticeStackProvider({ children }) {
       <NoticeStackSurface
         notices={entries.map((item) => item.notice)}
         stack={{
+          close(id) {
+            const item = entries.find((entry) => entry.notice.id === id);
+            item?.stack.close(item.localId);
+          },
           pause(id, reason, paused) {
             const item = entries.find((entry) => entry.notice.id === id);
             item?.stack.pause(item.localId, reason, paused);

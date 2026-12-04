@@ -1,13 +1,14 @@
 ---
 spec: "042"
-status: in_progress
+status: completed
 ---
 
 # Tareas — 042
 
-Ángel solicita implementar el 02/12/2026. T-01–T-09 implementadas; T-10 y
-T-11 pendientes de validación visual/humana. El aplazamiento inicial de
-ActionFeedback/NoticeStack queda levantado por la petición posterior de Ángel.
+Ángel solicita implementar el02/12/2026. Implementación, validación humana y
+controles finales completados. Cerrada el04/12/2026 con dictamen final PASS.
+El aplazamiento de ActionFeedback/NoticeStack fue levantado por petición posterior
+de Ángel; los refactors generales T-45/T-46 permanecen fuera del cierre.
 
 - [x] **T-01 — Fijar consumidores y base de regresión** (0.25 h)
   - Criterios: CA-01, CA-03, CA-08.
@@ -62,14 +63,14 @@ ActionFeedback/NoticeStack queda levantado por la petición posterior de Ángel.
     CatalogPagination por no aportar equivalencia adicional demostrada.
   - Evidencia esperada: selección audiovisual opcional, portadas ausentes,
     campos protegidos/editables, versión y cambios de datos intactos.
-- [ ] **T-10 — Aplicar el acabado visual por superficies** (1.5 h)
+- [x] **T-10 — Aplicar el acabado visual por superficies** (1.5 h)
   - Criterios: CA-01, CA-04–CA-07.
   - Recorrer todo el inventario de T-01 y corregir espaciado, tipografía,
     alineación, jerarquía, tamaños y defectos de adaptación/accesibilidad
     detectados. Mantener temas/escenas; registrar decisiones nuevas aparte.
   - Evidencia esperada: cada hallazgo enlazado con superficie, ajuste y
     comprobación antes/después por Ángel; nada omitido por falta de extracción.
-- [ ] **T-11 — Verificar y documentar el resultado** (1 h)
+- [x] **T-11 — Verificar y documentar el resultado** (1 h)
   - Criterios: CA-01–CA-09.
   - Ejecutar build, PHPUnit/Node aplicables y diff check; revisión posterior
     de diseño y ustwo-verify/test_reviewer. Recoger comprobaciones humanas
@@ -77,25 +78,28 @@ ActionFeedback/NoticeStack queda levantado por la petición posterior de Ángel.
     Revisar cero !important, cero hexadecimales nuevos en módulos, contraste de
     tonos y selectores descendientes. En metadatos, comprobar apertura por error.
   - Evidencia esperada: resultados reales por criterio y matriz inferior,
-    feedback aplazado sin refactor, local restaurado si se detuvo Vite.
+    feedback conforme a los deltas posteriores aprobados, local restaurado si se detuvo Vite.
 
-## Matriz de evidencias pendiente
+## Matriz de evidencias consolidada
 
 | Superficie | Revisión de código/ajustes | Tamaños y estados comprobados por Ángel | Resultado/pendientes |
 | --- | --- | --- | --- |
-| Acceso y registro | Acciones compartidas, ojo accesible | Pendiente | Pendiente |
-| Tus estanterías y escena | Alta y diálogo de colocación extraído | Pendiente; ambas orientaciones | Pendiente |
-| Gestión, invitaciones, cuenta y créditos | Acciones, InvitationMenu en header y selector de enlaces; créditos sin defecto estático detectado | Pendiente | Pendiente |
-| Películas y Series | Acciones, vacío, resultado y sección de metadatos | Pendiente | Pendiente |
-| Lecturas: Libros/Manga/Cómics | Resultados/campos/revisión extraídos; h2 y acciones comunes | Pendiente | Pendiente |
-| Sitios | Ficha y consulta inversa extraídas; coordenadas adaptables | Pendiente; ambas orientaciones | Pendiente |
-| Deseos | Selector/modal de edición extraídos; controles/modales comunes; contraste de lista activa | Pendiente | Pendiente |
-| Confirmaciones y avisos: regresión | Componentes aplazados intactos; contratos backend/Node pasan | Pendiente | Pendiente |
+| Acceso y registro | Acciones compartidas, ojo accesible, campos conservados | Ángel confirma alternancia, errores y acceso; valida acabado final04/12 | Validado por Ángel; regresión backend correcta |
+| Tus estanterías y escena | Componentes extraídos, título/lema y controles móviles | Ángel confirma escena, cajones, movimiento, menús y paginación en sus listas de prueba | Validado por Ángel; pruebas de movimiento/foco correctas |
+| Gestión, invitaciones, cuenta y créditos | InvitationList en AccountMenu, opciones compartidas y hover | Ángel confirma gestión/cuenta/invitaciones y acabado final | Validado por Ángel; permisos y operaciones cubiertos en PHP |
+| Películas y Series | Acciones, metadatos, páginas14/15 y tres columnas móviles | Ángel confirma altas, edición, valoraciones, borrado y paginación; valida acabado final | Validado por Ángel; paginación/regresión backend correctas |
+| Lecturas: Libros/Manga/Cómics | Extracciones, búsquedas, Libros hacia detalle y duplicado específico | Ángel confirma catálogos, guardado/detalle/duplicados y acabado final | Validado por Ángel; regresión backend y mensajes correctos |
+| Sitios | Panel ajustable, alta desplegable en ambos tamaños y nombre calle/número | Ángel confirma listas/alta/edición, teclado, arrastre, rotación, créditos y último acabado | Validado por Ángel; geocodificación y persistencia cubiertas en PHP |
+| Deseos | Selector compacto, estado reversible, listas/acciones sin recuadros | Ángel confirma creación, listas, menús y estado persistente móvil/escritorio | Validado por Ángel; permisos/estado/fallos cubiertos en PHP |
+| Confirmaciones y avisos: regresión | Refactor interno, último aviso móvil y retorno a título visible | Ángel confirma cancelar/confirmar, sustitución y cierre, lectura y foco | Validado por Ángel; relojes, orígenes, mensajes y foco cubiertos en Node |
 
-Matriz exigida: 320/375/767/768/1024/1440 px; textos largos, vacíos,
-menús/diálogos, teclado/foco/Escape, zoom 200 %, contraste y movimiento reducido.
-La tabla no acredita ejecución. Registre cada caso real, fecha y autor de la
-comprobación. La falta de tiempo no convierte un pendiente en un criterio cumplido.
+Matriz320/375/767/768/1024/1440: Ángel confirma el04/12 los tamaños adicionales,
+teclado/Enter/Escape/zoom200% y teléfono real (teclado, arrastre y rotación).
+En su última respuesta confirma también el acabado global y formularios nuevos.
+Las pruebas visuales son evidencia humana reportada, no observación de un
+navegador del agente; no se afirma medición instrumental de contraste ni una
+sesión de lector de pantalla. Las verificaciones automáticas se distinguen al
+final de este documento. Los bloques posteriores intermedios son historial.
 
 ## Revisiones y aprobaciones
 
@@ -314,7 +318,7 @@ T-14; T-18 depende del conjunto. ActionFeedback y NoticeStack siguen aplazados.
     cancelar al cambiar texto/contexto y seleccionar. No tocar mapa ni inversa.
   - Evidencia prevista: consulta corta/larga, borrar, seleccionar sin respuesta
     tardía que reponga resultados, error/reintento/429 y selección de mapa intacta.
-- [ ] **T-18 — Verificar y documentar el delta realizado**
+- [x] **T-18 — Verificar y documentar el delta realizado**
   - Criterios: CA-01, CA-04–CA-14.
   - PHPUnit con PHP8.5/SQLite memoria, Node, formato, build y diff check;
     conservar/restaurar local y comprobar HTTP/módulos/CORS. Revisión de diseño
@@ -371,7 +375,7 @@ absolutas reales de Laravel, conservando el contrato existente.
   cuando el proveedor reconoce calle, preservar ciudad/POI/inversa y no sesgar país.
   CA-18; prueba sintética sin bias/filtro y real con/sin España. Original sin país
   no resuelta; con España devuelve calle correcta. Ayuda/vacío actualizados.
-- [ ] **T-23 — Validación humana de estos ajustes.** Menú aceptar/rechazar/errores,
+- [x] **T-23 — Validación humana de estos ajustes.** Menú aceptar/rechazar/errores,
   móvil/foco/zoom; Libros y Cómics parciales/prefijo/paginación; calles con contexto;
   nota500. No se marca completada con suites o inspección estática.
 
@@ -416,7 +420,7 @@ Auditoría final sin bloqueos técnicos; cierre pendiente humano.
   escapado/caché15min; mínimo replicado en UI/servidor. Geo20 candidatos, filtro de CP
   antes de5, sin sesgo de país. CA-23; endpoint real con sesión temporal, har/harry200,
   CP distinto descartado; la dirección ambigua sin país aún no la resuelve proveedor.
-- [ ] **T-30 — Validar este delta en pantalla.** Menús/CTA/hover, listas vacías/selección,
+- [x] **T-30 — Validar este delta en pantalla.** Menús/CTA/hover, listas vacías/selección,
   contadores500, títulos50 y legado, Libros desde3, calle completa con país; móvil/teclado/zoom.
   Conserva T-23/matriz/CA-09 abiertos donde no haya evidencia humana concreta.
 
@@ -513,10 +517,8 @@ no depende de otra persona. La spec permanece abierta por la revisión móvil.
   sin cambiar reglas y useNoticeReading con layout effect; exports compatibles.
 - [x] **T-43 — Dividir Shelf localmente.** ShelfSlot y useDrawerOpening, mismo DOM,
   estados,220ms y CSS de escena; fuera de la publicación actual de carpetas.
-- [ ] **T-44 — Regresión interactiva tras estas extracciones.** Portales, foco,
+- [x] **T-44 — Regresión interactiva tras estas extracciones.** Portales, foco,
   pausas/ancla de avisos, confirmación dos pasos y arrastre/teclado de cajones.
-- [ ] **T-45 — Refactorizar PlacesView.** Pendiente por petición de Ángel; no implementar todavía.
-- [ ] **T-46 — Refactorizar ReadingSearch.** Pendiente por petición de Ángel; no implementar todavía.
 
 Node41, build728ms, grafo109/0 imports ausentes, formato/diff y localHTTP200/CORS.
 Revisiones estáticas pre/post sin regresiones concretas; sin navegador/DOM.
@@ -533,3 +535,145 @@ Dashboard (incluidos Shelf/ShelfSlot), Login, MovieCreate, MovieDetail, Movies,
 Places, Readings y Wishes, además de app/Http y app/Services. Remoto verificado.
 Las 41 pruebas de frontend pasan. T-44, T-45, T-46 y la validación móvil siguen
 pendientes; publicar los archivos no acredita esas comprobaciones.
+
+## Ajustes móviles aprobados — 04/12/2026
+
+- [x] **T-47 — Compactar tipografía y recolocar estantería móvil.** Campos16px,
+  controles44px y escena bajo cabecera/título.
+- [x] **T-48 — Tres portadas y nueva composición de Deseos.** Selector compartido,
+  fichas verticales y retorno de foco a control visible.
+- [x] **T-49 — Mapa móvil y panel inferior superpuesto.** Ancho completo, alto
+  estable y scroll propio del panel.
+- [x] **T-50 — Avisos compactos móviles.** Decisión final: el nuevo sustituye
+  inmediatamente al anterior, sin contador ni cola visible; ubicación según
+  header/portal y foco conservado.
+- [x] **T-51 — Guardar Libros desde selección.** Conserva revisión ante fallo y
+  confirmación de duplicados; manga/cómics sin cambios.
+- [x] **T-52 — Revalidar en375×667 y dispositivo real.** Ángel confirma los casos
+  reportados de rotación, teclado, avisos, cajones, Deseos, mapa/panel y Libros.
+  No se atribuye una sesión de lector de pantalla no ejecutada.
+
+Controles del delta: Node42, build789ms y diffcheck correctos. Revisión de diseño
+solo de lectura sin hallazgos finales. No se publica este delta sin solicitud.
+Local comprobado: HTTP200 en localhost:8000/acceso y localhost:5173/@vite/client.
+
+- [x] **T-53 — Corregir colapso de escena móvil reportado por Ángel.** Ancho
+  explícito, flujo de bloque y proporción de escena; se retira la dependencia
+  del tamaño del contenedor móvil. T-52 sigue abierta para validar la corrección.
+  Node42 y diffcheck correctos; build de la corrección completado en1,03s.
+  Revisión estática pre/post sin nuevos hallazgos; sin comprobación visual.
+
+## Consolidación y solicitud de cierre — 04/12/2026
+
+- [x] **T-54 — Completar ajustes móviles solicitados.** Título/lema de escena,
+  controles pequeños, páginas15, selector Deseos, estado Pendiente/Comprado,
+  Libros hacia detalle y mensaje de duplicado; panel arrastrable de Sitios,
+  listas primero, alta desplegable/lista al principio y acciones sin recuadro.
+- [x] **T-55 — Nombre sugerido de Sitios.** Calle/número en vez de dirección
+  completa, caché nueva y sin modificar datos existentes. Confirmado por Ángel
+  en su última revisión del local.
+- [x] **T-56 — Documentar estilo prioritario.** Convenciones de frontend para
+  listas/acciones sin recuadros, aprobado por Ángel; formulario excluido.
+- [x] **T-57 — Resolver verificación final y cerrar.** Validación humana y
+  controles automáticos correctos; dictamen final PASS y cierre el04/12/2026.
+
+Validación humana recogida: escritorio y emulación375×667, con confirmaciones
+expresas de los recorridos reportados y sus correcciones. Estantería/tirador,
+paginación15, Libros/duplicados, Deseos/estado, avisos y panel/listas/formulario
+de Sitios se confirmaron durante la conversación. El último nombre calle/número
+y los botones Editar/Eliminar sin borde no tienen nueva prueba específica.
+No se acredita dispositivo real ni todos los anchos320/375/767/768/1024/1440.
+
+T-45/T-46 quedan como seguimiento diferido fuera del cierre actual por petición
+expresa de Ángel; no se marcan realizados. T-52 recoge una validación375 parcial,
+no toda la matriz ni el dispositivo real. T-10/T-11 y las verificaciones humanas
+anteriores se resolverán en el cierre final sin inventar casos no ejecutados.
+
+Se conserva la instrucción de no ejecutar pruebas/build. No se renuevan los
+resultados históricos ni se presentan como evidencia del estado actual.
+Diffcheck correcto. No se publica ni se cierran issues remotas en esta tarea.
+
+## Última validación del local y ajuste de escritorio
+
+Ángel confirma los puntos1,3,4,5,6 de la última lista: nombre calle/número,
+Pendiente/Comprado persistente en escritorio, tamaños320/767/768/1024/1440,
+teclado/Enter/Escape y zoom200%, y comprobaciones en teléfono real de teclado,
+arrastre y rotación. Se incorpora como evidencia humana reportada; el agente
+no ha observado navegador, dispositivo ni mediciones de contraste.
+
+- [x] **T-58 — Acciones de listas de Sitios sin recuadro también en escritorio.**
+  El reporte del punto2 mostró que las reglas solo estaban en el breakpoint
+  móvil. Se aplican a todos los anchos, sin cambiar campos/formulario, eventos,
+  objetivo táctil ni foco. Ángel confirma después el acabado global final.
+
+La evidencia anterior de tamaños/dispositivo pendiente queda sustituida por
+esta confirmación. T-52 se considera validada por Ángel en los casos reportados;
+los controles automáticos actuales de CA-08 siguen pendientes, sin ejecutarlos
+contra su instrucción. No se marca completed todavía.
+
+- [x] **T-59 — Aplicar el estilo limpio a toda la web por petición de Ángel.**
+  Base compartida de acciones sin borde/relleno permanente; menús, navegación,
+  pestañas, paginación, opciones de estanterías/Deseos, resultados de catálogo,
+  listas de cuenta, valoraciones y vacíos adaptados. Tonos de texto por tema,
+  selección y foco conservados. Campos/selectores de formulario, confirmaciones,
+  superficies de diálogos y gráficos de estantería/mapa conservan sus excepciones.
+  Validación visual final confirmada por Ángel; controles finales registrados abajo.
+
+- [x] **T-60 — Formularios limpios salvo acceso/registro.** Variables heredadas
+  en JournalLayout y consumidas por campos y SelectField: fondo transparente,
+  línea inferior, sin marco. El fallback conserva Iniciar sesión/Crear cuenta.
+  Las demás altas no están excluidas. Etiquetas/errores/foco y funcionalidad
+  intactos; marcos de gestión retirados y convenciones actualizadas.
+  Validación visual final confirmada por Ángel; controles finales registrados abajo.
+
+## Verificación técnica final autorizada — 04/12/2026
+
+Ángel confirma «1. Funciona» para los últimos ajustes visuales y pide crear y
+ejecutar pruebas tanto frontend como backend y cerrar cuando den OK. Esta
+autorización revoca la restricción anterior de no ejecutar pruebas/build.
+
+Primera ejecución: un fallo Node por un doble de document anterior al título
+móvil y cuatro expectativas PHP desactualizadas (URLs con per_page y alta de
+Libros hacia detalle). Se actualizan según las decisiones aprobadas, conservando
+las comprobaciones de contenido, permisos y número de registros.
+
+Cobertura añadida:
+- Node: título visible frente al oculto, ausencia de título, duplicado específico
+  frente a fallo genérico, sustitución móvil de avisos pausados, cancelación de
+  sus relojes, orígenes con ids locales coincidentes y política de escritorio.
+- PHP: páginas15 para Películas/Series, per_page persistente, páginas fuera de
+  rango y límite inválido; Wish status reversible/idempotente, miembro/autoría,
+  datos no editados, valores inválidos, otra estantería, baja y fallo de escritura;
+  nombres de Sitios con calle/número (incluido0), fallbacks, dirección completa,
+  caché, consulta inversa y preservación de nombres manuales. Libros verifica
+  detalle creado y duplicado sin inserción adicional, conservando Manga/Cómics.
+
+Resultados del estado final:
+- node --test tests/Frontend/*.test.js: **47 correctas, 0 fallos**.
+- PHP8.5.12 con phpunit.xml y SQLite en memoria, vendor/bin/phpunit --colors=never:
+  **129 pruebas, 3545 aserciones, 0 fallos, 2 omitidas**.
+- Omisiones: DeploymentTest57/112 requieren un PostgreSQL aislado para el seeder
+  de producción; no cubren ni bloquean este delta de interfaz/local SQLite.
+- npm run build: **correcto, 806ms**. Vite restaurado después de compilar.
+- Local: HTTP200 en localhost:8000/acceso, localhost:5173/@vite/client y
+  localhost:5173/resources/js/app.jsx después de restaurar Vite.
+- git diff --check: correcto; sin !important ni colores hexadecimales en módulos.
+
+La política móvil de retirada de avisos se extrae mínimamente a una utilidad
+existente para probar los relojes/orígenes; no cambia presentación ni contratos.
+Revisión de diseño posterior sin hallazgos. No se automatiza navegador ni CI;
+la evidencia DOM procede de Ángel. No se toca .env ni la base de uso local.
+El plan original se conserva como histórico aprobado, sin reabrir puertas SDD.
+Dictamen final documental de test_reviewer: **PASS**, sin bloqueos. Se completan
+T-11/T-57 y se marca la spec completed el04/12/2026, según la condición de cierre
+de Ángel. Las dos omisiones PostgreSQL son no bloqueantes y quedan registradas.
+
+## Seguimiento diferido fuera del cierre
+
+- [ ] **T-45 — Refactorizar PlacesView.** Aplazado por Ángel; no implementar ahora.
+- [ ] **T-46 — Refactorizar ReadingSearch.** Aplazado por Ángel; no implementar ahora.
+
+Estas dos tareas no forman parte del alcance de cierre aprobado y no se marcan
+como implementadas. Tras el cierre, Ángel autoriza expresamente publicar todos
+los cambios pendientes en feat/rediseno-interfaz-mvp, incluidas pruebas y
+documentación. Esta publicación no incluye merge, despliegue ni cierre de issues.

@@ -4,6 +4,7 @@ import {
   createNoticeStack,
   noticeDuration,
   updateNoticeSource,
+  discardPreviousMobileNotices,
 } from "../../resources/js/utils/noticeStack.js";
 
 function clock() {
@@ -46,6 +47,74 @@ function clock() {
     },
   };
 }
+
+test("en móvil el nuevo aviso descarta incluso un error anterior pausado y cancela su reloj", () => {
+  const c = clock();
+  c.stack.resize(true);
+  const first = c.stack.push("error", "Primero");
+  c.stack.pause(first, "focus", true);
+  c.tick(1000);
+  const second = c.stack.push("success", "Segundo");
+  discardPreviousMobileNotices(c.notices, c.stack, true);
+  assert.deepEqual(
+    c.notices.map((notice) => notice.id),
+    [second],
+  );
+  assert.equal(c.timerCount, 1);
+  c.tick(3999);
+  assert.equal(c.notices.length, 1);
+  c.tick(1);
+  assert.equal(c.notices.length, 0);
+  c.stack.resize(false);
+  c.stack.pause(first, "focus", false);
+  c.tick(20000);
+  assert.equal(c.notices.length, 0);
+  assert.equal(c.timerCount, 0);
+});
+
+test("la sustitución móvil retira el origen correcto aunque coincidan sus ids locales", () => {
+  const a = clock();
+  const b = clock();
+  a.stack.resize(true);
+  b.stack.resize(true);
+  a.stack.push("success", "Invitación");
+  b.stack.push("error", "Último resultado");
+  let entries = updateNoticeSource([], "invitation", a.notices, a.stack, {});
+  entries = updateNoticeSource(entries, "operation", b.notices, b.stack, {});
+  discardPreviousMobileNotices(
+    entries.map((entry) => entry.notice),
+    {
+      close(id) {
+        const entry = entries.find((item) => item.notice.id === id);
+        entry.stack.close(entry.localId);
+      },
+    },
+    true,
+  );
+  assert.equal(a.notices.length, 0);
+  assert.equal(a.timerCount, 0);
+  assert.equal(b.notices[0].message, "Último resultado");
+  b.tick(7999);
+  assert.equal(b.notices.length, 1);
+  b.tick(1);
+  assert.equal(b.notices.length, 0);
+});
+
+test("en escritorio la misma política mantiene avisos simultáneos y sus tiempos independientes", () => {
+  const c = clock();
+  c.stack.push("success", "Primero");
+  c.stack.push("error", "Segundo");
+  discardPreviousMobileNotices(c.notices, c.stack, false);
+  assert.equal(c.notices.length, 2);
+  assert.equal(c.timerCount, 2);
+  c.tick(6000);
+  assert.deepEqual(
+    c.notices.map((notice) => notice.message),
+    ["Segundo"],
+  );
+  c.tick(4000);
+  assert.equal(c.notices.length, 0);
+});
 
 test("una sola presentación intercala orígenes con ids locales coincidentes", () => {
   const a = clock();

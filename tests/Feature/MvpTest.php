@@ -260,11 +260,32 @@ class MvpTest extends TestCase
         $this->actingAs($this->angel)->get($this->moviesUrl)->assertInertia(fn (Assert $page) => $page
             ->has('movies', 14)->where('movies.0.title', 'Película 15')
             ->where('pagination.page', 1)->where('pagination.last', 2)
-            ->where('pagination.previous', null)->where('pagination.next', url($this->moviesUrl).'?page=2'));
+            ->where('pagination.previous', null)->where('pagination.next', url($this->moviesUrl).'?per_page=14&page=2'));
         $this->get($this->moviesUrl.'?page=2')->assertInertia(fn (Assert $page) => $page
             ->has('movies', 1)->where('movies.0.title', 'Película 1')->where('pagination.next', null)
-            ->where('pagination.previous', url($this->moviesUrl).'?page=1'));
-        $this->get($this->moviesUrl.'?page=3')->assertRedirect($this->moviesUrl.'?page=2');
+            ->where('pagination.previous', url($this->moviesUrl).'?per_page=14&page=1'));
+        $this->get($this->moviesUrl.'?page=3')->assertRedirect($this->moviesUrl.'?per_page=14&page=2');
+    }
+
+    public function test_mobile_movie_and_series_pages_keep_fifteen_entries_and_the_selected_page_size(): void
+    {
+        $this->actingAs($this->angel);
+        foreach (['movies' => 'peliculas', 'series' => 'series'] as $relation => $path) {
+            foreach (range(1, 16) as $number) {
+                $this->space->{$relation}()->create(['title' => 'Entrada '.$number, 'watched_on' => '2024-01-01']);
+            }
+            $url = '/espacios/'.$this->space->id.'/'.$path;
+            $this->get($url.'?per_page=15')->assertInertia(fn (Assert $page) => $page
+                ->has('movies', 15)->where('movies.0.title', 'Entrada 16')
+                ->where('pagination.perPage', 15)->where('pagination.last', 2)
+                ->where('pagination.next', url($url).'?per_page=15&page=2'));
+            $this->get($url.'?per_page=15&page=2')->assertInertia(fn (Assert $page) => $page
+                ->has('movies', 1)->where('movies.0.title', 'Entrada 1')
+                ->where('pagination.previous', url($url).'?per_page=15&page=1')->where('pagination.next', null));
+            $this->get($url.'?per_page=15&page=99')->assertRedirect($url.'?per_page=15&page=2');
+            $this->get($url.'?per_page=999')->assertInertia(fn (Assert $page) => $page
+                ->has('movies', 14)->where('pagination.perPage', 14));
+        }
     }
 
     public function test_rating_ownership_and_concurrent_common_edits_and_deletion(): void

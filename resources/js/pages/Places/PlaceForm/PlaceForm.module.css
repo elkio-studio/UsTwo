@@ -1,5 +1,0 @@
-.listField {
-  display: grid;
-  gap: var(--space-small);
-  margin-block-end: var(--space-medium);
-}

@@ -97,6 +97,18 @@ export default function ReadingCreate({ category, spaceId }) {
               confirm_title: false,
             }));
             form.clearErrors();
+            if (category === "books") {
+              form.transform((data) => ({
+                ...data,
+                selection,
+                confirm_title: false,
+              }));
+              form.post(url, {
+                preserveScroll: true,
+                replace: true,
+                onFinish: () => form.transform((data) => data),
+              });
+            }
           }}
         />
       )}

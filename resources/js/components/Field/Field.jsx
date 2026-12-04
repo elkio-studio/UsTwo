@@ -43,7 +43,9 @@ export default function Field({
         }
         event.preventDefault();
         setNativeError(event.currentTarget.validationMessage);
-        event.currentTarget.form?.querySelector(":invalid")?.focus();
+        Array.from(event.currentTarget.form?.elements ?? [])
+          .find((field) => field.willValidate && !field.validity.valid)
+          ?.focus();
         props.onInvalid?.(event);
       }}
       onChange={(event) => {

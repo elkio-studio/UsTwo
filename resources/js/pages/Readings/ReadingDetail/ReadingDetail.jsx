@@ -1,3 +1,5 @@
+// Ficha de lectura con sus valoraciones y acciones de edición.
+
 import CollectionRatingForm from "../../../components/CollectionRatingForm/CollectionRatingForm";
 import CollectionReviews from "../../../components/CollectionReviews/CollectionReviews";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
@@ -38,7 +40,7 @@ export default function ReadingDetail({
       <CollectionRatingForm
         ownRating={ownRating}
         url={url}
-        className={styles.section}
+        className={`${styles.section} ${styles.ratingSection}`}
       />
       <ReadingMetadataForm
         reading={reading}
