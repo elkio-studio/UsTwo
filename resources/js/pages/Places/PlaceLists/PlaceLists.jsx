@@ -22,14 +22,14 @@ export default function PlaceLists({ lists, url, onSelect }) {
         <h2>Listas de esta estantería</h2>
         <button
           type="button"
-          aria-label="Añadir lista"
+          aria-label={creating ? "Cerrar creación de lista" : "Añadir lista"}
           aria-expanded={creating}
           onClick={() => {
             setEditing(null);
             setCreating(!creating);
           }}
         >
-          +
+          {creating ? "−" : "+"}
         </button>
       </div>
       {creating && (

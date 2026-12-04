@@ -77,6 +77,11 @@ class Geoapify
 
     private function placeName(array $result): string
     {
+        $name = is_string($result['name'] ?? null) ? trim($result['name']) : '';
+        if ($name !== '') {
+            return $name;
+        }
+
         $street = is_string($result['street'] ?? null) ? trim($result['street']) : '';
         $number = $result['housenumber'] ?? null;
         $number = is_string($number) || is_numeric($number) ? trim((string) $number) : '';
@@ -85,7 +90,7 @@ class Geoapify
             return $street.($number !== '' ? ', '.$number : '');
         }
 
-        $name = ($result['name'] ?? null) ?: ($result['address_line1'] ?? '');
+        $name = $result['address_line1'] ?? '';
         return is_string($name) ? trim($name) : '';
     }
 }

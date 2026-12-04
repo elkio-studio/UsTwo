@@ -978,3 +978,38 @@ acreditado con los controles actuales; T-11/T-57 completadas. Las omisiones de
 PostgreSQL y el origen humano de la evidencia visual quedan explícitos.
 Este cierre es documental/local: no implica commit, push, merge, despliegue ni
 cierre de issues remotas.
+
+## Corrección posterior al cierre — búsqueda de Sitios (04/12/2026)
+
+Por indicación de Ángel, cada alta nueva abre el buscador vacío, sin conservar
+la dirección del sitio anterior. Al cerrar el formulario se desmonta el buscador,
+cancelando su espera y petición pendientes. Los errores al guardar conservan
+los datos mientras el editor permanece abierto.
+
+Se retira el botón Buscar de Sitios y su texto de carga duplicado. Se mantiene
+la búsqueda al escribir, un único estado «Buscando ubicaciones…» y Enter para
+enviar o reintentar la consulta. No cambia el límite de seis segundos ni la
+búsqueda sin preferencia de país.
+
+Se elimina también el texto superior «Máximo 500 caracteres» de la nota de
+Sitios: el contador inferior conserva el límite visible y su descripción
+accesible, sin duplicar la indicación. El límite sigue siendo de 500 caracteres.
+
+El botón de crear lista en Sitios muestra `+` cerrado y `−` mientras el
+formulario está abierto. Su etiqueta accesible cambia a «Cerrar creación de
+lista» en ese estado, conservando `aria-expanded` y el comportamiento de cierre.
+
+La sugerencia de nombre prioriza el nombre del establecimiento proporcionado
+por Geoapify; si falta o está vacío, usa calle y número, sin código postal,
+ciudad ni país. Se aplica a búsqueda e inversa y no modifica nombres guardados
+o introducidos manualmente. El botón `⋯` de las listas incorpora el hover suave
+compartido por sus acciones, sin fondo permanente.
+
+Las listas de Sitios se presentan de creación más reciente a más antigua,
+tanto en el listado como en sus selectores. Editar una lista no cambia su
+posición. Por indicación posterior de Ángel, los sitios dentro de cada lista
+también se ordenan del último añadido al más antiguo, sin cambiar al editarlos.
+
+El selector de lista de Añadir deseo reutiliza el despliegue compacto de
+Sitios: al abrir muestra las opciones sin cabecera duplicada, destaca la actual
+y al seleccionar se cierra mostrando el nombre elegido. Mantiene foco y Escape.

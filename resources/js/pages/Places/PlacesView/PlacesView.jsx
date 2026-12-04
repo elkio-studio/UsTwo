@@ -403,10 +403,10 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
             aria-controls="place-editor"
             disabled={form.processing || deletion.processing}
             onClick={() => {
-              if (editing !== null) clearForm();
-              else {
+              clearForm();
+              if (!adding && editing === null) {
                 setSelectedId(null);
-                setAdding(!adding);
+                setAdding(true);
               }
             }}
           >
@@ -446,7 +446,9 @@ export default function PlacesView({ spaceSlug, spaceId, lists, tilesKey }) {
                 />
               </div>
             )}
-            <PlaceSearch url={url + "/buscar"} onSelect={chooseResult} />
+            {(adding || editing !== null) && (
+              <PlaceSearch url={url + "/buscar"} onSelect={chooseResult} />
+            )}
             {reverseMessage && <p role="status">{reverseMessage}</p>}
             <PlaceForm
               formId="place-form"

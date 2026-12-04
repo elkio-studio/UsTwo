@@ -18,6 +18,7 @@ export default function WishListChoice({
   return (
     <div className={styles.choice}>
       <SelectField
+        compactChoices
         label="Lista"
         value={value}
         options={lists.map((list) => ({ value: list.id, label: list.name }))}

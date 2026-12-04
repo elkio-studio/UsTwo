@@ -112,9 +112,6 @@ export default function PlaceSearch({ url, onSelect }) {
           Añade ciudad, código postal y país para distinguir direcciones con
           nombres similares.
         </p>
-        <ActionButton type="submit" tone="primary" disabled={loading}>
-          {loading ? "Buscando…" : "Buscar"}
-        </ActionButton>
       </form>
       {loading && <p role="status">Buscando ubicaciones…</p>}
       {message && <p role="status">{message}</p>}

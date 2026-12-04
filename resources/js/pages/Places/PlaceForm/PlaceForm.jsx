@@ -1,7 +1,6 @@
 // Formulario de alta de un sitio visitado.
 
 import ActionButton from "../../../components/ActionButton/ActionButton";
-import { useId } from "react";
 import Field from "../../../components/Field/Field";
 
 export default function PlaceForm({
@@ -15,7 +14,6 @@ export default function PlaceForm({
   formId,
 }) {
   const { data, errors, setData } = form;
-  const noteHint = useId();
   const update = (key) => (event) => setData(key, event.target.value);
   function updateCoordinate(key, value) {
     setData({ ...data, [key]: value, mode: "manual" });
@@ -68,13 +66,11 @@ export default function PlaceForm({
         onChange={(event) => updateCoordinate("longitude", event.target.value)}
         error={errors.longitude}
       />
-      <p id={noteHint}>Máximo 500 caracteres.</p>
       <Field
         label="Nota (opcional)"
         multiline
         showCount
         maxLength={500}
-        aria-describedby={noteHint}
         value={data.note}
         onChange={update("note")}
         error={errors.note}

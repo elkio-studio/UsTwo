@@ -35,29 +35,29 @@ class VisitedPlacesTest extends TestCase
         Http::preventStrayRequests();
     }
 
-    public function test_suggested_place_names_use_street_and_number_but_keep_full_addresses_and_coordinates(): void
+    public function test_suggested_place_names_prefer_establishments_then_street_and_number(): void
     {
         config(['services.geoapify.search_key' => 'test-credential']);
         $results = [
-            ['street' => 'Calle Tomás Iglesias Pérez', 'housenumber' => 1, 'name' => 'Dirección larga',
+            ['street' => 'Calle Tomás Iglesias Pérez', 'housenumber' => 1, 'name' => ' Hotel Sevilla ',
                 'formatted' => 'Calle Tomás Iglesias Pérez, 1, 41018 Sevilla, España', 'lat' => 37.38, 'lon' => -5.97],
             ['street' => 'Calle Cero', 'housenumber' => 0, 'formatted' => 'Calle Cero, 0, Ciudad, País', 'lat' => 38, 'lon' => -5],
-            ['street' => 'Calle sin número', 'formatted' => 'Calle sin número, Ciudad, País', 'lat' => 39, 'lon' => -4],
+            ['name' => '   ', 'street' => 'Calle sin número', 'formatted' => 'Calle sin número, Ciudad, País', 'lat' => 39, 'lon' => -4],
             ['name' => 'Museo', 'formatted' => 'Museo, Ciudad, País', 'lat' => 40, 'lon' => -3],
             ['address_line1' => 'Parque', 'formatted' => 'Parque, Ciudad, País', 'lat' => 41, 'lon' => -2],
         ];
         Http::fake(['api.geoapify.com/v1/geocode/*' => Http::response(['results' => $results])]);
         $route = $this->url.'/buscar?q='.urlencode('Calle Tomás Iglesias Pérez 1 Sevilla');
         $this->getJson($route)->assertOk()->assertJsonCount(5)
-            ->assertJsonPath('0.name', 'Calle Tomás Iglesias Pérez, 1')
+            ->assertJsonPath('0.name', 'Hotel Sevilla')
             ->assertJsonPath('0.address', $results[0]['formatted'])
             ->assertJsonPath('0.latitude', 37.38)->assertJsonPath('0.longitude', -5.97)
             ->assertJsonPath('1.name', 'Calle Cero, 0')->assertJsonPath('2.name', 'Calle sin número')
             ->assertJsonPath('3.name', 'Museo')->assertJsonPath('4.name', 'Parque');
-        $this->getJson($route)->assertOk()->assertJsonPath('0.name', 'Calle Tomás Iglesias Pérez, 1');
+        $this->getJson($route)->assertOk()->assertJsonPath('0.name', 'Hotel Sevilla');
         Http::assertSentCount(1);
         $this->getJson($this->url.'/inversa?latitude=37.38&longitude=-5.97')->assertOk()
-            ->assertJsonPath('0.name', 'Calle Tomás Iglesias Pérez, 1')
+            ->assertJsonPath('0.name', 'Hotel Sevilla')
             ->assertJsonPath('0.address', $results[0]['formatted']);
         Http::assertSentCount(2);
 
@@ -86,9 +86,10 @@ class VisitedPlacesTest extends TestCase
         $this->post($this->url.'/listas', ['name' => 'Cafés'])->assertRedirect($this->url);
         $empty = $this->space->placeLists()->where('name', 'Cafés')->sole();
         $this->get($this->url)->assertInertia(fn (Assert $page) => $page->component('Places/Places')
-            ->where('lists.0.emoji', '🏛️')->where('lists.0.places.0.status', 'visited')
-            ->where('lists.0.places.0.note', 'Volver')->where('lists.0.places.0.latitude', 37.88123456)
-            ->has('lists.1.places', 0));
+            ->where('lists.0.name', 'Cafés')->has('lists.0.places', 0)
+            ->where('lists.1.name', 'Viajes')->where('lists.1.emoji', '🏛️')
+            ->where('lists.1.places.0.status', 'visited')
+            ->where('lists.1.places.0.note', 'Volver')->where('lists.1.places.0.latitude', 37.88123456));
         $this->post($this->url, ['mode' => 'map', 'latitude' => 38, 'longitude' => -5, 'list_id' => $empty->id])
             ->assertRedirect($this->url);
         $this->assertDatabaseHas('places', ['place_list_id' => $empty->id, 'name' => '38, -5', 'status' => 'visited']);
@@ -111,13 +112,13 @@ class VisitedPlacesTest extends TestCase
             ->has('lists', 1)->has('lists.0.places', 1)->where('lists.0.places.0.name', 'Otro sitio'));
         $this->get($this->url)->assertInertia(fn (Assert $page) => $page
             ->has('lists', 1)->has('lists.0.places', 2)
-            ->where('lists.0.places.0.name', 'Museo')
-            ->where('lists.0.places.0.note', "Primera línea\n<b>Segunda línea</b>")
-            ->where('lists.0.places.0.latitude', 38.25)
-            ->where('lists.0.places.0.longitude', -5.5)
-            ->where('lists.0.places.1.name', 'Parque')
-            ->where('lists.0.places.1.note', null)
-            ->where('lists.0.places.1.latitude', 39.25));
+            ->where('lists.0.places.0.name', 'Parque')
+            ->where('lists.0.places.0.note', null)
+            ->where('lists.0.places.0.latitude', 39.25)
+            ->where('lists.0.places.1.name', 'Museo')
+            ->where('lists.0.places.1.note', "Primera línea\n<b>Segunda línea</b>")
+            ->where('lists.0.places.1.latitude', 38.25)
+            ->where('lists.0.places.1.longitude', -5.5));
     }
 
     public function test_a_member_can_correct_and_remove_a_saved_place(): void
@@ -180,8 +181,9 @@ class VisitedPlacesTest extends TestCase
             ->assertSessionHasErrors(['name', 'emoji']);
         $this->patch($url, ['name' => 'Museos', 'emoji' => '🏛️'])->assertRedirect($this->url);
         $this->get($this->url)->assertInertia(fn (Assert $page) => $page
-            ->where('lists.0.name', 'Museos')->where('lists.0.emoji', '🏛️')
-            ->where('lists.0.places.0.id', $place->id));
+            ->where('lists.0.name', 'Vacía')
+            ->where('lists.1.name', 'Museos')->where('lists.1.emoji', '🏛️')
+            ->where('lists.1.places.0.id', $place->id));
 
         $this->delete($url)->assertSessionHasErrors('confirmed_count');
         $this->delete($url, ['confirmed_count' => 0])->assertSessionHasErrors('confirmed_count');
