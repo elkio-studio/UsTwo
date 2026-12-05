@@ -1,0 +1,18 @@
+ELKIO STUDIO - IDENTIDAD V1.0
+05/12/2026 - PRIMERA EDICIÓN
+
+1. Abre 00-EMPEZAR-AQUI/Resumen-visual.png.
+2. Lee 01-Guia-de-marca/Elkio-Studio_Biblia-de-marca_v1.0.pdf.
+3. Para LinkedIn usa los archivos de 04-LinkedIn; para logos, 02-Logos.
+4. Usa el archivo específico para cada aplicación y conserva las proporciones del original.
+
+SVG: trazados vectoriales auténticos; PNG: exportaciones transparentes o con fondo según nombre; PDF de logos: vectorial. PNG a 1600 y 4096 px de ancho.
+color-fondo-claro = negro + naranja, transparente.
+color-fondo-oscuro = crema + naranja, transparente.
+negro-una-tinta = negro puro, transparente.
+blanco-una-tinta = blanco puro, transparente.
+sobre-crema / sobre-negro = con fondo incorporado.
+
+Los textos de tag y garabato son frases dibujadas, no fuentes instalables. Las fuentes DM Serif Display y DM Sans se incluyen con sus licencias originales.
+
+Mantener este paquete como fuente común de la identidad. Toda actualización debe conservar los maestros y generar las variantes correspondientes.

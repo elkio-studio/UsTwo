@@ -1,0 +1,1620 @@
+{
+  "version": "1.0",
+  "date": "2026-12-05",
+  "checks": [
+    {
+      "check": "SVG Resumen-visual.svg",
+      "passed": true,
+      "detail": "224 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render Resumen-visual.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG avatar-ek-claro.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render avatar-ek-claro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG avatar-ek-oscuro.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render avatar-ek-oscuro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG portada-empresa-1512x256.svg",
+      "passed": true,
+      "detail": "45 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render portada-empresa-1512x256.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG portada-personal-opcional-1584x396.svg",
+      "passed": true,
+      "detail": "44 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render portada-personal-opcional-1584x396.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG EDITABLE-avance-con-captura-1080x1080.svg",
+      "passed": true,
+      "detail": "17 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render EDITABLE-avance-con-captura-1080x1080.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG EDITABLE-publicacion-we-make-things-claro-1080x1080.svg",
+      "passed": true,
+      "detail": "39 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render EDITABLE-publicacion-we-make-things-claro-1080x1080.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG EDITABLE-publicacion-we-make-things-claro-1080x1350.svg",
+      "passed": true,
+      "detail": "39 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render EDITABLE-publicacion-we-make-things-claro-1080x1350.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG EDITABLE-publicacion-work-in-progress-oscuro-1080x1080.svg",
+      "passed": true,
+      "detail": "48 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render EDITABLE-publicacion-work-in-progress-oscuro-1080x1080.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG EDITABLE-publicacion-work-in-progress-oscuro-1080x1350.svg",
+      "passed": true,
+      "detail": "48 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render EDITABLE-publicacion-work-in-progress-oscuro-1080x1350.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG publicacion-we-make-things-claro-1080x1080.svg",
+      "passed": true,
+      "detail": "73 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render publicacion-we-make-things-claro-1080x1080.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG publicacion-we-make-things-claro-1080x1350.svg",
+      "passed": true,
+      "detail": "73 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render publicacion-we-make-things-claro-1080x1350.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG publicacion-work-in-progress-oscuro-1080x1080.svg",
+      "passed": true,
+      "detail": "75 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render publicacion-work-in-progress-oscuro-1080x1080.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG publicacion-work-in-progress-oscuro-1080x1350.svg",
+      "passed": true,
+      "detail": "75 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render publicacion-work-in-progress-oscuro-1080x1350.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG icono-128.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render icono-128.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG icono-32.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render icono-32.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG icono-48.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render icono-48.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG icono-64.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render icono-64.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG maestro-ek.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render maestro-ek.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG maestro-garabato-we.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render maestro-garabato-we.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG maestro-garabato-wip.svg",
+      "passed": true,
+      "detail": "23 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render maestro-garabato-wip.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG maestro-tag.svg",
+      "passed": true,
+      "detail": "10 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render maestro-tag.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG maestro-wordmark-signature.svg",
+      "passed": true,
+      "detail": "12 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render maestro-wordmark-signature.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG maestro-wordmark.svg",
+      "passed": true,
+      "detail": "16 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render maestro-wordmark.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-firma-horizontal-blanco-una-tinta.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-firma-horizontal-blanco-una-tinta.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-firma-horizontal-color-fondo-claro.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-firma-horizontal-color-fondo-claro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-firma-horizontal-color-fondo-oscuro.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-firma-horizontal-color-fondo-oscuro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-firma-horizontal-negro-una-tinta.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-firma-horizontal-negro-una-tinta.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-firma-horizontal-sobre-crema.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-firma-horizontal-sobre-crema.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-firma-horizontal-sobre-negro.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-firma-horizontal-sobre-negro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-logo-completo-blanco-una-tinta.svg",
+      "passed": true,
+      "detail": "16 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-logo-completo-blanco-una-tinta.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-logo-completo-color-fondo-claro.svg",
+      "passed": true,
+      "detail": "16 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-logo-completo-color-fondo-claro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-logo-completo-color-fondo-oscuro.svg",
+      "passed": true,
+      "detail": "16 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-logo-completo-color-fondo-oscuro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-logo-completo-negro-una-tinta.svg",
+      "passed": true,
+      "detail": "16 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-logo-completo-negro-una-tinta.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-logo-completo-sobre-crema.svg",
+      "passed": true,
+      "detail": "16 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-logo-completo-sobre-crema.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-logo-completo-sobre-negro.svg",
+      "passed": true,
+      "detail": "16 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-logo-completo-sobre-negro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-simbolo-ek-blanco-una-tinta.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-simbolo-ek-blanco-una-tinta.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-simbolo-ek-color-fondo-claro.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-simbolo-ek-color-fondo-claro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-simbolo-ek-color-fondo-oscuro.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-simbolo-ek-color-fondo-oscuro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-simbolo-ek-negro-una-tinta.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-simbolo-ek-negro-una-tinta.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-simbolo-ek-sobre-crema.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-simbolo-ek-sobre-crema.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-simbolo-ek-sobre-negro.svg",
+      "passed": true,
+      "detail": "2 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-simbolo-ek-sobre-negro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-eslogan-completo-claro.svg",
+      "passed": true,
+      "detail": "28 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-eslogan-completo-claro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-eslogan-completo-oscuro.svg",
+      "passed": true,
+      "detail": "28 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-eslogan-completo-oscuro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-eslogan-completo-sobre-crema.svg",
+      "passed": true,
+      "detail": "28 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-eslogan-completo-sobre-crema.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-eslogan-completo-sobre-negro.svg",
+      "passed": true,
+      "detail": "28 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-eslogan-completo-sobre-negro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-questionable-behaviour-crema.svg",
+      "passed": true,
+      "detail": "10 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-questionable-behaviour-crema.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-questionable-behaviour-negro.svg",
+      "passed": true,
+      "detail": "10 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-questionable-behaviour-negro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-we-make-things-crema.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-we-make-things-crema.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-we-make-things-negro.svg",
+      "passed": true,
+      "detail": "14 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-we-make-things-negro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-work-in-progress-crema.svg",
+      "passed": true,
+      "detail": "23 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-work-in-progress-crema.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "SVG elkio-work-in-progress-negro.svg",
+      "passed": true,
+      "detail": "23 trazados; 0 imágenes incrustadas"
+    },
+    {
+      "check": "Render elkio-work-in-progress-negro.svg",
+      "passed": true,
+      "detail": "SVG interpretable"
+    },
+    {
+      "check": "PDF vectorial elkio-firma-horizontal-blanco-una-tinta.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-firma-horizontal-color-fondo-claro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-firma-horizontal-color-fondo-oscuro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-firma-horizontal-negro-una-tinta.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-firma-horizontal-sobre-crema.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-firma-horizontal-sobre-negro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-logo-completo-blanco-una-tinta.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-logo-completo-color-fondo-claro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-logo-completo-color-fondo-oscuro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-logo-completo-negro-una-tinta.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-logo-completo-sobre-crema.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-logo-completo-sobre-negro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-simbolo-ek-blanco-una-tinta.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-simbolo-ek-color-fondo-claro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-simbolo-ek-color-fondo-oscuro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-simbolo-ek-negro-una-tinta.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-simbolo-ek-sobre-crema.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PDF vectorial elkio-simbolo-ek-sobre-negro.pdf",
+      "passed": true,
+      "detail": "0 imágenes raster"
+    },
+    {
+      "check": "PNG Resumen-visual.png",
+      "passed": true,
+      "detail": "1800 1243 px; RGBA"
+    },
+    {
+      "check": "PNG avatar-ek-claro-1024.png",
+      "passed": true,
+      "detail": "1024 1024 px; RGBA"
+    },
+    {
+      "check": "PNG avatar-ek-claro-400.png",
+      "passed": true,
+      "detail": "400 400 px; RGBA"
+    },
+    {
+      "check": "PNG avatar-ek-claro-4096.png",
+      "passed": true,
+      "detail": "4096 4096 px; RGBA"
+    },
+    {
+      "check": "Alta resolución avatar-ek-claro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG avatar-ek-oscuro-1024.png",
+      "passed": true,
+      "detail": "1024 1024 px; RGBA"
+    },
+    {
+      "check": "PNG avatar-ek-oscuro-400.png",
+      "passed": true,
+      "detail": "400 400 px; RGBA"
+    },
+    {
+      "check": "PNG avatar-ek-oscuro-4096.png",
+      "passed": true,
+      "detail": "4096 4096 px; RGBA"
+    },
+    {
+      "check": "Alta resolución avatar-ek-oscuro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG portada-empresa-1512x256.png",
+      "passed": true,
+      "detail": "1512 256 px; RGBA"
+    },
+    {
+      "check": "PNG portada-empresa-4536x768.png",
+      "passed": true,
+      "detail": "4536 768 px; RGBA"
+    },
+    {
+      "check": "PNG portada-personal-opcional-1584x396.png",
+      "passed": true,
+      "detail": "1584 396 px; RGBA"
+    },
+    {
+      "check": "PNG publicacion-we-make-things-claro-1080x1080.png",
+      "passed": true,
+      "detail": "1080 1080 px; RGBA"
+    },
+    {
+      "check": "PNG publicacion-we-make-things-claro-1080x1350.png",
+      "passed": true,
+      "detail": "1080 1350 px; RGBA"
+    },
+    {
+      "check": "PNG publicacion-work-in-progress-oscuro-1080x1080.png",
+      "passed": true,
+      "detail": "1080 1080 px; RGBA"
+    },
+    {
+      "check": "PNG publicacion-work-in-progress-oscuro-1080x1350.png",
+      "passed": true,
+      "detail": "1080 1350 px; RGBA"
+    },
+    {
+      "check": "PNG icono-128.png",
+      "passed": true,
+      "detail": "128 128 px; RGBA"
+    },
+    {
+      "check": "PNG icono-32.png",
+      "passed": true,
+      "detail": "32 32 px; RGBA"
+    },
+    {
+      "check": "PNG icono-48.png",
+      "passed": true,
+      "detail": "48 48 px; RGBA"
+    },
+    {
+      "check": "PNG icono-64.png",
+      "passed": true,
+      "detail": "64 64 px; RGBA"
+    },
+    {
+      "check": "PNG Pruebas-de-reduccion.png",
+      "passed": true,
+      "detail": "1400 900 px; RGB"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-blanco-una-tinta-1600.png",
+      "passed": true,
+      "detail": "1600 608 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-firma-horizontal-blanco-una-tinta-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "4096 1557 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-firma-horizontal-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-firma-horizontal-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-color-fondo-claro-1600.png",
+      "passed": true,
+      "detail": "1600 608 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-firma-horizontal-color-fondo-claro-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "4096 1557 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-firma-horizontal-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-firma-horizontal-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-color-fondo-oscuro-1600.png",
+      "passed": true,
+      "detail": "1600 608 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-firma-horizontal-color-fondo-oscuro-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "4096 1557 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-firma-horizontal-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-firma-horizontal-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-negro-una-tinta-1600.png",
+      "passed": true,
+      "detail": "1600 608 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-firma-horizontal-negro-una-tinta-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "4096 1557 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-firma-horizontal-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-firma-horizontal-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-sobre-crema-1600.png",
+      "passed": true,
+      "detail": "1600 608 px; RGBA"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-sobre-crema-4096.png",
+      "passed": true,
+      "detail": "4096 1557 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-firma-horizontal-sobre-crema-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-sobre-negro-1600.png",
+      "passed": true,
+      "detail": "1600 608 px; RGBA"
+    },
+    {
+      "check": "PNG elkio-firma-horizontal-sobre-negro-4096.png",
+      "passed": true,
+      "detail": "4096 1557 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-firma-horizontal-sobre-negro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-logo-completo-blanco-una-tinta-1600.png",
+      "passed": true,
+      "detail": "1600 1494 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-logo-completo-blanco-una-tinta-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-logo-completo-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "4096 3823 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-logo-completo-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-logo-completo-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-logo-completo-color-fondo-claro-1600.png",
+      "passed": true,
+      "detail": "1600 1494 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-logo-completo-color-fondo-claro-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-logo-completo-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "4096 3823 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-logo-completo-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-logo-completo-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-logo-completo-color-fondo-oscuro-1600.png",
+      "passed": true,
+      "detail": "1600 1494 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-logo-completo-color-fondo-oscuro-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-logo-completo-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "4096 3823 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-logo-completo-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-logo-completo-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-logo-completo-negro-una-tinta-1600.png",
+      "passed": true,
+      "detail": "1600 1494 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-logo-completo-negro-una-tinta-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-logo-completo-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "4096 3823 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-logo-completo-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-logo-completo-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-logo-completo-sobre-crema-1600.png",
+      "passed": true,
+      "detail": "1600 1494 px; RGBA"
+    },
+    {
+      "check": "PNG elkio-logo-completo-sobre-crema-4096.png",
+      "passed": true,
+      "detail": "4096 3823 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-logo-completo-sobre-crema-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-logo-completo-sobre-negro-1600.png",
+      "passed": true,
+      "detail": "1600 1494 px; RGBA"
+    },
+    {
+      "check": "PNG elkio-logo-completo-sobre-negro-4096.png",
+      "passed": true,
+      "detail": "4096 3823 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-logo-completo-sobre-negro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-blanco-una-tinta-1600.png",
+      "passed": true,
+      "detail": "1600 1920 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-simbolo-ek-blanco-una-tinta-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "4096 4916 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-simbolo-ek-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-simbolo-ek-blanco-una-tinta-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-color-fondo-claro-1600.png",
+      "passed": true,
+      "detail": "1600 1920 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-simbolo-ek-color-fondo-claro-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "4096 4916 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-simbolo-ek-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-simbolo-ek-color-fondo-claro-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-color-fondo-oscuro-1600.png",
+      "passed": true,
+      "detail": "1600 1920 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-simbolo-ek-color-fondo-oscuro-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "4096 4916 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-simbolo-ek-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-simbolo-ek-color-fondo-oscuro-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-negro-una-tinta-1600.png",
+      "passed": true,
+      "detail": "1600 1920 px; RGBA"
+    },
+    {
+      "check": "Transparencia elkio-simbolo-ek-negro-una-tinta-1600.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "4096 4916 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-simbolo-ek-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Transparencia elkio-simbolo-ek-negro-una-tinta-4096.png",
+      "passed": true,
+      "detail": "canal alfa transparente presente"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-sobre-crema-1600.png",
+      "passed": true,
+      "detail": "1600 1920 px; RGBA"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-sobre-crema-4096.png",
+      "passed": true,
+      "detail": "4096 4916 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-simbolo-ek-sobre-crema-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-sobre-negro-1600.png",
+      "passed": true,
+      "detail": "1600 1920 px; RGBA"
+    },
+    {
+      "check": "PNG elkio-simbolo-ek-sobre-negro-4096.png",
+      "passed": true,
+      "detail": "4096 4916 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-simbolo-ek-sobre-negro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-eslogan-completo-claro-4096.png",
+      "passed": true,
+      "detail": "4096 1605 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-eslogan-completo-claro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-eslogan-completo-oscuro-4096.png",
+      "passed": true,
+      "detail": "4096 1605 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-eslogan-completo-oscuro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-eslogan-completo-sobre-crema-4096.png",
+      "passed": true,
+      "detail": "4096 1605 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-eslogan-completo-sobre-crema-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-eslogan-completo-sobre-negro-4096.png",
+      "passed": true,
+      "detail": "4096 1605 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-eslogan-completo-sobre-negro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-questionable-behaviour-crema-4096.png",
+      "passed": true,
+      "detail": "4096 1002 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-questionable-behaviour-crema-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-questionable-behaviour-negro-4096.png",
+      "passed": true,
+      "detail": "4096 1002 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-questionable-behaviour-negro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-we-make-things-crema-4096.png",
+      "passed": true,
+      "detail": "4096 720 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-we-make-things-crema-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-we-make-things-negro-4096.png",
+      "passed": true,
+      "detail": "4096 720 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-we-make-things-negro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-work-in-progress-crema-4096.png",
+      "passed": true,
+      "detail": "4096 2133 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-work-in-progress-crema-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "PNG elkio-work-in-progress-negro-4096.png",
+      "passed": true,
+      "detail": "4096 2133 px; RGBA"
+    },
+    {
+      "check": "Alta resolución elkio-work-in-progress-negro-4096.png",
+      "passed": true,
+      "detail": "ancho real 4096"
+    },
+    {
+      "check": "Formato LinkedIn avatar-ek-oscuro-400.png",
+      "passed": true,
+      "detail": "(400, 400)"
+    },
+    {
+      "check": "Peso LinkedIn avatar-ek-oscuro-400.png",
+      "passed": true,
+      "detail": "17956 bytes"
+    },
+    {
+      "check": "Formato LinkedIn avatar-ek-claro-400.png",
+      "passed": true,
+      "detail": "(400, 400)"
+    },
+    {
+      "check": "Peso LinkedIn avatar-ek-claro-400.png",
+      "passed": true,
+      "detail": "17429 bytes"
+    },
+    {
+      "check": "Formato LinkedIn portada-empresa-1512x256.png",
+      "passed": true,
+      "detail": "(1512, 256)"
+    },
+    {
+      "check": "Peso LinkedIn portada-empresa-1512x256.png",
+      "passed": true,
+      "detail": "66687 bytes"
+    },
+    {
+      "check": "Formato LinkedIn portada-empresa-4536x768.png",
+      "passed": true,
+      "detail": "(4536, 768)"
+    },
+    {
+      "check": "Formato LinkedIn portada-personal-opcional-1584x396.png",
+      "passed": true,
+      "detail": "(1584, 396)"
+    },
+    {
+      "check": "Guía 16 páginas",
+      "passed": true,
+      "detail": "16 páginas"
+    },
+    {
+      "check": "Texto extraíble página 1",
+      "passed": true,
+      "detail": "779 caracteres"
+    },
+    {
+      "check": "Márgenes página 1",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 2",
+      "passed": true,
+      "detail": "1044 caracteres"
+    },
+    {
+      "check": "Márgenes página 2",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 3",
+      "passed": true,
+      "detail": "1081 caracteres"
+    },
+    {
+      "check": "Márgenes página 3",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 4",
+      "passed": true,
+      "detail": "547 caracteres"
+    },
+    {
+      "check": "Márgenes página 4",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 5",
+      "passed": true,
+      "detail": "512 caracteres"
+    },
+    {
+      "check": "Márgenes página 5",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 6",
+      "passed": true,
+      "detail": "691 caracteres"
+    },
+    {
+      "check": "Márgenes página 6",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 7",
+      "passed": true,
+      "detail": "1021 caracteres"
+    },
+    {
+      "check": "Márgenes página 7",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 8",
+      "passed": true,
+      "detail": "1089 caracteres"
+    },
+    {
+      "check": "Márgenes página 8",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 9",
+      "passed": true,
+      "detail": "1036 caracteres"
+    },
+    {
+      "check": "Márgenes página 9",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 10",
+      "passed": true,
+      "detail": "978 caracteres"
+    },
+    {
+      "check": "Márgenes página 10",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 11",
+      "passed": true,
+      "detail": "1174 caracteres"
+    },
+    {
+      "check": "Márgenes página 11",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 12",
+      "passed": true,
+      "detail": "943 caracteres"
+    },
+    {
+      "check": "Márgenes página 12",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 13",
+      "passed": true,
+      "detail": "1309 caracteres"
+    },
+    {
+      "check": "Márgenes página 13",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 14",
+      "passed": true,
+      "detail": "1270 caracteres"
+    },
+    {
+      "check": "Márgenes página 14",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 15",
+      "passed": true,
+      "detail": "1443 caracteres"
+    },
+    {
+      "check": "Márgenes página 15",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Texto extraíble página 16",
+      "passed": true,
+      "detail": "1637 caracteres"
+    },
+    {
+      "check": "Márgenes página 16",
+      "passed": true,
+      "detail": "0 bloques fuera del lienzo"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 00-EMPEZAR-AQUI/Resumen-visual.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 00-EMPEZAR-AQUI/Resumen-visual.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 01-Guia-de-marca/Elkio-Studio_Biblia-de-marca_v1.0.pdf",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 01-Guia-de-marca/Elkio-Studio_Biblia-de-marca_v1.0.html",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 02-Logos/SVG/",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 02-Logos/PNG/",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 03-Lettering/SVG/",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 04-LinkedIn/",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 05-Plantillas/",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 06-Fuentes-y-licencias/",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local ABRIR-AQUI.html 08-Control-de-calidad/Pruebas-de-reduccion.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../04-LinkedIn\\avatar-ek-oscuro-1024.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-simbolo-ek-sobre-crema-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-simbolo-ek-sobre-negro-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-simbolo-ek-negro-una-tinta-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-simbolo-ek-blanco-una-tinta-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-logo-completo-sobre-crema-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-logo-completo-sobre-negro-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-logo-completo-negro-una-tinta-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-logo-completo-blanco-una-tinta-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-firma-horizontal-sobre-crema-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../02-Logos\\PNG\\elkio-firma-horizontal-sobre-negro-1600.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../03-Lettering\\PNG\\elkio-questionable-behaviour-negro-4096.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../03-Lettering\\PNG\\elkio-we-make-things-negro-4096.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../08-Control-de-calidad\\Pruebas-de-reduccion.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../05-Plantillas\\publicacion-we-make-things-claro-1080x1080.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../05-Plantillas\\publicacion-work-in-progress-oscuro-1080x1080.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../04-LinkedIn\\portada-empresa-1512x256.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../04-LinkedIn\\avatar-ek-oscuro-400.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../04-LinkedIn\\avatar-ek-claro-400.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../05-Plantillas\\publicacion-we-make-things-claro-1080x1350.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Enlace local Elkio-Studio_Biblia-de-marca_v1.0.html ../05-Plantillas\\publicacion-work-in-progress-oscuro-1080x1350.png",
+      "passed": true,
+      "detail": "destino existe"
+    },
+    {
+      "check": "Glifos español DMSans-Variable.ttf",
+      "passed": true,
+      "detail": "faltantes: []"
+    },
+    {
+      "check": "Glifos español DMSerifDisplay-Regular.ttf",
+      "passed": true,
+      "detail": "faltantes: []"
+    },
+    {
+      "check": "Maestro renderizable ek",
+      "passed": true,
+      "detail": "21051 píxeles de silueta en prueba"
+    },
+    {
+      "check": "Maestro renderizable wordmark",
+      "passed": true,
+      "detail": "15591 píxeles de silueta en prueba"
+    },
+    {
+      "check": "Maestro renderizable tag",
+      "passed": true,
+      "detail": "137634 píxeles de silueta en prueba"
+    },
+    {
+      "check": "Maestro renderizable garabato-we",
+      "passed": true,
+      "detail": "19422 píxeles de silueta en prueba"
+    },
+    {
+      "check": "Maestro renderizable garabato-wip",
+      "passed": true,
+      "detail": "7221 píxeles de silueta en prueba"
+    },
+    {
+      "check": "Maestro renderizable wordmark-signature",
+      "passed": true,
+      "detail": "20761 píxeles de silueta en prueba"
+    }
+  ],
+  "failed": [],
+  "visual_review": "Guía: 16 páginas renderizadas e inspeccionadas. Resumen, variantes, reducción y publicaciones revisados visualmente.",
+  "edition": "Primera edición definitiva del sistema de identidad",
+  "scope": "Validación técnica de los archivos; incluye formatos, dimensiones, transparencias y contenido vectorial."
+}

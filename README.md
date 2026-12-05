@@ -8,3 +8,8 @@ sitios y lecturas. Esta rama reúne la documentación de producto y técnica.
 - [Libros y mangas · specs 018–019](docs/specs/ep-02-libros-y-mangas/)
 - [Investigaciones](docs/investigaciones/)
 - [Proceso SDD](docs/proceso-sdd.md)
+
+## Identidad de Elkio Studio
+
+- [Guía de marca, logos y materiales de comunicación](branding/elkio-studio/README.md)
+
