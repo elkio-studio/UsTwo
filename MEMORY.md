@@ -2,6 +2,13 @@
 
 ## Foco actual
 
+Ángel descarta el cambio de proveedor cartográfico el 07/12/2026.
+Se mantiene Geoapify con Leaflet. Se han retirado la implementación
+experimental y su documentación; no hay migración pendiente.
+Se conservan los sitios guardados y el archivo `.env` existente.
+
+## Último cierre de interfaz
+
 Spec042 cerrada el04/12/2026 (spec/tasks completed), con validación de Ángel de
 los últimos estilos/formularios y dictamen final test_reviewer PASS sin bloqueos.
 Ángel autorizó crear/ejecutar pruebas front/back y cerrar si OK, revocando la
