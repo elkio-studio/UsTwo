@@ -35,6 +35,8 @@ export default function MovieMetadataForm({
   editableMetadata,
   url,
   className,
+  open,
+  onToggle,
 }) {
   const values = Object.fromEntries(
     fields.map(({ name }) => [name, movie[name] ?? ""]),
@@ -58,7 +60,8 @@ export default function MovieMetadataForm({
   return (
     <MetadataSection
       className={className}
-      open={form.hasErrors || undefined}
+      open={open}
+      onToggle={(event) => onToggle(event.currentTarget.open)}
       summary={onlyDate ? "Cambiar fecha de visionado" : undefined}
       description={onlyDate ? null : undefined}
     >
@@ -70,7 +73,10 @@ export default function MovieMetadataForm({
             ...changes,
             metadata_version: movie.metadata_version,
           }));
-          form.patch(url, { preserveScroll: true });
+          form.patch(url, {
+            preserveScroll: true,
+            onError: () => onToggle(true),
+          });
         }}
       >
         {editableFields.map(({ name, ...field }) => (
@@ -90,6 +96,7 @@ export default function MovieMetadataForm({
           type="submit"
           tone="primary"
           disabled={form.processing || Object.keys(changes).length === 0}
+          aria-busy={form.processing}
         >
           {onlyDate ? "Guardar fecha" : "Guardar datos comunes"}
         </ActionButton>

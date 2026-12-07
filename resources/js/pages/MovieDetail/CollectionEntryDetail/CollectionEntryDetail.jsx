@@ -1,5 +1,6 @@
 // Ficha de película con valoraciones, datos compartidos y opciones de edición.
 
+import { useState } from "react";
 import collectionUrl from "../../../utils/collectionUrl";
 import MovieInformation from "../MovieInformation/MovieInformation";
 import CollectionReviews from "../../../components/CollectionReviews/CollectionReviews";
@@ -18,6 +19,12 @@ export default function CollectionEntryDetail({
   spaceId,
   series = false,
 }) {
+  const [activeSection, setActiveSection] = useState(null);
+  function toggleSection(section, open) {
+    setActiveSection((current) =>
+      open ? section : current === section ? null : current,
+    );
+  }
   const item = series ? "serie" : "película";
   const moviesUrl = collectionUrl(spaceId, series);
   const url = `${moviesUrl}/${movie.id}`;
@@ -36,11 +43,15 @@ export default function CollectionEntryDetail({
         className={styles.section}
       />
       <CollectionRatingForm
+        open={activeSection === "rating"}
+        onToggle={(open) => toggleSection("rating", open)}
         ownRating={ownRating}
         url={url}
         className={`${styles.section} ${styles.ratingSection}`}
       />
       <MovieMetadataForm
+        open={activeSection === "metadata"}
+        onToggle={(open) => toggleSection("metadata", open)}
         movie={movie}
         editableMetadata={editableMetadata}
         url={url}

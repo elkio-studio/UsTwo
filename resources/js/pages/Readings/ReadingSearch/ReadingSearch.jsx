@@ -10,7 +10,13 @@ import { readCurrentJson, STALE_RESPONSE } from "../../../utils/feedback";
 import ReadingSearchResults from "../ReadingSearchResults/ReadingSearchResults";
 import styles from "./ReadingSearch.module.css";
 
-export default function ReadingSearch({ category, url, onSelect, onManual }) {
+export default function ReadingSearch({
+  category,
+  url,
+  onSelect,
+  onManual,
+  saving = false,
+}) {
   const feedback = useActionFeedback();
   const [query, setQuery] = useState("");
   const [volume, setVolume] = useState(null);
@@ -18,6 +24,9 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const request = useRef(null);
+  const selecting = useRef(false);
+  const [selectionPending, setSelectionPending] = useState(false);
+  const locked = saving || selectionPending;
   const field = useRef(null);
   const searchHint = useId();
   const minimum = category === "books" ? 3 : 1;
@@ -77,7 +86,7 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
         return;
       }
       if (!controller.signal.aborted && request.current === controller)
-        onSuccess(data);
+        await onSuccess(data);
     } catch (error) {
       if (!controller.signal.aborted && request.current === controller)
         feedback.report(feedbackText.catalog);
@@ -88,6 +97,7 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
   }
 
   function search(term, page = 1, selectedVolume = volume) {
+    if (selecting.current || saving) return;
     if (page === 1) setResults(null);
     return load(
       "",
@@ -102,7 +112,8 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
     );
   }
 
-  function choose(item) {
+  async function choose(item) {
+    if (selecting.current || saving) return;
     live.cancel();
     setBusy(false);
     if (choosingVolume) {
@@ -111,7 +122,14 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
       field.current?.focus();
       return;
     }
-    load("/ficha", { id: item.id }, onSelect);
+    selecting.current = true;
+    setSelectionPending(true);
+    try {
+      await load("/ficha", { id: item.id }, onSelect);
+    } finally {
+      selecting.current = false;
+      setSelectionPending(false);
+    }
   }
 
   return (
@@ -119,7 +137,7 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          live.searchNow();
+          if (!locked) live.searchNow();
         }}
       >
         {volume && (
@@ -127,7 +145,7 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
             <strong>{volume.title}</strong> {volume.context}{" "}
             <ActionButton
               type="button"
-              disabled={busy}
+              disabled={busy || locked}
               onClick={() => {
                 live.cancel();
                 setBusy(false);
@@ -154,6 +172,7 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
           }
           error={error}
           aria-describedby={category === "books" ? searchHint : undefined}
+          disabled={locked}
           value={query}
           maxLength={volume ? 24 : 120}
           onChange={(event) => live.change(event.target.value)}
@@ -166,7 +185,9 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
         <ActionButton
           type="submit"
           tone="primary"
-          disabled={busy || (!volume && query.trim().length < minimum)}
+          disabled={
+            busy || locked || (!volume && query.trim().length < minimum)
+          }
         >
           Buscar
         </ActionButton>
@@ -181,11 +202,15 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
           MangaUpdates
         </a>
       )}
-      {busy && <p role="status">Consultando el catálogo…</p>}
+      {(busy || saving) && (
+        <p role="status">
+          {saving ? "Guardando lectura…" : "Consultando el catálogo…"}
+        </p>
+      )}
       {results && (
         <ReadingSearchResults
           results={results}
-          busy={busy}
+          busy={busy || locked}
           onChoose={choose}
           onPage={(page) => {
             live.cancel();
@@ -196,7 +221,9 @@ export default function ReadingSearch({ category, url, onSelect, onManual }) {
       <div>
         <ActionButton
           type="button"
+          disabled={busy || locked}
           onClick={() => {
+            if (selecting.current || saving) return;
             live.cancel();
             setBusy(false);
             onManual();

@@ -3,10 +3,9 @@
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import { useActionFeedback } from "../../../components/ActionFeedback/ActionFeedback";
 import useForm from "../../../hooks/useFeedbackForm";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import ActionLink from "../../../components/ActionLink/ActionLink";
 import ReadingManualFields from "../ReadingManualFields/ReadingManualFields";
-import ReadingSelectionReview from "../ReadingSelectionReview/ReadingSelectionReview";
 import FormActions from "../../../components/FormActions/FormActions";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
 import ReadingSearch from "../ReadingSearch/ReadingSearch";
@@ -23,8 +22,7 @@ export default function ReadingCreate({ category, spaceId }) {
     comics: "Añadir cómic",
   }[category];
   const [manual, setManual] = useState(false);
-  const [selected, setSelected] = useState(null);
-  const previewHeading = useRef(null);
+  const sending = useRef(false);
   const form = useForm(
     {
       category,
@@ -38,13 +36,9 @@ export default function ReadingCreate({ category, spaceId }) {
     manual ? ["title", "author", "description", "publication_date"] : [],
   );
 
-  useEffect(() => {
-    if (selected) previewHeading.current?.focus();
-  }, [selected]);
-
   function changeMode(value) {
+    if (sending.current) return;
     setManual(value);
-    setSelected(null);
     form.setData((data) => ({ ...data, selection: "", confirm_title: false }));
     form.clearErrors();
   }
@@ -55,27 +49,42 @@ export default function ReadingCreate({ category, spaceId }) {
     form.clearErrors(name, "confirm_title");
   }
 
-  function save(event) {
-    event.preventDefault();
-    const send = () =>
-      form.post(url, {
+  async function send(data, label) {
+    if (sending.current) return false;
+    sending.current = true;
+    let duplicate = false;
+    form.clearErrors();
+    form.transform(() => data);
+    try {
+      const success = await form.post(url, {
         preserveScroll: true,
         replace: true,
-        onFinish: () => form.transform((data) => data),
+        onSuccess: () => {
+          if (data.selection)
+            requestAnimationFrame(() =>
+              document.querySelector("main h1")?.focus(),
+            );
+        },
+        onError: (errors) => {
+          duplicate = Boolean(errors.confirm_title);
+        },
       });
-    if (form.businessErrors.confirm_title)
-      feedback.confirm(
-        {
-          action: "duplicate",
-          type: "reading",
-          label: form.data.title || selected?.title,
-        },
-        () => {
-          form.transform((data) => ({ ...data, confirm_title: true }));
-          return send();
-        },
-      );
-    else send();
+      if (duplicate) {
+        document.querySelector("main h1")?.focus({ preventScroll: true });
+        feedback.confirm({ action: "duplicate", type: "reading", label }, () =>
+          send({ ...data, confirm_title: true }, label),
+        );
+      }
+      return success;
+    } finally {
+      form.transform((values) => values);
+      sending.current = false;
+    }
+  }
+
+  function save(event) {
+    event.preventDefault();
+    return send({ ...form.data, confirm_title: false }, form.data.title);
   }
 
   return (
@@ -84,32 +93,18 @@ export default function ReadingCreate({ category, spaceId }) {
       title={title}
       back={{ href: backUrl, label: "Volver a Lecturas" }}
     >
-      {!manual && !selected && (
+      {!manual && (
         <ReadingSearch
           category={category}
           url={url}
+          saving={form.processing}
           onManual={() => changeMode(true)}
-          onSelect={({ reading, selection }) => {
-            setSelected(reading);
-            form.setData((data) => ({
-              ...data,
-              selection,
-              confirm_title: false,
-            }));
-            form.clearErrors();
-            if (category === "books") {
-              form.transform((data) => ({
-                ...data,
-                selection,
-                confirm_title: false,
-              }));
-              form.post(url, {
-                preserveScroll: true,
-                replace: true,
-                onFinish: () => form.transform((data) => data),
-              });
-            }
-          }}
+          onSelect={({ reading, selection }) =>
+            send(
+              { ...form.data, selection, confirm_title: false },
+              reading.title,
+            )
+          }
         />
       )}
       {manual && (
@@ -121,22 +116,13 @@ export default function ReadingCreate({ category, spaceId }) {
           Volver al catálogo
         </ActionButton>
       )}
-      {(manual || selected) && (
+      {manual && (
         <form className={styles.form} onSubmit={save}>
-          {selected ? (
-            <ReadingSelectionReview
-              reading={selected}
-              headingRef={previewHeading}
-            />
-          ) : (
-            <>
-              <ReadingManualFields
-                data={form.data}
-                errors={form.errors}
-                onChange={changeField}
-              />
-            </>
-          )}
+          <ReadingManualFields
+            data={form.data}
+            errors={form.errors}
+            onChange={changeField}
+          />
           <FormActions>
             <ActionButton
               type="submit"
@@ -145,15 +131,6 @@ export default function ReadingCreate({ category, spaceId }) {
             >
               {form.processing ? "Guardando…" : "Guardar lectura"}
             </ActionButton>
-            {selected && (
-              <ActionButton
-                type="button"
-                disabled={form.processing}
-                onClick={() => changeMode(false)}
-              >
-                Elegir otra ficha
-              </ActionButton>
-            )}
             <ActionLink href={backUrl}>Cancelar</ActionLink>
           </FormActions>
         </form>

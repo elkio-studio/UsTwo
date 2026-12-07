@@ -33,3 +33,7 @@
 .action:disabled {
   opacity: 0.7;
 }
+
+.action:disabled[aria-busy="false"] {
+  cursor: default;
+}

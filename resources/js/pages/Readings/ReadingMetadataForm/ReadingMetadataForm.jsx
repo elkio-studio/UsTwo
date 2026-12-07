@@ -24,20 +24,29 @@ export default function ReadingMetadataForm({
   editableMetadata,
   url,
   className,
+  open,
+  onToggle,
 }) {
   const original = Object.fromEntries(
     fields.map(({ name }) => [name, reading[name] ?? ""]),
   );
   const form = useForm(original, editableMetadata);
   const isEditable = (name) => editableMetadata.includes(name);
+  const visibleFields = fields.filter(({ name }) => isEditable(name));
   const changes = Object.fromEntries(
     Object.entries(form.data).filter(
       ([name, value]) => isEditable(name) && value !== original[name],
     ),
   );
 
+  if (visibleFields.length === 0) return null;
+
   return (
-    <MetadataSection className={className} open={form.hasErrors || undefined}>
+    <MetadataSection
+      className={className}
+      open={open}
+      onToggle={(event) => onToggle(event.currentTarget.open)}
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -46,18 +55,20 @@ export default function ReadingMetadataForm({
             ...changes,
             metadata_version: reading.metadata_version,
           }));
-          form.patch(url, { preserveScroll: true });
+          form.patch(url, {
+            preserveScroll: true,
+            onError: () => onToggle(true),
+          });
         }}
       >
-        {fields.map(({ name, type, ...field }) => (
+        {visibleFields.map(({ name, ...field }) => (
           <Field
             key={name}
             {...field}
             name={name}
-            type={isEditable(name) ? type : undefined}
-            required={name === "title" && isEditable(name)}
-            disabled={!isEditable(name) || form.processing}
-            value={isEditable(name) ? form.data[name] : original[name]}
+            required={name === "title"}
+            disabled={form.processing}
+            value={form.data[name]}
             onChange={(event) => form.setData(name, event.target.value)}
             error={form.errors[name]}
           />
@@ -69,6 +80,7 @@ export default function ReadingMetadataForm({
           type="submit"
           tone="primary"
           disabled={form.processing || Object.keys(changes).length === 0}
+          aria-busy={form.processing}
         >
           Guardar datos comunes
         </ActionButton>

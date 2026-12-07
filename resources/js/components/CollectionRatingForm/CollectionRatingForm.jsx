@@ -3,7 +3,6 @@
 import ActionButton from "../../components/ActionButton/ActionButton";
 import useForm from "../../hooks/useFeedbackForm";
 
-import { useId } from "react";
 import Field from "../Field/Field";
 
 export default function CollectionRatingForm({
@@ -11,8 +10,9 @@ export default function CollectionRatingForm({
   url,
   className,
   readOnly = false,
+  open,
+  onToggle,
 }) {
-  const hintId = useId();
   const rating = useForm(
     {
       score: ownRating?.score ?? "",
@@ -22,13 +22,20 @@ export default function CollectionRatingForm({
   );
 
   return (
-    <details className={className} open={rating.hasErrors || undefined}>
+    <details
+      className={className}
+      open={open}
+      onToggle={(event) => onToggle(event.currentTarget.open)}
+    >
       <summary>Tu valoración</summary>
       <form
         onSubmit={(event) => {
           event.preventDefault();
           if (!readOnly)
-            rating.put(url + "/valoracion", { preserveScroll: "errors" });
+            rating.put(url + "/valoracion", {
+              preserveScroll: "errors",
+              onError: () => onToggle(true),
+            });
         }}
       >
         <Field
@@ -48,12 +55,10 @@ export default function CollectionRatingForm({
           showCount
           disabled={readOnly}
           maxLength={500}
-          aria-describedby={hintId}
           value={rating.data.note}
           onChange={(event) => rating.setData("note", event.target.value)}
           error={rating.errors.note}
         />
-        <p id={hintId}>Máximo 500 caracteres.</p>
         <ActionButton
           type="submit"
           tone="primary"

@@ -1,5 +1,6 @@
 // Ficha de lectura con sus valoraciones y acciones de edición.
 
+import { useState } from "react";
 import CollectionRatingForm from "../../../components/CollectionRatingForm/CollectionRatingForm";
 import CollectionReviews from "../../../components/CollectionReviews/CollectionReviews";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
@@ -16,6 +17,12 @@ export default function ReadingDetail({
   spaceId,
   viewerId,
 }) {
+  const [activeSection, setActiveSection] = useState(null);
+  function toggleSection(section, open) {
+    setActiveSection((current) =>
+      open ? section : current === section ? null : current,
+    );
+  }
   const collectionUrl = `/espacios/${spaceId}/lecturas`;
   const url = `${collectionUrl}/${reading.id}`;
   const ownRating = reading.ratings?.find(
@@ -38,11 +45,15 @@ export default function ReadingDetail({
         className={styles.section}
       />
       <CollectionRatingForm
+        open={activeSection === "rating"}
+        onToggle={(open) => toggleSection("rating", open)}
         ownRating={ownRating}
         url={url}
         className={`${styles.section} ${styles.ratingSection}`}
       />
       <ReadingMetadataForm
+        open={activeSection === "metadata"}
+        onToggle={(open) => toggleSection("metadata", open)}
         reading={reading}
         editableMetadata={editableMetadata}
         url={url}

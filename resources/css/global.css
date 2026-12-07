@@ -178,7 +178,6 @@ a[data-link-kind="documentation"]:hover {
 }
 
 textarea {
-  min-height: 6rem;
   resize: vertical;
 }
 

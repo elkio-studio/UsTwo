@@ -24,6 +24,7 @@ export default function Field({
   const control = (
     <Input
       id={id}
+      rows={multiline ? 1 : undefined}
       {...props}
       maxLength={limited ? undefined : props.maxLength}
       aria-invalid={!!error}

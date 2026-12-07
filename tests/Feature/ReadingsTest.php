@@ -7,6 +7,7 @@ use App\Models\Space;
 use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -142,7 +143,8 @@ class ReadingsTest extends TestCase
 
         $this->getJson($url.'/catalogo?category=manga&q=Naruto')->assertOk()->assertJsonPath('items.0.id', '284');
         $manga = $this->preview($url, 'manga', '284')->assertJsonPath('reading.cover_url', null);
-        $this->post($url, ['category' => 'manga', 'selection' => $manga->json('selection')])->assertRedirect($url.'?category=manga');
+        $this->post($url, ['category' => 'manga', 'selection' => $manga->json('selection')])
+            ->assertRedirect($url.'/'.Reading::latest('id')->value('id'));
         $this->assertDatabaseHas('readings', [
             'provider' => 'manga_updates', 'record_type' => 'series', 'external_id' => '284',
             'title' => 'Naruto', 'author' => 'Masashi Kishimoto',
@@ -181,17 +183,62 @@ class ReadingsTest extends TestCase
         Http::assertSent(fn ($request) => str_contains(urldecode($request->url()), 'filter=volume:91273'));
         $selection = $this->preview($url, 'comics', '542596')->assertJsonPath('reading.cover_url', 'https://example.com/batman.jpg')->json('selection');
         $input = ['category' => 'comics', 'selection' => $selection];
-        $this->post($url, $input)->assertRedirect($url.'?category=comics');
+        $this->post($url, $input)->assertRedirect($url.'/'.Reading::latest('id')->value('id'));
         $this->from($url)->post($url, $input + ['confirm_title' => true])->assertSessionHasErrors('selection');
         $this->from($other)->post($other, $input)->assertSessionHasErrors('selection');
         $input['selection'] = $this->preview($other, 'comics', '542596')->json('selection');
-        $this->post($other, $input)->assertRedirect($other.'?category=comics');
+        $this->post($other, $input)->assertRedirect($other.'/'.Reading::latest('id')->value('id'));
         $this->assertDatabaseCount('readings', 2);
 
         $collection = $this->preview($url, 'comics', '200')->json('selection');
-        $this->post($url, ['category' => 'comics', 'selection' => $collection])->assertRedirect($url.'?category=comics');
+        $this->post($url, ['category' => 'comics', 'selection' => $collection])
+            ->assertRedirect($url.'/'.Reading::latest('id')->value('id'));
         $this->assertDatabaseCount('readings', 3);
         $this->assertDatabaseHas('readings', ['provider' => 'comic_vine', 'record_type' => 'issue', 'external_id' => '200']);
+    }
+
+    public function test_direct_catalog_creation_preserves_selection_validation_and_title_confirmation(): void
+    {
+        Http::preventStrayRequests();
+        $member = $this->account();
+        $url = $this->shelf('Casa', $member);
+        $space = $member->spaces()->sole();
+        $this->actingAs($member);
+
+        foreach (['manga' => 'manga_updates', 'comics' => 'comic_vine'] as $category => $provider) {
+            $title = 'Lectura '.$category;
+            $space->readings()->create(['category' => $category, 'title' => $title, 'title_key' => mb_strtolower($title)]);
+            $count = Reading::count();
+            $selectionData = [
+                'space' => $space->id, 'user' => $member->id, 'expires' => now()->addMinutes(10)->timestamp,
+                'reading' => [
+                    'category' => $category, 'provider' => $provider,
+                    'record_type' => $category === 'manga' ? 'series' : 'issue',
+                    'external_id' => '123', 'title' => $title, 'description' => 'Del catálogo',
+                ],
+            ];
+            $sign = fn (array $data) => Crypt::encryptString(json_encode($data, JSON_THROW_ON_ERROR));
+            $input = ['category' => $category, 'selection' => $sign($selectionData)];
+            $expired = $sign(array_replace($selectionData, ['expires' => now()->subSecond()->timestamp]));
+            foreach (['invalid', $expired] as $selection) {
+                $this->from($url.'/nueva/'.$category)->post($url, ['category' => $category, 'selection' => $selection])
+                    ->assertSessionHasErrors('selection');
+                $this->assertDatabaseCount('readings', $count);
+            }
+            $this->post($url, $input)->assertSessionHasErrors('confirm_title');
+            $this->assertDatabaseCount('readings', $count);
+            $response = $this->post($url, $input + ['confirm_title' => true]);
+            $created = Reading::latest('id')->firstOrFail();
+            $response->assertRedirect($url.'/'.$created->id);
+            $this->assertSame($category, $created->category);
+            $this->assertSame($provider, $created->provider);
+            $this->assertSame('Del catálogo', $created->description);
+            $this->assertSame(0, $created->ratings()->count());
+            $this->assertDatabaseCount('readings', $count + 1);
+            $this->post($url, $input + ['confirm_title' => true])->assertSessionHasErrors('selection');
+            $this->assertDatabaseCount('readings', $count + 1);
+        }
+        Http::assertNothingSent();
     }
 
     public function test_manual_reading_content_is_limited_to_50_and_500(): void

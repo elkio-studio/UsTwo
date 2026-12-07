@@ -1,5 +1,7 @@
 // Sección común de edición que conserva la apertura nativa ante errores.
 
+import styles from "./MetadataSection.module.css";
+
 export default function MetadataSection({
   children,
   summary = "Editar datos comunes",
@@ -9,7 +11,7 @@ export default function MetadataSection({
   return (
     <details {...props}>
       <summary>{summary}</summary>
-      {description && <p>{description}</p>}
+      {description && <p className={styles.annotation}>{description}</p>}
       {children}
     </details>
   );

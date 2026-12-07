@@ -184,7 +184,7 @@ class ReadingController extends Controller
         }
 
         \App\Support\ActionResult::flash('reading', 'created', $reading['title'], $space->id, 'completed');
-        if ($reading['category'] === 'books') {
+        if (! empty($data['selection']) || $reading['category'] === 'books') {
             return to_route('readings.show', ['space' => $space, 'readingId' => $entry->id]);
         }
         return to_route('readings.index', ['space' => $space, 'category' => $reading['category']]);

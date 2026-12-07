@@ -1,0 +1,5 @@
+.annotation {
+  color: var(--cinema-muted);
+  font-size: var(--font-size-compact);
+  line-height: 1.5;
+}
