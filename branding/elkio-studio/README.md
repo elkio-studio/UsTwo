@@ -1,22 +1,30 @@
 # Elkio Studio — Identidad de marca
 
-Primera edición del sistema de identidad de Elkio Studio: símbolos, logotipos, paleta Orange Riot, tipografías, lettering y aplicaciones de comunicación.
+**Versión vigente: v1.1 · Punk Red · 08/12/2026.**
 
 ## Acceso rápido
 
-- [Biblia de marca (PDF)](v1.0/01-Guia-de-marca/Elkio-Studio_Biblia-de-marca_v1.0.pdf)
-- [Resumen visual](v1.0/00-EMPEZAR-AQUI/Resumen-visual.png)
-- [Paquete completo ZIP](elkio-studio-identidad-v1.0.zip)
-- [Logos vectoriales SVG](v1.0/02-Logos/SVG/)
-- [Logos PNG](v1.0/02-Logos/PNG/)
-- [Avatares y portadas de LinkedIn](v1.0/04-LinkedIn/)
-- [Plantillas](v1.0/05-Plantillas/)
-- [Fuentes y licencias](v1.0/06-Fuentes-y-licencias/)
+- [Biblia de marca (PDF)](v1.1/01-Guia-de-marca/Elkio-Studio_Biblia-de-marca_v1.1.pdf)
+- [Resumen visual](v1.1/00-EMPEZAR-AQUI/Resumen-visual.png)
+- [Paquete completo ZIP](elkio-studio-identidad-v1.1.zip)
+- [Logos y sticker vectoriales](v1.1/02-Logos/SVG/)
+- [Logos PNG](v1.1/02-Logos/PNG/)
+- [Recursos de LinkedIn](v1.1/04-LinkedIn/)
+- [Plantillas](v1.1/05-Plantillas/)
+- [Fuentes y licencias](v1.1/06-Fuentes-y-licencias/)
+- [Decisiones y cambios de esta edición](v1.1/01-Guia-de-marca/Cambios-v1.1.txt)
+- [Validación e inventario](v1.1/08-Control-de-calidad/)
 
-## Organización
+## Sistema vigente
 
-`v1.0/` conserva el paquete íntegro de la primera edición. Los SVG contienen trazados vectoriales; los PNG incluyen variantes transparentes y sobre fondos claros y oscuros. Las fuentes y sus licencias se conservan junto a los recursos.
+Punk Red `#F32D2D`, crema `#F3EBDD`, negro `#191817` y gris cálido `#A79D92`. Nuevo nombre completo con lettering graffiti angular, corona sobre la K y variante sticker con pintura roja. El símbolo EK mantiene sus trazados originales con acento rojo. El eslogan, el tag y los garabatos conservan sus maestros anteriores.
 
-Los HTML son documentos locales: descargar el paquete, extraerlo y abrir `ABRIR-AQUI.html` en el navegador.
+El lettering es un dibujo fijo, no una fuente instalable. DM Serif Display y DM Sans se distribuyen con sus licencias OFL. Los SVG y PDF de logos son vectoriales; se incluyen PNG de 1600 y 4096 px y aplicaciones específicas para redes.
 
-Esta carpeta pertenece a la identidad del estudio Elkio Studio y se mantiene separada del producto UsTwo. No modifica su interfaz, sus requisitos ni su código.
+## Versiones y publicación
+
+`v1.1/` es la entrega vigente. `v1.0/` y su ZIP se conservan como histórico Orange Riot; no mezclar sus recursos con la edición actual. Los HTML se abren descargando y extrayendo el paquete.
+
+Los recursos de LinkedIn están preparados; esta actualización del archivo de marca no cambia por sí sola la página pública ni sustituye publicaciones históricas. Las imágenes de presentación adaptadas a rojo se incluyen para reutilización.
+
+La identidad de Elkio Studio se mantiene separada del producto UsTwo. Esta actualización no modifica sus requisitos, interfaz ni código.

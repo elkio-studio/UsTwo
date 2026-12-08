@@ -1,0 +1,17 @@
+ELKIO STUDIO - FUENTES Y LICENCIAS
+Primera edición v1.1 - 08/12/2026
+
+DM Serif Display Regular: DMSerifDisplay-Regular.ttf
+https://github.com/google/fonts/tree/main/ofl/dmserifdisplay
+Licencia original: DMSerifDisplay-OFL.txt
+
+DM Sans variable: DMSans-Variable.ttf
+https://github.com/google/fonts/tree/main/ofl/dmsans
+Licencia original: DMSans-OFL.txt
+
+Ambos TTF se distribuyen sin modificar.
+DM Serif Display Regular es la tipografía editorial de la marca; DM Sans es la familia de apoyo.
+
+ELKIO STUDIO, EK, Questionable behaviour., We make things. y Work in progress. son originales de marca en trazados vectoriales. No son fuentes instalables ni alfabetos completos.
+
+Conservar las licencias OFL completas al compartir las fuentes. Los SVG y PDF de uso final convierten las letras en contornos; las plantillas EDITABLE mantienen textos informativos editables.
