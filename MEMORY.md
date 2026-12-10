@@ -2,6 +2,14 @@
 
 ## Foco actual
 
+Spec 044 cerrada documentalmente el 10/12/2026 con aprobación de Ángel y
+verificación test_reviewer PASS. Pendiente exclusivamente preparar/publicar los
+cambios de `docs/investigacion-apis-videojuegos-musica` con autorización Git
+específica; no hay commit, push ni cierre externo de #132/#111 observado.
+Evidencias, decisiones y tiempos en la spec 044 y su informe vinculado.
+El tiempo efectivo sigue sin determinar por falta de hora de reanudación;
+el valor de Projects usa tiempo transcurrido con pausas, explícitamente estimado.
+
 Ángel descarta el cambio de proveedor cartográfico el 07/12/2026.
 Se mantiene Geoapify con Leaflet. Se han retirado la implementación
 experimental y su documentación; no hay migración pendiente.
