@@ -2,9 +2,24 @@
 
 ## Foco actual
 
+Investigación046 aprobada por Ángel el 10/12/2026; cierre documental y
+estimación por tramos en
+`docs/specs/ep-08-investigacion-viabilidad-alpha/046-investigacion-estanterias-alpha/spec.md`.
+Rama activa `docs/investigacion-estanterias-alpha`, base
+`834f1a33073ea45ea26994cbcc123b2d55b30acc`. Sin implementación ni permiso de
+commit/publicación. Spec completed y auditoría final test_reviewer PASS.
+Máximo dos secciones, una inicial automática y segunda por acción incluso vacías;
+un cajón por tipo, posiciones persistidas y gestión compartida. Eliminar sección
+solo vacía existiendo otra; cualquier miembro puede borrar cajón y todo su
+contenido mediante papelera, popup común y confirmación; aviso de éxito posterior.
+Esquema físico, interacción detallada y pruebas reales quedan para implementar;
+personalización y contraste artístico aplazados. No activar producción desde
+el cierre del estudio. No consta cierre externo de #122.
+
 Spec045 cerrada el 10/12/2026 con aprobación de Ángel y test_reviewer PASS.
-Rama `docs/investigacion-internacionalizacion`, base `5027b429`; pendiente
-permiso de commit/publicación, sin integración ni cierre externo #120 observado.
+Publicada e integrada en dev en `834f1a33`; rama eliminada en local/origin
+y CI correcto según la comprobación de la tarea anterior.
+Sin cierre externo #120 observado.
 Decisiones, propuestas futuras y evidencias se concentran en spec045/informe
 internacionalizacion.md y DT-009. No hay backend/frontend, migraciones, nuevas
 dependencias ni Google activado. Credenciales/facturación y pruebas de calidad,
@@ -12,7 +27,7 @@ latencia/cuotas siguen pendientes antes de implementar, fuera de esta historia.
 Registro horario corregido con regla de Ángel: descontar íntegramente huecos
 sin conversación >=15 min y pausas explícitas; el detalle está en proceso SDD
 y el cierre de la spec. Las recomendaciones restantes no están aprobadas por
-el cierre del estudio. No hay permiso de commit ni publicación.
+el cierre del estudio.
 
 Spec044 publicada e integrada en dev; estimación corregida a 2.5 h en
 `5027b429`, ramas locales/remotas eliminadas por petición de Ángel. No consta
