@@ -193,10 +193,17 @@ No escriben archivos ni sustituyen la aprobación del desarrollador.
 El cierre de una especificación ocurre tras completar su implementación y
 verificación final. Aprobar la especificación o el plan abre la fase siguiente.
 
-En el cierre, registra en la propia `spec.md` la fecha de inicio, la fecha
-de cierre y el tiempo transcurrido desde que se inició la especificación.
-Si solo se conocen las fechas, expresa la duración en días o indica que
-se cerró el mismo día.
+Registra siempre en la propia `spec.md` la fecha y la hora exactas de inicio
+en el momento de comenzar la especificación, y la fecha y la hora exactas de
+cierre al finalizarla. Incluye segundos y zona horaria con su desfase UTC
+(por ejemplo, `2026-12-09 12:57:19 CET, Europe/Madrid, UTC+01:00`). Conserva
+el inicio original al continuar el trabajo en otra sesión.
+
+Calcula el tiempo transcurrido a partir de ambos instantes, teniendo en cuenta
+sus desfases UTC, y regístralo en el apartado de cierre. No sustituyas este
+registro por fechas sin hora ni por «el mismo día». Si falta una hora histórica,
+recupérala de una fuente verificable o pide confirmación a Ángel; no la inventes
+ni presentes una duración exacta mientras ese dato esté pendiente.
 
 Al cerrar cada spec, coloca el valor para GitHub Projects al principio de
 spec.md, inmediatamente después del título principal y antes de referencias
