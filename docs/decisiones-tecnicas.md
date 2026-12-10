@@ -182,6 +182,21 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   y su informe; investigación cerrada el 10/12/2026 con aprobación de Ángel
   y auditoría final PASS, sin implementación.
 
+### DT-010 — APK Android con diseño web existente
+
+- Fecha: 2026-12-10.
+- Estado: TWA seleccionada expresamente por Ángel; investigación047 aprobada.
+- Decisión: APK descargable desde GitHub, inicialmente sin Google Play,
+  conservando el diseño responsive mediante Trusted Web Activity. Primera
+  versión online y sin funciones nativas Android adicionales.
+- Arquitectura: APK → web HTTPS/Laravel en Render → PostgreSQL en Supabase,
+  conservando autenticación y datos compartidos del servidor.
+- Límites: no hay APK compilada ni pruebas en dispositivo. Bubblewrap,
+  SDK, firma, DAL, audiencia/requisitos de distribución y dispositivos deben
+  concretarse en implementación; no se autoriza instalar, crear credenciales,
+  publicar ni garantizar acceso offline. Play es una evolución futura.
+- Evidencias y alternativas: [spec047](specs/ep-08-investigacion-viabilidad-alpha/047-investigacion-apk-android/spec.md).
+
 Cuando se apruebe una decisión relevante, se añadirá aquí de forma concisa con:
 
 - identificador y título;
