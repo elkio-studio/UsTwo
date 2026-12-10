@@ -2,16 +2,22 @@
 
 ## Foco actual
 
-Actualización documental del 10/12/2026 en
-`docs/sincronizacion-documentacion`: proceso SDD, README y memoria operativa.
-Ángel autoriza el commit, publicación de la rama, integración en dev y
-publicación documental en documentation. Esta autorización concreta no se
-extiende a tareas futuras, despliegue ni borrado de ramas.
+Investigación047 aprobada por Ángel el 10/12/2026, cierre y tiempos en
+`docs/specs/ep-08-investigacion-viabilidad-alpha/047-investigacion-apk-android/spec.md`.
+Rama activa `docs/investigacion-apk-android`, base `3ec4d88b`.
+TWA seleccionada para conservar diseño responsive; APK desde GitHub, online
+sin funciones nativas nuevas. DT-010 registra la decisión. No hay APK compilada,
+SDK instalado ni firma; impedimentos y diferidos en la spec. Spec completed y
+auditoría final test_reviewer PASS. Ángel autoriza el commit de cierre, publicar
+la rama, integrarla en dev y publicar su documentación en documentation.
+Consultar las referencias Git para conocer el resultado; este permiso no se
+extiende a implementar, desplegar o borrar ramas. Sin implementación.
 
-La tarea aclara el CI reservado a Ángel, dev como fuente documental y publicación
-en documentation dentro de la misma operación de integración. Para conocer el
-resultado y la rama activa, consultar las referencias y el estado Git reales;
-no tratar una rama mencionada en esta memoria como una tarea Git registrada.
+La tarea documental anterior quedó integrada/publicada en dev `3ec4d88b` y
+proceso sincronizado en documentation `fe8fc2c5`. Ángel confirmó CI verde y
+solicitó borrar su rama, eliminada en local/origin. No tratar esa rama como
+activa ni consultar CI. README/MEMORY viven en el checkout de desarrollo;
+la copia documental mantiene archivos de entrada propios según proceso SDD.
 
 ## Investigación Alpha y publicación
 
@@ -25,8 +31,8 @@ DT-009; no reproducir aquí todos sus contratos ni asumir esquemas implementados
 Ángel confirmó CI verde de esa integración. 044/045 también están integradas
 y sus ramas de investigación eliminadas según el cierre del chat.
 Las tres specs e informes vinculados están publicados en documentation.
-Última sincronización documental publicada: `9cb0a181`; su árbol docs coincide
-con dev `eb090630`. Branding se conserva exclusivamente en documentation.
+Última sincronización documental publicada: `fe8fc2c5`; su árbol docs coincide
+con dev `3ec4d88b`. Branding se conserva exclusivamente en documentation.
 No consta cierre externo observado de #132/#111, #120 o #122.
 
 Antes de implementar Alpha siguen pendientes esquemas físicos, contratos y
@@ -67,8 +73,10 @@ La confirmación anterior de recuperación no acredita su disponibilidad actual.
 
 ## Continuación
 
-La publicación autorizada incluye dev y su documentación en documentation,
-preservando branding. Comprobar referencias Git al continuar y registrar solo
-pendientes que sigan existiendo. El CI de dev/main lo comprueba Ángel; los
-agentes no lo consultan ni esperan CI en ramas de trabajo. No hay autorización
-para una implementación nueva a partir de esta actualización documental.
+Cierre documental de047 completado. Publicación de memoria, spec y DT-010
+autorizada; al continuar, comprobar referencias Git y actualizar solo pendientes
+que sigan existiendo.
+Al integrar de forma autorizada en dev, publicar también la documentación en
+documentation preservando branding, dentro de la misma operación de cierre.
+El CI de dev/main lo comprueba Ángel; los agentes no lo consultan ni esperan
+CI en ramas de trabajo. No consta cierre externo observado de #126.
