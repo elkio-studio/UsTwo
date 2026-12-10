@@ -243,7 +243,8 @@ Por ejemplo, 2 h 30 min se registran como `2.5` h, 1 h 5 min como
    `origin/dev`. `main` se reserva para despliegues.
 3. Publicar la documentación de la especificación en `origin/documentation`
    siguiendo el apartado «Ramas y copias de trabajo».
-4. Una vez confirmada la integración y publicada la documentación, borrar la rama de la especificación
+4. Una vez confirmada la integración y publicada la documentación, borrar
+   la rama de la especificación
    en local y en `origin` si puede hacerse de forma segura y sin forzar.
    Si queda trabajo sin integrar o el borrado requiere pasos adicionales,
    conservar la rama e indicar el motivo.
@@ -263,6 +264,9 @@ volver a consultar el CI. No atribuir al agente la observación de ese resultado
 
 ### Comprobación del CI
 
+El workflow `.github/workflows/ci-cd.yml` se ejecuta por push únicamente en
+`dev` y `main`. Las ramas de trabajo y `documentation` no tienen ejecución de
+CI configurada; no solicitar ni esperar un resultado de CI para esas ramas.
 Por instrucción expresa de Ángel, los agentes no consultan el estado, las
 ejecuciones ni los logs del CI, ni lo monitorizan para confirmar que está verde.
 Ángel comprueba siempre el CI y comunica su resultado. Su confirmación es
@@ -298,6 +302,12 @@ autorización para copiar sus artefactos documentales aprobados a
 adicional. Esta autorización no incluye publicar o integrar en `dev` o `main`,
 borrar ramas ni resolver conflictos.
 
+La integración autorizada en `dev` y la publicación de su documentación en
+`documentation` forman parte de la **misma operación de cierre**. No dejar la
+copia documental para una petición posterior ni esperar al CI para publicarla.
+Son operaciones Git sucesivas, no una transacción atómica entre ramas; si alguna
+falla, registrar el punto pendiente sin dar el conjunto por terminado.
+
 1. Con autorización, integrar la rama de la spec en `dev` y publicar el resultado.
 2. Identificar sus cambios de `docs/`, incluyendo informes y decisiones vinculadas.
 3. En `UsTwo-docs`, comprobar árbol e índice limpios y actualizar `documentation`
@@ -309,4 +319,7 @@ borrar ramas ni resolver conflictos.
    sustituir archivos de entrada propios de la copia documental.
 5. Revisar que el diff solo afecta a `docs/`, crear el commit y publicarlo en
    `origin/documentation`. Confirmar las referencias remotas sin consultar CI.
-6. Solo después, borrar la rama de la spec si existe autorización específica.
+6. Ángel comprueba el CI de `dev` y comunica el resultado; el agente no lo
+   consulta. La publicación documental anterior no queda supeditada a esa
+   comprobación ni genera una comprobación de CI para `documentation`.
+7. Solo después, borrar la rama de la spec si existe autorización específica.

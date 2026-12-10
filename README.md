@@ -6,13 +6,30 @@ un dashboard desde el que cada lista abre su propia página.
 
 ## Estado del proyecto
 
-El proyecto está en fase de definición de producto. La base tecnológica aprobada
-es Laravel 13 + Inertia 3 + React 19 con JavaScript y JSX, CSS puro y CSS Modules,
-con PHP 8.5 separado de XAMPP, Vite 8, Composer y npm con configuración mínima.
-UsTwo ofrece un cuaderno privado de películas por espacio compartido. En
-local, SQLite guarda las cuentas, espacios, invitaciones, películas y valoraciones. Las sesiones y la caché locales usan
-archivos y las colas son síncronas. La verificación con PostgreSQL y el
-despliegue en Render quedan para la fase posterior.
+El MVP está implementado y el trabajo actual prepara Alpha mediante
+investigaciones y decisiones de producto. La base aprobada es Laravel 13 +
+Inertia 3 + React 19 con JavaScript/JSX, CSS puro y CSS Modules, PHP 8.5,
+Vite 8, Composer y npm. Las versiones reproducibles están en los manifiestos
+y archivos de bloqueo del repositorio.
+
+La aplicación incluye cuentas, espacios compartidos e invitaciones y los
+cajones Películas, Series, Sitios, Lecturas y Deseos. Hay búsquedas de catálogo,
+altas manuales, fichas y valoraciones según cada colección, mapa de sitios,
+movimiento de cajones y confirmaciones/notificaciones comunes. La spec043
+completó la unificación del alta de lecturas y ajustes de edición de fichas.
+
+En desarrollo se utiliza SQLite, con sesiones y caché en archivos. Existe
+configuración de despliegue Docker en Render y PostgreSQL; el workflow prueba
+SQLite y PostgreSQL aislados. Esta descripción no acredita por sí sola el
+estado actual del servicio remoto ni su CI.
+
+Las investigaciones044 (videojuegos/música),045 (internacionalización) y046
+(ampliación de estanterías) están cerradas **sin implementación de producción**.
+Sus proveedores y direcciones aprobadas no implican que esos cajones, el
+selector bilingüe o las dos secciones estén disponibles en la aplicación.
+Las decisiones, propuestas diferidas y límites están en sus specs y en el
+registro técnico. La personalización visual se aplaza hasta colaborar con el
+artista.
 
 ## Decisiones de producto confirmadas
 
@@ -25,9 +42,9 @@ despliegue en Render quedan para la fase posterior.
 - La sincronización con listas personales de Google Maps no es obligatoria.
 - El foco principal es registrar experiencias pasadas, salvo deseos y regalos.
 
-Las listas iniciales, la privacidad por contenido, los campos, las
-integraciones externas, el diseño visual y el resto de la arquitectura siguen
-pendientes de decisión.
+El alcance vigente de cada funcionalidad se recoge en sus especificaciones.
+Las ideas del roadmap o de reuniones no sustituyen decisiones aprobadas;
+los cambios futuros requieren las fases y autorizaciones del proceso SDD.
 
 ## Entorno PHP local en Windows
 
@@ -100,8 +117,10 @@ directas permanecen fijadas al parche indicado en sus manifiestos.
 
 ### Preparar y arrancar el MVP local
 
-Después de copiar `.env.example`, completa estos valores en `.env` y conserva
-el `APP_KEY` generado en el paso anterior:
+Solo para un entorno nuevo sin configuración previa, completa los valores
+siguientes y conserva el `APP_KEY` generado. Si .env ya existe, no sobrescribas,
+vacíes ni elimines sus valores; usa variables del proceso para las diferencias
+locales, conforme a AGENTS.md:
 
 ```dotenv
 APP_NAME=UsTwo
@@ -176,7 +195,9 @@ Los invitados pueden salir de ella. La persona invitada responde desde el
 desplegable de su `@usuario` en el header, junto a las acciones de cuenta. El menú de tu `@usuario`
 abre **Mi cuenta**, donde puedes cambiar tus credenciales y consultar tu rol
 en cada estantería. El botón `+` permite colocar o mover Películas y
-Series en huecos libres. Mover un cajón conserva su colección.
+Series, Sitios, Lecturas y Deseos según disponibilidad. El movimiento de
+cajones conserva sus colecciones; la ampliación a dos secciones y la papelera
+con borrado de contenido pertenecen a la investigación046, aún sin implementar.
 
 En una base local ya usada, copia `database/database.sqlite` antes de migrar.
 La migración asigna las películas y valoraciones de las dos cuentas
@@ -257,7 +278,10 @@ assets compilados quedan fuera de Git; los dos archivos de bloqueo se conservan.
 
 ## Despliegue en Render Free
 
-El flujo de GitHub Actions verifica cada push a `dev` y `main`. Compila los
+El flujo de GitHub Actions se ejecuta por push únicamente en `dev` y `main`.
+Ángel comprueba su resultado; los agentes no consultan ni monitorizan el CI.
+Las ramas de trabajo y `documentation` no tienen ejecución de CI configurada.
+El workflow compila los
 recursos, ejecuta PHPUnit con SQLite y con PostgreSQL temporal, y construye
 la imagen de Render. Solo CI correcto en `main` habilita la publicación.
 La configuración de PostgreSQL para pruebas se usa exclusivamente con una
@@ -320,7 +344,12 @@ Con la base vacía, el seeder también crea su espacio compartido inicial. Para
 recuperar una contraseña, usa `ustwo:account` con el correo existente
 desde el equipo autorizado. Retira la configuración temporal al terminar.
 
-### Primera publicación de El recibidor
+### Referencia histórica: primera publicación de El recibidor
+
+La spec009 está completada. El procedimiento siguiente describe su migración
+inicial y no es una tarea pendiente ni debe repetirse en instalaciones ya
+migradas. Antes de cualquier operación real sobre producción, comprobar su
+estado y obtener la autorización correspondiente.
 
 1. Prepara una copia cifrada y comprueba su restauración en PostgreSQL aislado.
    Registra los permisos actuales de `ustwo_app` sobre las dos tablas.
@@ -348,7 +377,8 @@ desde el equipo autorizado. Retira la configuración temporal al terminar.
 
 ### Comprobación y recuperación
 
-- Comprueba en GitHub Actions y Render el estado del despliegue y su SHA.
+- Ángel comprueba GitHub Actions; el estado del despliegue y su SHA en Render
+  se verifican dentro de una tarea autorizada de despliegue.
   Prueba `/up`, el acceso de ambas cuentas, el rechazo anónimo, TMDB y un
   registro compartido que siga disponible tras redesplegar.
 - Si falla una migración, revisa sus resultados desde una conexión
@@ -376,3 +406,13 @@ Las skills locales `ui-ux-pro-max`, `frontend-design` e `impeccable` apoyan la
 definición visual, la construcción de interfaces y su revisión dentro de ese
 proceso. Su uso por fase y procedencia se describen en
 [`docs/proceso-sdd.md`](docs/proceso-sdd.md#diseño-de-interfaces-dentro-del-flujo).
+
+Al comenzar un chat o tarea relevante, consultar `AGENTS.md`, `MEMORY.md`,
+este README, el proceso SDD, las decisiones técnicas y las convenciones de
+frontend; después, las specs, planes, tareas y skills aplicables. `MEMORY.md`
+aporta estado operativo y no concede autorizaciones.
+
+`dev` es la fuente de verdad documental; `docs/` se refleja en
+`documentation` como parte del cierre autorizado de cada integración en `dev`,
+sin esperar a la comprobación humana del CI. `branding/` permanece únicamente
+en `documentation`. No copiar el código de aplicación a la rama documental.
