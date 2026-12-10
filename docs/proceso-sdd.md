@@ -241,7 +241,10 @@ Por ejemplo, 2 h 30 min se registran como `2.5` h, 1 h 5 min como
    `origin`.
 2. Integrar la rama en `dev` y comprobar que el resultado está en
    `origin/dev`. `main` se reserva para despliegues.
-3. Una vez confirmada la integración, borrar la rama de la especificación
+3. Publicar la documentación de la especificación en `origin/documentation`
+   siguiendo el apartado «Ramas y copias de trabajo».
+4. Una vez confirmada la integración y publicada la documentación, borrar
+   la rama de la especificación
    en local y en `origin` si puede hacerse de forma segura y sin forzar.
    Si queda trabajo sin integrar o el borrado requiere pasos adicionales,
    conservar la rama e indicar el motivo.
@@ -254,6 +257,69 @@ el pendiente.
 para continuar y el estado inmediato. No es backlog, historial ni autorización.
 
 Si el cierre depende de publicación o CI externo, la verificación local deja el
-pendiente en `MEMORY.md`. Una tarea posterior, tras observar el resultado real,
-actualiza la memoria y retira el pendiente.
+pendiente en `MEMORY.md`. El agente puede comprobar las referencias publicadas;
+la comprobación del CI corresponde exclusivamente a Ángel. Cuando Ángel
+confirma su resultado, registrar esa confirmación y retirar el pendiente sin
+volver a consultar el CI. No atribuir al agente la observación de ese resultado.
 
+### Comprobación del CI
+
+El workflow `.github/workflows/ci-cd.yml` se ejecuta por push únicamente en
+`dev` y `main`. Las ramas de trabajo y `documentation` no tienen ejecución de
+CI configurada; no solicitar ni esperar un resultado de CI para esas ramas.
+Por instrucción expresa de Ángel, los agentes no consultan el estado, las
+ejecuciones ni los logs del CI, ni lo monitorizan para confirmar que está verde.
+Ángel comprueba siempre el CI y comunica su resultado. Su confirmación es
+suficiente: no repetir la comprobación mediante GitHub, terminal ni navegador.
+Si aún no la ha comunicado, informar que el CI queda pendiente de su validación.
+Esto no elimina los controles locales proporcionales al cambio ni autoriza
+ninguna operación Git o despliegue.
+
+
+## Ramas y copias de trabajo
+
+- `dev` es la fuente de verdad de la documentación del proyecto. Los documentos
+  de `docs/` de `documentation` deben coincidir con los de `dev`, conservando
+  identificadores, estados y contenido. No mantener versiones alternativas de
+  las specs, decisiones o proceso en esa rama.
+- `UsTwo-docs` utiliza `documentation`, con historial independiente. Es una
+  copia documental: no se integra en ella el código de aplicación, dependencias
+  ni datos locales. Sus archivos de entrada y guías propios pueden orientar el
+  uso de esa copia sin redefinir el contenido de `docs/`.
+- `branding/` vive exclusivamente en `documentation`, se conserva y no se
+  incorpora a `dev` ni a `main` para el despliegue.
+- Si se propone una corrección de documentación desde la copia documental,
+  debe incorporarse primero a `dev` mediante el flujo autorizado y después
+  reflejarse en `documentation`. No trasladar automáticamente cambios de
+  `branding/` a otras ramas ni sobrescribir trabajo concurrente.
+
+### Compartir documentación de una especificación
+
+Por instrucción expresa de Ángel, solicitar el cierre de una spec incluye
+autorización para copiar sus artefactos documentales aprobados a
+`documentation`, crear el commit documental y publicarlo en
+`origin/documentation`, sin esperar un recordatorio ni permiso de push
+adicional. Esta autorización no incluye publicar o integrar en `dev` o `main`,
+borrar ramas ni resolver conflictos.
+
+La integración autorizada en `dev` y la publicación de su documentación en
+`documentation` forman parte de la **misma operación de cierre**. No dejar la
+copia documental para una petición posterior ni esperar al CI para publicarla.
+Son operaciones Git sucesivas, no una transacción atómica entre ramas; si alguna
+falla, registrar el punto pendiente sin dar el conjunto por terminado.
+
+1. Con autorización, integrar la rama de la spec en `dev` y publicar el resultado.
+2. Identificar sus cambios de `docs/`, incluyendo informes y decisiones vinculadas.
+3. En `UsTwo-docs`, comprobar árbol e índice limpios y actualizar `documentation`
+   mediante `git pull --ff-only` para conservar las últimas ediciones remotas.
+   Si hay divergencia o trabajo concurrente, detener la parte afectada y consultar.
+4. Copiar los documentos de `dev` preservando su contenido y la carpeta
+   `branding/`. Comprobar diferencias de `docs/` para detectar documentos
+   ausentes o desactualizados; la referencia es `dev`. No copiar código ni
+   sustituir archivos de entrada propios de la copia documental.
+5. Revisar que el diff solo afecta a `docs/`, crear el commit y publicarlo en
+   `origin/documentation`. Confirmar las referencias remotas sin consultar CI.
+6. Ángel comprueba el CI de `dev` y comunica el resultado; el agente no lo
+   consulta. La publicación documental anterior no queda supeditada a esa
+   comprobación ni genera una comprobación de CI para `documentation`.
+7. Solo después, borrar la rama de la spec si existe autorización específica.
