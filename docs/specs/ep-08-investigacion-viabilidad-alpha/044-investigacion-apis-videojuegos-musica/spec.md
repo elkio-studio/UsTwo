@@ -6,7 +6,7 @@ status: completed
 
 # 044 — Investigación de APIs de videojuegos y música
 
-**GitHub Projects: `27` h estimadas.**
+**GitHub Projects: `2.5` h estimadas.**
 
 Referencias: [task #132](https://github.com/elkio-studio/UsTwo/issues/132),
 [US #111](https://github.com/elkio-studio/UsTwo/issues/111),
@@ -137,18 +137,27 @@ durante el cierre. La entrega documental está completada con aprobación de Án
 
 ## Registro de tiempo y cierre
 
-Pausa anotada por Ángel: 09/12/2026 a las 14:22 CET (sin segundos registrados).
-Primer tramo hasta esa pausa: aproximadamente 1 h 24 min 41 s, tomando 14:22:00
-solo como referencia de cálculo, no como una hora exacta acreditada.
-La hora de reanudación no consta: no se inventa ni se calcula tiempo efectivo.
+Estimación corregida y aprobada por Ángel el 10/12/2026 a partir de las marcas
+temporales del chat. Todos los horarios siguientes son CET, Europe/Madrid,
+UTC+01:00:
+
+| Sesión | Inicio | Fin | Duración |
+| --- | --- | --- | --- |
+| 09/12/2026 | 12:57:19 | 14:21:54 | 1 h 24 min 35 s |
+| 10/12/2026 | 14:59:41 | 15:56:55 | 57 min 14 s |
+
+El final de la primera sesión coincide con el último turno antes de la pausa
+anotada por Ángel a las 14:22; el comienzo de la segunda corresponde al primer
+turno del día siguiente. Se excluye el intervalo nocturno entre sesiones.
+Suma de los dos tramos: **2 h 21 min 49 s**. Incluye las esperas entre mensajes
+dentro de cada sesión; es una estimación por sesiones, no tiempo efectivo medido.
+
 Cierre documental: **2026-12-10 15:56:55 CET, Europe/Madrid, UTC+01:00**,
 tras dictamen final PASS y solicitud de cierre de Ángel.
-Tiempo transcurrido desde el inicio: **26 h 59 min 36 s**. Incluye la pausa y
-el intervalo entre días; **no representa horas efectivas trabajadas**.
-El valor al principio de la spec aplica el redondeo del proceso SDD al tiempo
-transcurrido: 26 h 59 min se redondean al siguiente cuarto de hora.
-Si Ángel aporta el tiempo efectivo o el intervalo completo de pausas, podrá
-corregirse ese valor sin alterar los instantes históricos de inicio/cierre.
+El valor al principio de la spec aplica el redondeo SDD a la suma de sesiones:
+tras 2 h 15 min quedan 6 min 49 s, por lo que corresponde el siguiente cuarto.
+Esta corrección sustituye el cálculo anterior que incluía la noche entre días;
+conserva los instantes históricos de inicio y cierre y el estado completed.
 
 Pendiente externo de publicación: no hay permiso de commit ni publicación.
 No se han cerrado issues, integrado ramas ni observado CI o despliegue.
