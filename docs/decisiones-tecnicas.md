@@ -167,6 +167,21 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   se concentran en la [spec 044](specs/ep-08-investigacion-viabilidad-alpha/044-investigacion-apis-videojuegos-musica/spec.md)
   y su informe vinculado.
 
+### DT-009 — Sinopsis localizadas y reutilizables entre estanterías
+
+- Fecha: 2026-12-10.
+- Estado: dirección aprobada expresamente por Ángel en el chat.
+- Decisión: tabla compartida limitada a sinopsis públicas de catálogo y sus
+  versiones por idioma; conservar originales y textos es/en, reutilizando lo
+  guardado antes de traducir. TMDB primero y Google Cloud Translation NMT para
+  versiones faltantes, tanto españolas como inglesas.
+- Límites: mantener fichas por estantería y aislamiento de notas, datos manuales
+  y valoraciones. No se aprueban aún esquema físico, migraciones, dependencias,
+  facturación, credenciales ni implementación. Riesgos y alternativas en la
+  [spec 045](specs/ep-08-investigacion-viabilidad-alpha/045-investigacion-internacionalizacion/spec.md)
+  y su informe; investigación cerrada el 10/12/2026 con aprobación de Ángel
+  y auditoría final PASS, sin implementación.
+
 Cuando se apruebe una decisión relevante, se añadirá aquí de forma concisa con:
 
 - identificador y título;

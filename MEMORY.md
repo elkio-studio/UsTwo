@@ -2,13 +2,21 @@
 
 ## Foco actual
 
-Spec 044 cerrada documentalmente el 10/12/2026 con aprobación de Ángel y
-verificación test_reviewer PASS. Pendiente exclusivamente preparar/publicar los
-cambios de `docs/investigacion-apis-videojuegos-musica` con autorización Git
-específica; no hay commit, push ni cierre externo de #132/#111 observado.
-Evidencias, decisiones y tiempos en la spec 044 y su informe vinculado.
-El tiempo efectivo sigue sin determinar por falta de hora de reanudación;
-el valor de Projects usa tiempo transcurrido con pausas, explícitamente estimado.
+Spec045 cerrada el 10/12/2026 con aprobación de Ángel y test_reviewer PASS.
+Rama `docs/investigacion-internacionalizacion`, base `5027b429`; pendiente
+permiso de commit/publicación, sin integración ni cierre externo #120 observado.
+Decisiones, propuestas futuras y evidencias se concentran en spec045/informe
+internacionalizacion.md y DT-009. No hay backend/frontend, migraciones, nuevas
+dependencias ni Google activado. Credenciales/facturación y pruebas de calidad,
+latencia/cuotas siguen pendientes antes de implementar, fuera de esta historia.
+Registro horario corregido con regla de Ángel: descontar íntegramente huecos
+sin conversación >=15 min y pausas explícitas; el detalle está en proceso SDD
+y el cierre de la spec. Las recomendaciones restantes no están aprobadas por
+el cierre del estudio. No hay permiso de commit ni publicación.
+
+Spec044 publicada e integrada en dev; estimación corregida a 2.5 h en
+`5027b429`, ramas locales/remotas eliminadas por petición de Ángel. No consta
+cierre externo de #132/#111. Evidencias y tiempos en su spec e informe.
 
 Ángel descarta el cambio de proveedor cartográfico el 07/12/2026.
 Se mantiene Geoapify con Leaflet. Se han retirado la implementación
