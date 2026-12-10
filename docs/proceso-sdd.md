@@ -199,22 +199,38 @@ cierre al finalizarla. Incluye segundos y zona horaria con su desfase UTC
 (por ejemplo, `2026-12-09 12:57:19 CET, Europe/Madrid, UTC+01:00`). Conserva
 el inicio original al continuar el trabajo en otra sesión.
 
-Calcula el tiempo transcurrido a partir de ambos instantes, teniendo en cuenta
-sus desfases UTC, y regístralo en el apartado de cierre. No sustituyas este
-registro por fechas sin hora ni por «el mismo día». Si falta una hora histórica,
-recupérala de una fuente verificable o pide confirmación a Ángel; no la inventes
-ni presentes una duración exacta mientras ese dato esté pendiente.
+Registra los tramos de trabajo en el apartado de cierre: fecha, hora de inicio,
+hora de fin y duración de cada tramo, con zona horaria/desfase UTC. Calcula las
+horas de trabajo sumando esos tramos y excluyendo noches, comidas, descansos,
+interrupciones y cualquier intervalo en el que no se trabaje en la tarea.
+Nunca uses la diferencia entre el inicio original y el cierre como horas
+trabajadas si contiene pausas, aunque ambos ocurran el mismo día. Los instantes
+históricos de inicio/cierre se conservan; no se modifican para ajustar el total.
+
+Usa las marcas temporales del chat y las pausas comunicadas por Ángel como
+evidencia. Por instrucción de Ángel, cuenta automáticamente como pausa cualquier
+intervalo de **15 minutos o más sin conversación**, desde el fin de la última
+respuesta hasta el inicio del siguiente mensaje/turno del usuario. Descuenta
+el intervalo completo, no solo los primeros 15 minutos. Los huecos inferiores
+se incluyen en la estimación del tramo, salvo pausa expresa de Ángel; esto
+no convierte la estimación por conversación en tiempo efectivo medido.
+
+No inventes horas ni supongas actividad continua durante noches o descansos.
+Si faltan marcas para reconstruir un tramo, recupéralas o pide el dato a Ángel;
+indica qué queda pendiente, sin sumarlo silenciosamente ni presentar tiempo
+efectivo exacto. Registra fuentes, pausas descontadas y regla aplicada.
 
 Al cerrar cada spec, coloca el valor para GitHub Projects al principio de
 spec.md, inmediatamente después del título principal y antes de referencias
 o secciones, y comunícaselo a Ángel. Usa el formato
 ``**GitHub Projects: `0.5` h estimadas.**``, sustituyendo el número por las
 horas decimales correspondientes. Identifica como estimados solo los valores
-calculados por tiempo transcurrido. Conserva fechas, pausas y explicación del
+calculados por reconstrucción de tramos. Conserva fechas, pausas y explicación del
 cálculo en el apartado de cierre, sin duplicar allí el valor final.
 Si Ángel indica el tiempo efectivo descontando pausas, usa ese dato. En
-caso contrario, usa el tiempo transcurrido y señálalo como estimación.
-Redondea el valor en incrementos de
+caso contrario, usa exclusivamente la suma de los tramos de trabajo reconstruidos
+y señálala como estimación, excluyendo las pausas. Redondea una sola vez el total
+(no cada tramo por separado), en incrementos de
 `0.25` h (15 minutos). Tras contar los
 cuartos de hora completos, redondea hacia abajo si sobran entre 0 y
 5 minutos y al siguiente cuarto si sobran entre 6 y 14 minutos.
