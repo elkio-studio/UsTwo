@@ -32,6 +32,14 @@ const pages = {
 };
 
 router.on("navigate", ({ detail: { page, type } }) => {
+  const shareUrl = document.querySelector('meta[property="og:url"]');
+  if (shareUrl) {
+    const url = new URL(shareUrl.content);
+    url.pathname = new URL(page.url, url).pathname;
+    url.search = "";
+    url.hash = "";
+    shareUrl.content = url.href;
+  }
   if (type !== "history") return;
 
   if (page.component === "Movies/Movies") {
@@ -47,6 +55,7 @@ router.on("navigate", ({ detail: { page, type } }) => {
 
 const feedbackPages = new Map();
 createInertiaApp({
+  title: (title) => (title && title !== "UsTwo" ? `${title} · UsTwo` : "UsTwo"),
   resolve: async (name) => {
     const module = await resolvePageComponent(name, pages);
     if (name === "Login/Login") return module;

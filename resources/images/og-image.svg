@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#301810"/>
+  <svg x="156" y="187" width="256" height="256" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="15" fill="#301810"/>
+    <path d="M46 13a22 22 0 1 0 0 38 22 22 0 0 1 0-38Z" fill="#ffce7f"/>
+    <circle cx="48" cy="29" r="3" fill="#fff0c5"/>
+  </svg>
+  <text x="470" y="326" fill="#fff0c5" font-family="Georgia, serif" font-size="120">UsTwo</text>
+  <text x="476" y="383" fill="#ffce7f" font-family="system-ui, sans-serif" font-size="28">Lo que guardamos juntos</text>
+</svg>
