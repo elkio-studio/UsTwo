@@ -1,0 +1,77 @@
+.page {
+  --color-link: var(--palette-recibidor-light);
+  --color-focus: var(--palette-cinema-focus);
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  background: radial-gradient(
+    ellipse at 20% 5%,
+    var(--palette-dashboard-glow),
+    var(--palette-warm-wall) 65%
+  );
+  color: var(--color-warm-linen);
+}
+
+.content {
+  width: 100%;
+  max-width: 40rem;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+  font: 700 1.8rem / 1 var(--font-display);
+}
+
+.brand img {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.code {
+  margin: 0;
+  color: var(--palette-recibidor-light);
+  font: 700 clamp(4rem, 14vw, 8rem) / 1 var(--font-display);
+}
+
+.title {
+  margin: 1.25rem 0;
+  font: 700 clamp(1.8rem, 6vw, 3.25rem) / 1.15 var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+/* El título recibe foco para anunciar el error, pero no es un control. */
+.title:focus {
+  outline: none;
+}
+
+.explanation {
+  max-width: 38ch;
+  margin: 0 auto 1.75rem;
+}
+
+.page .home {
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  font-size: 1.1rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+  color: inherit;
+}

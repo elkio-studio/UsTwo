@@ -30,6 +30,7 @@ abstract class TestCase extends BaseTestCase
                         'Account/Account' => 'Account/AccountSettings/AccountSettings',
                         'Dashboard/Dashboard' => 'Dashboard/ShelfDashboard/ShelfDashboard',
                         'Login/Login' => 'Login/LoginAccessForm/LoginAccessForm',
+                        'Errors/NotFound' => 'Errors/NotFound/NotFound',
                         'MovieCreate/MovieCreate' => 'MovieCreate/AddCollectionEntry/AddCollectionEntry',
                         'MovieDetail/MovieDetail' => 'MovieDetail/CollectionEntryDetail/CollectionEntryDetail',
                         'Movies/Movies' => 'Movies/WatchedCollection/WatchedCollection',

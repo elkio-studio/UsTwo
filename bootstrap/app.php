@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Inertia\Inertia;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -37,6 +39,17 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [HandleInertiaRequests::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(function (NotFoundHttpException $exception, Request $request) {
+            if (! in_array($request->method(), ['GET', 'HEAD'], true)
+                || $request->is('api/*') || $request->expectsJson()) {
+                return null;
+            }
+
+            // Una ruta inexistente puede fallar antes del middleware de Inertia.
+            Inertia::version(app(HandleInertiaRequests::class)->version($request));
+
+            return Inertia::render('Errors/NotFound')->toResponse($request)->setStatusCode(404)->prepare($request);
+        });
         $exceptions->render(function (AuthenticationException $exception, Request $request) {
             $feedbackMutation = \App\Support\ActionResult::supports($request);
             if ($feedbackMutation && $request->header('X-Inertia')) {

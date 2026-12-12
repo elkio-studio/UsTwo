@@ -10,6 +10,7 @@ const pages = {
   "Account/Account": () =>
     import("./pages/Account/AccountSettings/AccountSettings"),
   "Credits/Credits": () => import("./pages/Credits/Credits"),
+  "Errors/NotFound": () => import("./pages/Errors/NotFound/NotFound"),
   "Dashboard/Dashboard": () =>
     import("./pages/Dashboard/ShelfDashboard/ShelfDashboard"),
   "Login/Login": () => import("./pages/Login/LoginAccessForm/LoginAccessForm"),
