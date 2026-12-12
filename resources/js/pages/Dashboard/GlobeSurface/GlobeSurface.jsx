@@ -3,6 +3,10 @@
 import { useEffect, useRef } from "react";
 import sepiaTexture from "../../../../images/estanteria/sitios/textura-tierra.webp";
 import colorTexture from "../../../../images/estanteria/sitios/textura-tierra-color.webp";
+import sepiaAvif from "../../../../images/estanteria/sitios/textura-tierra.avif";
+import colorAvif from "../../../../images/estanteria/sitios/textura-tierra-color.avif";
+import sepiaFallback from "../../../../images/estanteria/sitios/textura-tierra.jpg";
+import colorFallback from "../../../../images/estanteria/sitios/textura-tierra-color.jpg";
 import styles from "./GlobeSurface.module.css";
 
 const size = 192;
@@ -10,9 +14,9 @@ const fullTurn = 2 * Math.PI;
 const axisTilt = Math.PI / 12;
 
 const textures = {
-  sepia: sepiaTexture,
-  color: colorTexture,
-  "sepia-dark": sepiaTexture,
+  sepia: [sepiaAvif, sepiaTexture, sepiaFallback],
+  color: [colorAvif, colorTexture, colorFallback],
+  "sepia-dark": [sepiaAvif, sepiaTexture, sepiaFallback],
 };
 
 export default function GlobeSurface({ spinning, palette = "color" }) {
@@ -97,10 +101,17 @@ export default function GlobeSurface({ spinning, palette = "color" }) {
 
       frame = window.requestAnimationFrame(draw);
     };
-    map.src = textures[palette];
+    const sources = textures[palette];
+    let sourceIndex = 0;
+    map.onerror = () => {
+      sourceIndex += 1;
+      if (sourceIndex < sources.length) map.src = sources[sourceIndex];
+    };
+    map.src = sources[sourceIndex];
 
     return () => {
       map.onload = null;
+      map.onerror = null;
       window.cancelAnimationFrame(frame);
     };
   }, [spinning, palette]);

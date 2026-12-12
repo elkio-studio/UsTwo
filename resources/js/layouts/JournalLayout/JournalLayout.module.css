@@ -14,7 +14,7 @@
       var(--palette-space-panel-light),
       var(--palette-space-panel-shadow)
     ),
-    url("../../../images/estanteria/cajon/frente-roble.webp") center / cover,
+    url("../../../images/estanteria/cajon/frente-roble.jpg") center / cover,
     var(--palette-space-panel-surface);
   --journal-panel-text: var(--color-warm-linen);
   --journal-panel-border: var(--palette-cinema-border);
@@ -150,5 +150,25 @@
   }
   .journal[data-theme="shelf"] .header {
     margin-bottom: 0;
+  }
+}
+
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  .journal {
+    --journal-panel-background:
+      linear-gradient(
+        135deg,
+        var(--palette-space-panel-light),
+        var(--palette-space-panel-shadow)
+      ),
+      image-set(
+          url("../../../images/estanteria/cajon/frente-roble.avif")
+            type("image/avif"),
+          url("../../../images/estanteria/cajon/frente-roble.webp")
+            type("image/webp"),
+          url("../../../images/estanteria/cajon/frente-roble.jpg")
+        )
+        center / cover,
+      var(--palette-space-panel-surface);
   }
 }

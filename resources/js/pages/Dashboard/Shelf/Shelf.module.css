@@ -33,7 +33,9 @@
 
 .scene {
   --scene-ratio: 16 / 9;
-  --scene-image: url("../../../../images/estanteria/cajon/escena-horizontal.webp");
+  --scene-image: url("../../../../images/estanteria/escena/escena-horizontal.jpg");
+  --scene-webp: url("../../../../images/estanteria/escena/escena-horizontal.webp");
+  --scene-avif: url("../../../../images/estanteria/escena/escena-horizontal.avif");
   --slot-x: 13.1%;
   --slot-y: 32.1%;
   --slots-width: 79.2%;
@@ -350,7 +352,9 @@
 @media (orientation: portrait) {
   .scene {
     --scene-ratio: 3 / 4;
-    --scene-image: url("../../../../images/estanteria/cajon/escena-vertical.webp");
+    --scene-image: url("../../../../images/estanteria/escena/escena-vertical.jpg");
+    --scene-webp: url("../../../../images/estanteria/escena/escena-vertical.webp");
+    --scene-avif: url("../../../../images/estanteria/escena/escena-vertical.avif");
     --slot-x: 20.5%;
     --slot-y: 28%;
     --slots-width: 59.9%;
@@ -450,5 +454,16 @@
 
   .drawer:hover {
     transform: none;
+  }
+}
+
+/* El respaldo sigue funcionando aunque image-set con tipos no esté soportado. */
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  .scene::before {
+    background-image: image-set(
+      var(--scene-avif) type("image/avif"),
+      var(--scene-webp) type("image/webp"),
+      var(--scene-image)
+    );
   }
 }

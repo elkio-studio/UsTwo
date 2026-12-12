@@ -34,6 +34,7 @@ export default function CatalogResults({
                 path={movie.poster_path}
                 title={movie.title}
                 size="w185"
+                sizes="2.5rem"
               />
             }
           />

@@ -12,6 +12,11 @@ export default function MovieInformation({ movie, series }) {
           path={movie.poster_path}
           title={movie.title}
           size="w500"
+          sizes={
+            movie.overview
+              ? "(max-width: 48rem) clamp(7rem, 24vw, 12rem), 12rem"
+              : "(max-width: 36rem) 7rem, 12rem"
+          }
           eager
         />
       }

@@ -8,6 +8,10 @@
         @endphp
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        @if (($page['component'] ?? null) === 'Dashboard/Dashboard' && !empty($page['props']['activeSpace']))
+            <link rel="preload" as="image" type="image/avif" media="(orientation: portrait)" fetchpriority="high" href="{{ Vite::asset('resources/images/estanteria/escena/escena-vertical.avif') }}">
+            <link rel="preload" as="image" type="image/avif" media="(orientation: landscape)" fetchpriority="high" href="{{ Vite::asset('resources/images/estanteria/escena/escena-horizontal.avif') }}">
+        @endif
         <title>UsTwo</title>
         <meta name="description" content="{{ $shareDescription }}">
         <meta property="og:type" content="website">

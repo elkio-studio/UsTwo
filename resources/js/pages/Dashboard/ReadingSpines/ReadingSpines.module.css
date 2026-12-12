@@ -42,7 +42,8 @@
   --book-bottom: 3.5%;
   --baseline-offset: 2cqh;
   --last-book-width: calc(100% * var(--last-book-fraction));
-  --spines: url("../../../../images/estanteria/lectura/lomos-lecturas.webp");
+  --spines: url("../../../../images/estanteria/lectura/lomos-lecturas.png");
+  --spines-webp: url("../../../../images/estanteria/lectura/lomos-lecturas.webp");
   position: relative;
   bottom: calc(-1 * var(--baseline-offset));
   --row-width: min(101cqw, 190cqh);
@@ -61,7 +62,8 @@
   --book-start: 10%;
   --book-top: 2%;
   --book-bottom: 1%;
-  --spines: url("../../../../images/estanteria/lectura/lomos-lecturas-modernos.webp");
+  --spines: url("../../../../images/estanteria/lectura/lomos-lecturas-modernos.png");
+  --spines-webp: url("../../../../images/estanteria/lectura/lomos-lecturas-modernos.webp");
 }
 
 .row::before,
@@ -194,4 +196,26 @@
 :global([data-shelf-moving="true"]) .shelf .book {
   transform: none;
   transition: none;
+}
+
+@media (max-width: 42rem) and (orientation: portrait) {
+  .row {
+    --spines: url("../../../../images/estanteria/lectura/lomos-lecturas-640.png");
+    --spines-webp: url("../../../../images/estanteria/lectura/lomos-lecturas-640.webp");
+  }
+
+  .row[data-variant="moderno"] {
+    --spines: url("../../../../images/estanteria/lectura/lomos-lecturas-modernos-640.png");
+    --spines-webp: url("../../../../images/estanteria/lectura/lomos-lecturas-modernos-640.webp");
+  }
+}
+
+@supports (background-image: image-set(url("") type("image/webp"))) {
+  .row::before,
+  .book {
+    background-image: image-set(
+      var(--spines-webp) type("image/webp"),
+      var(--spines)
+    );
+  }
 }

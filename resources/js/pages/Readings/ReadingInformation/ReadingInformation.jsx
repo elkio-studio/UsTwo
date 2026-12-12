@@ -28,7 +28,7 @@ export default function ReadingInformation({ reading }) {
 
   return (
     <CollectionInformation
-      poster={<ReadingCover title={title} url={cover_url} eager />}
+      poster={<ReadingCover title={title} url={cover_url} eager detail />}
       synopsis={readingDescription(reading.description, provider)}
     >
       {author && (

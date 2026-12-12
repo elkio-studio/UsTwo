@@ -54,7 +54,20 @@ export default function ShelfSlot({
               drawer.path === "sitios" ? styles.globe : styles.drawerFront
             }
           >
-            <img src={drawer.image} alt="" />
+            <picture>
+              <source
+                srcSet={drawer.srcSet}
+                sizes={drawer.sizes}
+                type="image/webp"
+              />
+              <img
+                src={drawer.fallback}
+                width={drawer.width}
+                height={drawer.height}
+                alt=""
+                decoding="async"
+              />
+            </picture>
             {drawer.path === "sitios" && (
               <GlobeSurface
                 spinning={globeHovered && !movement}

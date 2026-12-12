@@ -51,6 +51,17 @@ class MvpTest extends TestCase
         $this->assertAuthenticatedAs($this->alejandra);
     }
 
+    public function test_only_an_open_shelf_prioritizes_its_orientation_specific_background(): void
+    {
+        $this->get('/acceso')->assertOk()->assertDontSee('fetchpriority="high"', false);
+        $this->actingAs($this->angel)->get('/')->assertOk()->assertDontSee('fetchpriority="high"', false);
+        $this->get('/'.$this->space->slug)
+            ->assertOk()
+            ->assertSee('media="(orientation: portrait)" fetchpriority="high"', false)
+            ->assertSee('media="(orientation: landscape)" fetchpriority="high"', false);
+        $this->get($this->moviesUrl)->assertOk()->assertDontSee('fetchpriority="high"', false);
+    }
+
     public function test_manual_movies_persist_and_are_shared_and_ordered(): void
     {
         $this->actingAs($this->angel)->get($this->moviesUrl)->assertInertia(fn (Assert $page) => $page->has('movies', 0));
