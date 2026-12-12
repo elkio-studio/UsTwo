@@ -10,11 +10,15 @@ use App\Http\Controllers\SpaceController;
 use App\Http\Controllers\WishController;
 use App\Http\Controllers\WishListController;
 use App\Http\Middleware\RequireSpaceMembership;
+use App\Support\PageMetadata;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::middleware('guest')->group(function () {
-    Route::get('/acceso', fn () => Inertia::render('Login/Login'))->name('login');
+    Route::get('/acceso', fn () => Inertia::render('Login/Login', [
+        'pageMeta' => Inertia::always(PageMetadata::make('login')),
+        'registrationMeta' => Inertia::always(PageMetadata::make('register')),
+    ]))->name('login');
     Route::post('/acceso', [SessionController::class, 'store'])->middleware('throttle:10,1');
     Route::post('/registro', [SessionController::class, 'register'])->middleware('throttle:10,1');
 });
@@ -24,7 +28,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/salir', [SessionController::class, 'destroy']);
     Route::get('/mi/cuenta', [AccountController::class, 'show'])->name('account.show');
     Route::patch('/mi/cuenta', [AccountController::class, 'update'])->middleware('throttle:10,1');
-    Route::get('/creditos', fn () => Inertia::render('Credits/Credits'));
+    Route::get('/creditos', fn () => Inertia::render('Credits/Credits', [
+        'pageMeta' => Inertia::always(PageMetadata::make('credits')),
+    ]));
     Route::get('/peliculas/{legacy?}', [MovieController::class, 'legacy'])->where('legacy', 'nueva|[0-9]+');
 
     Route::post('/espacios', [SpaceController::class, 'store']);

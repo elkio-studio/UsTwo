@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Support\PageMetadata;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +19,10 @@ class AccountController extends Controller
         $spaces = $user->spaces()->orderBy('name')->get(['spaces.id', 'name', 'slug', 'owner_id'])
             ->map(fn ($space) => $space->only(['id', 'name', 'slug']) + ['isOwner' => $space->owner_id === $user->id]);
 
-        return Inertia::render('Account/Account', ['spaces' => $spaces]);
+        return Inertia::render('Account/Account', [
+            'pageMeta' => Inertia::always(PageMetadata::make('account')),
+            'spaces' => $spaces,
+        ]);
     }
 
     public function update(Request $request)

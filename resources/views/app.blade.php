@@ -5,6 +5,7 @@
             $publicOrigin = 'https://ustwo-46og.onrender.com';
             $shareDescription = 'Tus películas, series, lecturas, sitios y deseos, en una estantería compartida.';
             $shareImage = $publicOrigin.'/og-image.jpg';
+            $pageMeta = $page['props']['pageMeta'];
         @endphp
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,8 +13,8 @@
             <link rel="preload" as="image" type="image/avif" media="(orientation: portrait)" fetchpriority="high" href="{{ Vite::asset('resources/images/estanteria/escena/escena-vertical.avif') }}">
             <link rel="preload" as="image" type="image/avif" media="(orientation: landscape)" fetchpriority="high" href="{{ Vite::asset('resources/images/estanteria/escena/escena-horizontal.avif') }}">
         @endif
-        <title>UsTwo</title>
-        <meta name="description" content="{{ $shareDescription }}">
+        <title data-inertia>{{ $pageMeta['title'] }}</title>
+        <meta data-inertia="description" name="description" content="{{ $pageMeta['description'] }}">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="UsTwo">
         <meta property="og:locale" content="es_ES">

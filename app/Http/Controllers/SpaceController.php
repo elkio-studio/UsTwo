@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Space;
 use App\Models\SpaceInvitation;
 use App\Models\User;
+use App\Support\PageMetadata;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -33,6 +34,7 @@ class SpaceController extends Controller
         $isOwner = $active && $active->owner_id === $request->user()->id;
 
         return Inertia::render('Dashboard/Dashboard', [
+            'pageMeta' => Inertia::always(PageMetadata::make($active ? 'shelf' : 'home', ['space' => $active?->only(['id', 'name'])])),
             'spaces' => $spaces->map->only(['id', 'name', 'slug']),
             'activeSpace' => $active?->only(['id', 'name', 'slug', 'movie_slot', 'series_slot', 'places_slot', 'reading_slot', 'wish_slot']),
             'isOwner' => (bool) $isOwner,

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Place;
 use App\Models\Space;
 use App\Services\Geoapify;
+use App\Support\PageMetadata;
 use Closure;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -18,6 +19,7 @@ class PlaceController extends Controller
     public function index(Space $space)
     {
         return Inertia::render('Places/Places', [
+            'pageMeta' => Inertia::always(PageMetadata::make('places', ['space' => $space->only(['id', 'name'])])),
             'spaceSlug' => $space->slug,
             'spaceId' => $space->id,
             'lists' => $space->placeLists()->orderByDesc('id')

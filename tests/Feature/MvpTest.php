@@ -51,6 +51,87 @@ class MvpTest extends TestCase
         $this->assertAuthenticatedAs($this->alejandra);
     }
 
+    public function test_every_private_page_has_one_matching_html_and_inertia_metadata_pair(): void
+    {
+        config(['services.geoapify.tiles_key' => null]);
+        $this->actingAs($this->angel);
+        $movie = $this->space->movies()->create(['title' => 'Alien', 'watched_on' => '2025-01-01']);
+        $series = $this->space->series()->create(['title' => 'Alien', 'watched_on' => '2025-01-01']);
+        $list = $this->space->wishLists()->create(['name' => 'Regalos']);
+        $wish = $list->wishes()->make(['title' => 'Alien', 'url' => 'https://example.test/alien', 'price_minor' => 1000, 'currency' => 'EUR']);
+        $wish->author_id = $this->angel->id;
+        $wish->status = 'pending';
+        $wish->save();
+        $spaceContext = ['space' => $this->space->only(['id', 'name'])];
+        $prefix = '/espacios/'.$this->space->id;
+        $cases = [
+            ['/', 'home', []],
+            ['/'.$this->space->slug, 'shelf', $spaceContext],
+            ['/mi/cuenta', 'account', []], ['/creditos', 'credits', []],
+            [$prefix.'/peliculas', 'movies', $spaceContext],
+            [$prefix.'/peliculas/nueva', 'movieCreate', $spaceContext],
+            [$prefix.'/peliculas/'.$movie->id, 'movie', ['entry' => $movie->only(['id', 'title'])]],
+            [$prefix.'/series', 'series', $spaceContext],
+            [$prefix.'/series/nueva', 'seriesCreate', $spaceContext],
+            [$prefix.'/series/'.$series->id, 'seriesEntry', ['entry' => $series->only(['id', 'title'])]],
+            [$prefix.'/lecturas', 'readings', $spaceContext],
+            [$prefix.'/sitios', 'places', $spaceContext],
+            [$prefix.'/deseos', 'wishes', $spaceContext],
+            [$prefix.'/deseos/nuevo', 'wishCreate', $spaceContext],
+            [$prefix.'/deseos/'.$wish->id.'/editar', 'wishEdit', ['entry' => $wish->only(['id', 'title'])]],
+        ];
+        foreach (['books' => 'book', 'manga' => 'manga', 'comics' => 'comic'] as $category => $key) {
+            $reading = $this->space->readings()->create(['category' => $category, 'title' => 'Alien', 'title_key' => 'alien']);
+            $cases[] = [$prefix.'/lecturas/nueva/'.$category, $key.'Create', $spaceContext];
+            $cases[] = [$prefix.'/lecturas/'.$reading->id, $key, ['entry' => $reading->only(['id', 'title'])]];
+        }
+
+        $titles = $descriptions = [];
+        foreach ($cases as [$url, $key, $context]) {
+            $response = $this->get($url)->assertOk();
+            $page = $response->viewData('page');
+            $meta = \App\Support\PageMetadata::make($key, $context);
+            $this->assertSame($meta, $page['props']['pageMeta'], $url);
+            $html = new \DOMDocument;
+            @$html->loadHTML($response->getContent());
+            $xpath = new \DOMXPath($html);
+            $this->assertSame(1, $xpath->query('//title')->length, $url);
+            $this->assertSame(1, $xpath->query('//meta[@name="description"]')->length, $url);
+            $this->assertSame($meta['title'], $xpath->query('//title')->item(0)->textContent, $url);
+            $this->assertSame($meta['description'], $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'), $url);
+            $this->get($url, ['Accept' => 'text/html', 'X-Inertia' => 'true', 'X-Requested-With' => 'XMLHttpRequest', 'X-Inertia-Version' => $page['version'] ?? ''])
+                ->assertOk()->assertJsonPath('props.pageMeta', $meta);
+            $titles[] = $meta['title'];
+            $descriptions[] = $meta['description'];
+        }
+        $this->assertSameSize(array_unique($titles), $titles);
+        $this->assertSameSize(array_unique($descriptions), $descriptions);
+    }
+
+    public function test_metadata_is_escaped_always_refreshed_and_does_not_expose_another_space(): void
+    {
+        $this->actingAs($this->angel);
+        $name = '<script>alert("x")</script> & "Casa"';
+        $this->space->update(['name' => $name]);
+        $initial = $this->get($this->moviesUrl)->assertOk();
+        $this->assertStringContainsString('&lt;script&gt;', $initial->getContent());
+        $this->assertStringNotContainsString('<title data-inertia><script>', $initial->getContent());
+        $version = $initial->viewData('page')['version'] ?? '';
+        $this->space->update(['name' => 'Nombre actualizado']);
+        $this->get($this->moviesUrl, [
+            'Accept' => 'text/html', 'X-Inertia' => 'true', 'X-Requested-With' => 'XMLHttpRequest',
+            'X-Inertia-Version' => $version, 'X-Inertia-Partial-Component' => 'Movies/Movies',
+            'X-Inertia-Partial-Data' => 'movies',
+        ])->assertOk()->assertJsonPath('props.pageMeta', \App\Support\PageMetadata::make('movies', ['space' => $this->space->only(['id', 'name'])]));
+
+        $other = Space::create(['name' => 'Nombre privado oculto', 'owner_id' => $this->alejandra->id]);
+        $other->members()->attach($this->alejandra);
+        $this->get('/espacios/'.$other->id.'/peliculas')->assertNotFound()
+            ->assertDontSee('Nombre privado oculto')
+            ->assertInertia(fn (Assert $page) => $page->where('pageMeta', \App\Support\PageMetadata::make('notFound')));
+        $this->assertSame('Nombre actualizado', $this->space->fresh()->name);
+    }
+
     public function test_only_an_open_shelf_prioritizes_its_orientation_specific_background(): void
     {
         $this->get('/acceso')->assertOk()->assertDontSee('fetchpriority="high"', false);

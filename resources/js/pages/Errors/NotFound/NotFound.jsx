@@ -1,7 +1,8 @@
 // Página de recuperación para direcciones que no existen en UsTwo.
 
 import { useEffect, useRef } from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import PageHead from "../../../components/PageHead/PageHead";
 import ActionLink from "../../../components/ActionLink/ActionLink";
 import "../../../../css/global.css";
 import styles from "./NotFound.module.css";
@@ -15,7 +16,7 @@ export default function NotFound() {
 
   return (
     <main className={styles.page}>
-      <Head title="Página no encontrada" />
+      <PageHead />
       <div className={styles.content}>
         <p className={styles.brand}>
           <img src="/favicon.svg" width="64" height="64" alt="" />

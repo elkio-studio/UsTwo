@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Space;
 use App\Services\Tmdb;
+use App\Support\PageMetadata;
 use Illuminate\Database\QueryException;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
@@ -36,6 +37,7 @@ abstract class CollectionController extends Controller
         }
 
         return Inertia::render('Movies/Movies', [
+            'pageMeta' => Inertia::always(PageMetadata::make(static::SERIES ? 'series' : 'movies', ['space' => $space->only(['id', 'name'])])),
             'series' => static::SERIES, 'spaceId' => $space->id,
             'spaceSlug' => $space->slug,
             'movies' => $movies->items(),
@@ -52,7 +54,11 @@ abstract class CollectionController extends Controller
 
     public function create(Request $request, Space $space)
     {
-        return Inertia::render('MovieCreate/MovieCreate', ['series' => static::SERIES, 'spaceId' => $space->id, 'candidates' => $request->session()->get(static::CANDIDATES.'.'.$space->id, [])]);
+        return Inertia::render('MovieCreate/MovieCreate', [
+            'pageMeta' => Inertia::always(PageMetadata::make(static::SERIES ? 'seriesCreate' : 'movieCreate', ['space' => $space->only(['id', 'name'])])),
+            'series' => static::SERIES, 'spaceId' => $space->id,
+            'candidates' => $request->session()->get(static::CANDIDATES.'.'.$space->id, []),
+        ]);
     }
 
     public function search(Request $request, Space $space, Tmdb $tmdb)
@@ -67,6 +73,7 @@ abstract class CollectionController extends Controller
         $movie = $this->entries($space)->findOrFail($entry);
 
         return Inertia::render('MovieDetail/MovieDetail', [
+            'pageMeta' => Inertia::always(PageMetadata::make(static::SERIES ? 'seriesEntry' : 'movie', ['entry' => $movie->only(['id', 'title'])])),
             'series' => static::SERIES, 'spaceId' => $space->id,
             'movie' => $movie->load('ratings'),
             'editableMetadata' => $movie->editableMetadata(),

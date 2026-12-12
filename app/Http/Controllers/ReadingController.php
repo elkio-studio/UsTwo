@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Reading;
 use App\Models\Space;
 use App\Services\ReadingCatalog;
+use App\Support\PageMetadata;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\QueryException;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -25,6 +26,7 @@ class ReadingController extends Controller
         $people = $this->people($space);
 
         return Inertia::render('Readings/Readings', [
+            'pageMeta' => Inertia::always(PageMetadata::make('readings', ['space' => $space->only(['id', 'name'])])),
             'spaceId' => $space->id,
             'spaceSlug' => $space->slug,
             'activeCategory' => $request->query('category'),
@@ -39,6 +41,9 @@ class ReadingController extends Controller
     public function create(Space $space, string $category): Response
     {
         return Inertia::render('Readings/Create', [
+            'pageMeta' => Inertia::always(PageMetadata::make(match ($category) {
+                'books' => 'bookCreate', 'manga' => 'mangaCreate', 'comics' => 'comicCreate',
+            }, ['space' => $space->only(['id', 'name'])])),
             'spaceId' => $space->id,
             'category' => $category,
         ]);
@@ -58,6 +63,9 @@ class ReadingController extends Controller
         ]);
 
         return Inertia::render('Readings/Detail', [
+            'pageMeta' => Inertia::always(PageMetadata::make(match ($reading->category) {
+                'manga' => 'manga', 'comics' => 'comic', default => 'book',
+            }, ['entry' => $reading->only(['id', 'title'])])),
             'reading' => $reading,
             'editableMetadata' => $reading->editableMetadata(),
             'spaceId' => $space->id,

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Support\PageMetadata;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
@@ -48,7 +49,9 @@ return Application::configure(basePath: dirname(__DIR__))
             // Una ruta inexistente puede fallar antes del middleware de Inertia.
             Inertia::version(app(HandleInertiaRequests::class)->version($request));
 
-            return Inertia::render('Errors/NotFound')->toResponse($request)->setStatusCode(404)->prepare($request);
+            return Inertia::render('Errors/NotFound', [
+                'pageMeta' => Inertia::always(PageMetadata::make('notFound')),
+            ])->toResponse($request)->setStatusCode(404)->prepare($request);
         });
         $exceptions->render(function (AuthenticationException $exception, Request $request) {
             $feedbackMutation = \App\Support\ActionResult::supports($request);

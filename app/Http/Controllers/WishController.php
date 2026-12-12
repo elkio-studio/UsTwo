@@ -6,6 +6,7 @@ use App\Models\Space;
 use App\Models\Wish;
 use App\Rules\WishUrl;
 use App\Support\WishPrice;
+use App\Support\PageMetadata;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -22,6 +23,7 @@ class WishController extends Controller
         $selected = $request->query('list');
         if ($selected !== null) abort_unless(is_string($selected) && ctype_digit($selected) && $lists->contains('id', (int) $selected), 404);
         return Inertia::render('Wishes/Wishes', [
+            'pageMeta' => Inertia::always(PageMetadata::make('wishes', ['space' => $space->only(['id', 'name'])])),
             'spaceId' => $space->id,
             'spaceSlug' => $space->slug,
             'selectedListId' => $selected !== null ? (int) $selected : $lists->first()?->id,
@@ -39,6 +41,7 @@ class WishController extends Controller
     public function create(Space $space): Response
     {
         return Inertia::render('Wishes/Create', [
+            'pageMeta' => Inertia::always(PageMetadata::make('wishCreate', ['space' => $space->only(['id', 'name'])])),
             'spaceId' => $space->id, 'spaceSlug' => $space->slug,
             'lists' => $space->wishLists()->orderBy('id')->get(['id', 'name']),
         ]);
@@ -69,6 +72,7 @@ class WishController extends Controller
         $entry = $this->wishesIn($space)->findOrFail($wish);
 
         return Inertia::render('Wishes/Edit', [
+            'pageMeta' => Inertia::always(PageMetadata::make('wishEdit', ['entry' => $entry->only(['id', 'title'])])),
             'spaceId' => $space->id,
             'lists' => $space->wishLists()->orderBy('id')->get(['id', 'name']),
             'wish' => [

@@ -1,6 +1,7 @@
 // Estructura compartida de las páginas con cabecera y navegación.
 
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import PageHead from "../../components/PageHead/PageHead";
 import { useEffect, useRef } from "react";
 import AccountMenu from "../../components/AccountMenu/AccountMenu";
 import ActionLink from "../../components/ActionLink/ActionLink";
@@ -48,7 +49,7 @@ export default function JournalLayout({
           className ? `${styles.journal} ${className}` : styles.journal
         }
       >
-        <Head title={title} />
+        <PageHead />
         <header className={styles.header}>
           <Link
             href={privatePage ? "/" : "/acceso"}

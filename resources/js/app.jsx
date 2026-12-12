@@ -56,7 +56,12 @@ router.on("navigate", ({ detail: { page, type } }) => {
 
 const feedbackPages = new Map();
 createInertiaApp({
-  title: (title) => (title && title !== "UsTwo" ? `${title} · UsTwo` : "UsTwo"),
+  title: (title) =>
+    title && title !== "UsTwo"
+      ? title.endsWith(" · UsTwo")
+        ? title
+        : `${title} · UsTwo`
+      : "UsTwo",
   resolve: async (name) => {
     const module = await resolvePageComponent(name, pages);
     if (name === "Login/Login") return module;

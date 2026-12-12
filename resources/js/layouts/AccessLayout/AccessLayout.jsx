@@ -1,12 +1,12 @@
 // Estructura visual del recibidor de acceso y registro.
 
-import { Head } from "@inertiajs/react";
+import PageHead from "../../components/PageHead/PageHead";
 import styles from "./AccessLayout.module.css";
 
 export default function AccessLayout({ registering, children }) {
   return (
     <main className={styles.receivingRoom} data-registering={registering}>
-      <Head title={registering ? "Crear cuenta" : "Iniciar sesión"} />
+      <PageHead registering={registering} />
       <div className={styles.welcome}>
         <span className={styles.moon} aria-hidden="true" />
         <p className={styles.wordmark}>UsTwo</p>
