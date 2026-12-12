@@ -2,16 +2,96 @@
 
 ## Foco actual
 
-Investigación047 aprobada por Ángel el 10/12/2026, cierre y tiempos en
-`docs/specs/ep-08-investigacion-viabilidad-alpha/047-investigacion-apk-android/spec.md`.
-Rama activa `docs/investigacion-apk-android`, base `3ec4d88b`.
-TWA seleccionada para conservar diseño responsive; APK desde GitHub, online
-sin funciones nativas nuevas. DT-010 registra la decisión. No hay APK compilada,
-SDK instalado ni firma; impedimentos y diferidos en la spec. Spec completed y
-auditoría final test_reviewer PASS. Ángel autoriza el commit de cierre, publicar
-la rama, integrarla en dev y publicar su documentación en documentation.
-Consultar las referencias Git para conocer el resultado; este permiso no se
-extiende a implementar, desplegar o borrar ramas. Sin implementación.
+Spec052 aprobada: menú ordenado Mi cuenta, Invitaciones con aviso, Contacto y
+ayuda a elkiostudio@gmail.com y salida roja separada al final. Diseño revisado;
+Ángel concreta fila sin estado cuando0, solo número cuandoN y pop-up de
+invitaciones, sustituyendo propuesta desplegable. Spec revisada PASS y aprobada
+por Ángel. Plan aprobado e implementación solicitada y realizada en AccountMenu
+e InvitationList; build correcto y PHP18/639. T-04 y cierre pendientes de revisión
+de comprobación humana de render/teclado/modal, sin navegador del agente.
+Revisión final sin bloqueos de código; cierre BLOCKED por evidencias humanas.
+No incluye contacto en acceso. Whitespace final de robots normalizado en el
+commit051 autorizado; diffcheck acotado052 correcto.
+
+Spec051 completada con revisión final PASS, pruebas12/369 y HTTP local200.
+Commit local creado por autorización específica. Render conserva el
+archivo antiguo hasta despliegue. Duración total pendiente de recuperar inicio
+anterior al artefacto: spec documenta solo el tramo recuperable, no un total.
+Sin navegador ni consulta CI. Limitación Render Free dormido documentada.
+
+Ángel autoriza cinco commits temáticos locales de la auditoría. Imágenes,
+404 y metadatos separados por contenido en archivos compartidos; robots y
+menú completan el lote. No se publica ni integra ni consulta CI. Se mantienen
+los pendientes funcionales y de verificación humana registrados en cada spec;
+crear commits no equivale a certificar LCP ni cerrar048/049/050/052.
+
+Último ajuste aprobado de050: Ángel pide quitar códigos y usar títulos cortos
+como «Series · UsTwo», permitiendo repeticiones entre estanterías. Implementado
+en PageMetadata: sin referencias en títulos/descripciones ni lógica base36;
+límites60/155 y Unicode mantenidos. La unicidad estricta queda revocada.
+Suite local165pruebas/4.502aserciones,0fallos,2omitidas existentes de PostgreSQL.
+Revisión final acotada PASS, sin navegador; cierre general sigue pendiente de
+comprobación humana de DOM.
+
+Ángel aprueba tabla de24 títulos/descripciones y solicita aplicarla. Spec050
+en el mismo grupo de auditoría: tabla e integración aprobadas expresamente.
+Plan050/tareas aprobados por Ángel; las referencias aprobadas inicialmente
+fueron retiradas después por su indicación. Implementación realizada sin
+navegador. Resolvedor PHP único, pageMeta always y
+variante registro, Blade y PageHead conectados; h1/estilos/rutas/datos intactos.
+Suite inicial165pruebas/5.005aserciones; el ajuste posterior tiene los resultados
+vigentes indicados arriba. Dos omisiones existentes por PostgreSQL aislado;
+build/diff check correctos. Revisión estática UI PASS.
+CA-04 pendiente de confirmar DOM tras navegación/historial/registro por Ángel;
+specapproved/tasksin_progress. Test_reviewer BLOCKED solo para cierre por esa
+validación humana, sin bloqueos de código detectados. No declarar cierre.
+Mantener048 detenido y049 pendiente de validación humana. No abrir/controlar
+navegador para verificar ni consultar CI.
+
+Ángel indica dejar048 como está y cambiar de tarea a404 propia. No continuar
+mediciones ni pedir más login para048; conservar cambios sin declararlos
+terminados. Se cancela el takeover pendiente del navegador para esas pruebas.
+Spec049 y plan/tareas aprobados expresamente por Ángel; implementación solicitada
+y realizada. Página propia NotFound y handler404, GET/HEAD404 real, JSON/Inertia
+preservados. EntryPointsTest7pruebas/58aserciones y build correctos; revisión
+final registrada BLOCKED solo para cierre por comprobación visual humana
+pendiente; sin bloqueos de código detectados. Regresión EntryPoints/SharedSpaces/
+Mvp:32 pruebas/954 aserciones correctas. Revisión estática diseño PASS, sin
+reemplazar validación visual humana. Specapproved/tasksin_progress.
+No descartar ni publicar trabajo048.
+
+**Preferencia vigente de Ángel:** no abrir ni controlar el navegador para
+verificar; las comprobaciones visuales las hace él. No pedir más login para
+pruebas visuales. Se permiten terminal/pruebas automatizadas y revisión estática
+con sus límites documentados. No presentar esa revisión como validación visual.
+
+Auditoría web en curso en `feat/auditoria-web-doce-puntos`, base `7c28c92b`,
+rama creada y registrada por autorización de Ángel. Favicon/OG integrados en
+dev y su rama eliminada tras confirmación de CI por Ángel. No consultar CI.
+
+Foco: spec048 de imágenes/LCP, spec y plan aprobados; implementación solicitada
+expresamente por Ángel, tareas in_progress. Artefactos en
+`docs/specs/ep-07-acabado-presentacion-mvp/048-optimizacion-imagenes-lcp/`.
+Ya hay variantes locales, respaldos, selección de portadas TMDB/Open Library y
+preload del fondo LCP por orientación solo en estantería activa. No hay proxy,
+conversión de portadas en servidor ni cambios de metadatos guardados. Comic Vine
+conserva original cuando el consumidor no recibe una variante concreta.
+50 pruebas Node tras corrección de URLs y 52 PHPUnit/1742 aserciones correctas.
+Build correcto; verificación final todavía pendiente.
+Ángel devolvió control tras login; se identificó LCP como fondo vertical de
+la escena en build de producción local. Tras una pausa larga la sesión caducó;
+no eludir autenticación ni usar Brave/copiar cookies. Pruebas aisladas sin datos
+de usuario disponibles temporalmente en localhost8001 bajo public/build ignorado.
+IAB solo ofrece viewport; no DPR/red/CPU/caché. El perfil aprobado390×844/DPR3/
+4G/CPU×4 no está reproducido: no certificar LCP<2,5s ni cerrar CA-01/CA-07.
+Registrar impedimentos y validación pendiente, sin presentar DPR1 sin throttling
+como el benchmark acordado. Candidatos/sonda/router solo en TEMP y build ignorado.
+Render sirve main antiguo según Ángel; no usar sus medidas como validación
+de dev actual. Comparar builds de producción, no Vite de desarrollo.
+
+047 cerrada, integrada en dev `214d9378` y publicada en documentation
+`63c94af9`; su rama fue borrada tras confirmación de CI por Ángel. DecisiónTWA
+conservada en DT-010; no se ha implementado APK.
 
 La tarea documental anterior quedó integrada/publicada en dev `3ec4d88b` y
 proceso sincronizado en documentation `fe8fc2c5`. Ángel confirmó CI verde y

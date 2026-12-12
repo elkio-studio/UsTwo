@@ -42,6 +42,8 @@
   background: transparent;
   color: inherit;
   text-decoration: none;
+  gap: var(--space-small);
+  text-align: start;
 }
 
 .accountActions :is(a, button):hover {
@@ -52,11 +54,31 @@
   display: grid;
   gap: 0.35rem;
 }
-.invitations {
-  margin-top: var(--space-small);
-  padding: var(--space-medium) 0.5rem 0.5rem;
+.separator {
+  width: 100%;
+  margin: var(--space-small) 0;
+  border: 0;
   border-top: var(--border-width) solid var(--color-warm-border);
+}
+.accountActions .signOut {
+  color: var(--palette-warm-error);
+}
+.accountActions .signOut:hover {
+  background: var(--palette-space-panel-surface);
+}
+.invitationDialog {
+  --color-surface: var(--palette-space-panel-surface);
+  --color-text: var(--color-warm-linen);
+  --color-focus: var(--palette-shelf-focus);
+  --color-control-border: var(--color-warm-border);
+  --color-error: var(--palette-warm-error);
+  --color-action-success-text: var(--palette-cinema-link);
   overflow-wrap: anywhere;
+}
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-medium);
 }
 .badge {
   min-width: 1.4rem;
