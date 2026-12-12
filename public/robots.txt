@@ -1,2 +1,18 @@
 User-agent: *
-Disallow:
+Disallow: /
+Allow: /acceso$
+Allow: /acceso?
+Allow: /build/
+Allow: /favicon.svg$
+Allow: /favicon.ico$
+Allow: /apple-touch-icon.png$
+Allow: /og-image.jpg$
+Allow: /tmdb.svg$
+Allow: /robots.txt$
+Allow: /sitemap.xml$
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+Sitemap: https://ustwo-46og.onrender.com/sitemap.xml
