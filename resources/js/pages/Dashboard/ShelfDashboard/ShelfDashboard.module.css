@@ -1,3 +1,15 @@
+.workspace {
+  min-height: 100svh;
+}
+
+.stage {
+  min-width: 0;
+}
+
+.panelToggle {
+  display: none;
+}
+
 .index {
   --color-brand: var(--color-warm-linen);
   --color-action-text: var(--color-warm-ink);
@@ -11,4 +23,117 @@
 
 .index input {
   color-scheme: dark;
+}
+
+.dashboard.index {
+  position: relative;
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+.dashboard > h1 {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sceneArea {
+  position: absolute;
+  inset: 0;
+  padding-bottom: 3.5rem;
+  isolation: isolate;
+}
+
+.sceneArea > nav {
+  bottom: 3.5rem;
+}
+
+.tagline {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  pointer-events: none;
+}
+
+.empty {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 64rem) and (orientation: landscape) {
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .workspace[data-panel-open="true"] {
+    grid-template-columns: 15% minmax(0, 1fr);
+  }
+  .panelToggle {
+    position: fixed;
+    z-index: 3;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    isolation: isolate;
+    display: grid;
+    place-items: center start;
+    width: 2.75rem;
+    height: 4rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-warm-linen);
+    cursor: pointer;
+  }
+  .panelToggle::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: 1.25rem;
+    border: 1px solid var(--color-warm-border);
+    border-left: 0;
+    border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+    background: var(--palette-warm-wall);
+    pointer-events: none;
+  }
+  .panelToggle:focus-visible {
+    outline: 2px solid var(--palette-shelf-focus);
+    outline-offset: -2px;
+  }
+  .workspace[data-panel-open="true"] > .panelToggle {
+    left: 15%;
+  }
+  .panelToggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+}
+
+@media (max-width: 42rem) {
+  .tagline {
+    display: none;
+  }
+  .sceneArea {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+    padding-bottom: 3.5rem;
+  }
+
+  .sceneArea > nav {
+    bottom: auto;
+  }
+
 }

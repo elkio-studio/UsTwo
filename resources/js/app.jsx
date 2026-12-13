@@ -5,6 +5,7 @@ import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
 import { createElement } from "react";
 import ActionFeedback from "./components/ActionFeedback/ActionFeedback";
 import { NoticeStackProvider } from "./components/NoticeStack/NoticeStack";
+import { shelfPreference } from "./utils/shelfPreference";
 
 const pages = {
   "Account/Account": () =>
@@ -33,6 +34,7 @@ const pages = {
 };
 
 router.on("navigate", ({ detail: { page, type } }) => {
+  shelfPreference.account(page.props.sessionUserId ?? null);
   const shareUrl = document.querySelector('meta[property="og:url"]');
   if (shareUrl) {
     const url = new URL(shareUrl.content);

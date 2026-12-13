@@ -26,6 +26,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/', [SpaceController::class, 'index'])->name('dashboard');
     Route::post('/salir', [SessionController::class, 'destroy']);
+    Route::put('/mi/estanteria-activa', [SpaceController::class, 'remember'])->middleware('throttle:60,1');
+    Route::put('/mi/estanterias/orden', [SpaceController::class, 'reorder'])->middleware('throttle:60,1');
     Route::get('/mi/cuenta', [AccountController::class, 'show'])->name('account.show');
     Route::patch('/mi/cuenta', [AccountController::class, 'update'])->middleware('throttle:10,1');
     Route::get('/creditos', fn () => Inertia::render('Credits/Credits', [

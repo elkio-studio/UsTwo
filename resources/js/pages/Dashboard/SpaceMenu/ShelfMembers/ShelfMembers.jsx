@@ -2,7 +2,7 @@
 
 import { useActionFeedback } from "../../../../components/ActionFeedback/ActionFeedback";
 
-export default function ShelfMembers({ spaceUrl, space, members, outgoing }) {
+export default function ShelfMembers({ spaceUrl, space, members, outgoing, onActionSuccess, disabled = false }) {
   const feedback = useActionFeedback();
 
   return (
@@ -15,6 +15,7 @@ export default function ShelfMembers({ spaceUrl, space, members, outgoing }) {
               <span>@{username}</span>
               <button
                 type="button"
+                disabled={disabled}
                 onClick={(event) =>
                   feedback.confirm(
                     {
@@ -28,7 +29,7 @@ export default function ShelfMembers({ spaceUrl, space, members, outgoing }) {
                         "delete",
                         `${spaceUrl}/miembros/${id}`,
                         {},
-                        { preserveScroll: true },
+                        { preserveScroll: true, onSuccess: onActionSuccess },
                       ),
                   )
                 }
@@ -50,6 +51,7 @@ export default function ShelfMembers({ spaceUrl, space, members, outgoing }) {
                 <span>@{username}</span>
                 <button
                   type="button"
+                  disabled={disabled}
                   onClick={() =>
                     feedback.confirm(
                       {
@@ -63,7 +65,7 @@ export default function ShelfMembers({ spaceUrl, space, members, outgoing }) {
                           "delete",
                           `${spaceUrl}/invitaciones/${id}`,
                           {},
-                          { preserveScroll: true },
+                          { preserveScroll: true, onSuccess: onActionSuccess },
                         ),
                     )
                   }

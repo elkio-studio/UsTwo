@@ -44,7 +44,7 @@ class MvpTest extends TestCase
         $this->post('/acceso', ['email' => $this->angel->email, 'password' => 'incorrect'])->assertSessionHasErrors('email');
         $this->post('/acceso', ['email' => $this->angel->email, 'password' => 'example-password'])->assertRedirect();
         $this->assertAuthenticatedAs($this->angel);
-        $this->get('/')->assertInertia(fn (Assert $page) => $page->component('Dashboard/Dashboard'));
+        $this->get('/')->assertRedirect('/'.$this->space->slug);
         $this->post('/salir')->assertRedirect('/acceso');
         $this->get($this->moviesUrl)->assertRedirect('/acceso');
         $this->post('/acceso', ['email' => $this->alejandra->email, 'password' => 'another-example-password'])->assertRedirect();
@@ -65,7 +65,6 @@ class MvpTest extends TestCase
         $spaceContext = ['space' => $this->space->only(['id', 'name'])];
         $prefix = '/espacios/'.$this->space->id;
         $cases = [
-            ['/', 'home', []],
             ['/'.$this->space->slug, 'shelf', $spaceContext],
             ['/mi/cuenta', 'account', []], ['/creditos', 'credits', []],
             [$prefix.'/peliculas', 'movies', $spaceContext],
@@ -135,7 +134,7 @@ class MvpTest extends TestCase
     public function test_only_an_open_shelf_prioritizes_its_orientation_specific_background(): void
     {
         $this->get('/acceso')->assertOk()->assertDontSee('fetchpriority="high"', false);
-        $this->actingAs($this->angel)->get('/')->assertOk()->assertDontSee('fetchpriority="high"', false);
+        $this->actingAs($this->angel)->get('/')->assertRedirect('/'.$this->space->slug);
         $this->get('/'.$this->space->slug)
             ->assertOk()
             ->assertSee('media="(orientation: portrait)" fetchpriority="high"', false)

@@ -1,0 +1,8 @@
+.horizontal {
+  --horizontal-slot-x: 13.1%;
+  --horizontal-slot-y: 32.1%;
+  --horizontal-slots-width: 79.2%;
+  --horizontal-slots-height: 51.3%;
+  --horizontal-slot-gap-x: 1.8%;
+  --horizontal-slot-gap-y: 5.25%;
+}

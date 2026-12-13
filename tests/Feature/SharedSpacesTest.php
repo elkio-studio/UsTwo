@@ -111,7 +111,7 @@ class SharedSpacesTest extends TestCase
         $this->patch('/espacios/'.$space->id, ['name' => str_repeat('b', 51)])->assertSessionHasErrors('name');
         $this->assertSame(str_repeat('b', 50), $space->fresh()->name);
         $space->update(['name' => str_repeat('l', 80)]);
-        $this->get('/')->assertOk();
+        $this->get('/'.$space->fresh()->slug)->assertOk();
         $this->assertSame(80, strlen($space->fresh()->name));
     }
 
@@ -253,13 +253,14 @@ class SharedSpacesTest extends TestCase
         $secondUrl = '/espacios/'.$second->id;
         $privateUrl = '/espacios/'.$private->id;
         $this->post('/acceso', ['email' => $owner->email, 'password' => 'local-test-fixture'])->assertRedirect('/');
-        $this->get('/')->assertInertia(fn (Assert $page) => $page
-            ->where('activeSpace', null)->has('spaces', 2)
+        $this->get('/')->assertRedirect('/'.$first->slug);
+        $this->get('/'.$first->slug)->assertInertia(fn (Assert $page) => $page
+            ->where('activeSpace.id', $first->id)->has('spaces', 2)
             ->where('spaces.0.id', $first->id)->where('spaces.1.id', $second->id));
         $this->put($secondUrl.'/activo')->assertRedirect('/piso');
         $this->get('/piso')->assertInertia(fn (Assert $page) => $page
             ->where('activeSpace.id', $second->id)->has('spaces', 2));
-        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('activeSpace', null)->has('spaces', 2));
+        $this->get('/')->assertRedirect('/'.$first->slug);
         $this->get('/privado')->assertNotFound();
         $this->assertSame('casa-2', $this->space($other, 'Cása')->slug);
         $this->assertSame('acceso-2', $this->space($other, 'Acceso')->slug);

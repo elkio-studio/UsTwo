@@ -1,143 +1,157 @@
-.menu {
-  position: relative;
-}
-
-.menu > summary {
-  display: grid;
-  place-content: center;
-  min-height: var(--control-min-height);
-  padding: 0.45rem 0.75rem;
-  list-style: none;
-  cursor: var(--cursor-interactive);
-  border: 0;
-}
-
-.panel {
+.tab {
   position: absolute;
   z-index: 2;
-  width: min(20rem, 100vw - 2rem);
-  max-height: min(28rem, 65svh);
-  overflow: auto;
-  padding: var(--space-medium);
-  border: var(--border-width) solid var(--color-control-border);
+  top: 87%;
+  right: 7.5%;
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.6rem;
+  color: var(--color-warm-linen);
+  background: var(--palette-space-panel-surface);
+  border: 1px solid var(--color-warm-border);
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+}
+
+.tab:hover {
+  color: var(--palette-shelf-focus);
+}
+
+.hint {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.3rem);
+  width: max-content;
+  max-width: 12rem;
+  padding: 0.3rem 0.5rem;
   border-radius: var(--radius-control);
+  background: var(--palette-space-panel-surface);
+  color: var(--color-warm-linen);
+  font-size: var(--font-size-compact);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tab:is(:hover, :focus-visible) .hint {
+  opacity: 1;
+}
+
+.dialog {
+  --color-surface: var(--palette-space-panel-surface);
+  --color-text: var(--color-warm-linen);
+  --color-link: var(--palette-cinema-link);
+  --color-focus: var(--palette-shelf-focus);
+  --color-control-border: var(--color-warm-border);
+  --color-error: var(--palette-warm-error);
+  width: min(32rem, calc(100% - 2rem));
   overflow-wrap: anywhere;
 }
 
-.panel {
-  --color-control-border: var(--journal-panel-border);
-  --color-surface: var(--palette-space-panel-surface);
-  --color-focus: var(--journal-panel-focus);
-  --color-error: var(--palette-warm-error);
-  inset: calc(100% + 0.4rem) 0 auto auto;
-  width: min(23rem, 100vw - 2rem);
-  max-height: calc(100svh - 8rem);
-  background: var(--journal-panel-background);
-  color: var(--journal-panel-text);
-}
-
-.panel label {
+.dialog label {
   display: grid;
   gap: 0.25rem;
 }
 
-.panel form {
-  margin-bottom: var(--space-medium);
+.dialog > h2 {
+  padding-right: 3rem;
 }
 
-.panel details {
-  margin-top: var(--space-medium);
+.dialog .closeButton {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: var(--control-min-height);
+  min-height: var(--control-min-height);
+  padding: 0.5rem;
 }
 
-.panel details > summary {
-  padding: 0.55rem 0.75rem;
-  background: transparent;
-  color: inherit;
-  cursor: var(--cursor-interactive);
-  font-weight: var(--font-weight-semibold);
-}
-
-.panel:has(details[open]) {
-  width: min(32rem, 100vw - 2rem);
-}
-
-.management {
+.dialog form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+  gap: var(--space-small);
+  margin-bottom: 1rem;
 }
 
-.management form {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0.7rem 0;
-}
-
-.management form [data-field] {
-  margin-top: 0;
-  width: 100%;
-}
-
-.panel h3 {
-  margin-block: 0.5rem;
-  font-family: var(--font-display);
-}
-
-.panel ul {
+.dialog ul {
   list-style: none;
   padding: 0;
 }
 
-.panel li {
+.dialog li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-small);
-  padding-block: 0.4rem;
-  border-top: 1px solid var(--color-control-border);
+  gap: 0.5rem;
 }
 
-.management form > button {
-  margin-top: auto;
-}
-
-.panel button.danger {
-  margin-top: 0.75rem;
-}
-
-@media (max-width: 42rem) {
-  .menu {
-    position: static;
-  }
-
-  .panel {
-    inset-inline: auto 0;
-  }
-}
-.selectorLabel {
-  margin: 0 0 var(--space-small);
-  font-weight: var(--font-weight-semibold);
-}
-
-.leave {
-  margin-top: var(--space-medium);
-  padding-top: var(--space-medium);
-  border-top: var(--border-width) solid var(--color-control-border);
-}
-
-.selector nav ul {
-  margin: 0;
-}
-.panel .selector li {
-  display: block;
-  padding: 0;
+.dialog li button {
+  min-height: var(--control-min-height);
+  color: var(--palette-warm-error);
+  background: transparent;
   border: 0;
 }
 
-.panel details > summary:hover {
-  background: color-mix(in srgb, currentColor 8%, transparent);
+.management {
+  display: grid;
+  gap: 1rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.management form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.3rem 0.75rem;
+  margin-bottom: 0;
+}
+
+.management form > [data-field] {
+  display: contents;
+}
+
+.management form label,
+.management form [role="alert"] {
+  grid-column: 1 / -1;
+}
+
+.management form input {
+  grid-column: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.management form > button {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: stretch;
+}
+
+.dangerZone {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-warm-border);
+}
+
+@media (max-width: 32rem) {
+  .management form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .management form > button {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: end;
+  }
+}
+
+@media (orientation: portrait) {
+  .tab {
+    top: 84.5%;
+    right: 17.5%;
+  }
+
 }

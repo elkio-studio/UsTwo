@@ -6,6 +6,7 @@ use App\Models\Space;
 use App\Models\SpaceInvitation;
 use App\Models\User;
 use App\Support\PageMetadata;
+use App\Support\ShelfPreferences;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -17,7 +18,45 @@ class SpaceController extends Controller
 {
     public function index(Request $request)
     {
+        $spaces = ShelfPreferences::ordered($request->user());
+        $last = $request->user()->last_space_id;
+        $active = $last ? (clone $spaces)->where('spaces.id', $last)->first() : null;
+        $active ??= $spaces->first();
+        if ($active) return to_route('spaces.show', $active->slug);
         return $this->dashboard($request);
+    }
+
+    public function remember(Request $request)
+    {
+        $data = $request->validate(['space_id' => 'required|integer']);
+        DB::transaction(function () use ($request, $data) {
+            ShelfPreferences::lockUsers([$request->user()->id]);
+            $space = $request->user()->spaces()->where('spaces.id', $data['space_id'])->firstOrFail();
+            $request->user()->forceFill(['last_space_id' => $space->id])->save();
+        }, 3);
+        return response()->noContent();
+    }
+
+    public function reorder(Request $request)
+    {
+        $data = $request->validate([
+            'ids' => 'required|array|list|min:1', 'ids.*' => 'required|integer|distinct',
+            'expected_ids' => 'required|array|list|min:1', 'expected_ids.*' => 'required|integer|distinct',
+        ]);
+        DB::transaction(function () use ($request, $data) {
+            ShelfPreferences::lockUsers([$request->user()->id]);
+            $current = ShelfPreferences::ordered($request->user())->pluck('spaces.id')->map(fn ($id) => (int) $id)->all();
+            $ids = array_map('intval', $data['ids']);
+            $expected = array_map('intval', $data['expected_ids']);
+            $set = $ids; $memberships = $current;
+            sort($set); sort($memberships);
+            abort_unless($set === $memberships, 422, 'El orden contiene estanterías no disponibles.');
+            abort_unless($current === $expected, 409, 'El orden ha cambiado. Recarga antes de volver a mover.');
+            foreach ($ids as $position => $id) {
+                DB::table('space_user')->where('user_id', $request->user()->id)->where('space_id', $id)->update(['position' => $position]);
+            }
+        }, 3);
+        return response()->noContent();
     }
 
     public function show(Request $request, string $shelf)
@@ -30,12 +69,13 @@ class SpaceController extends Controller
 
     private function dashboard(Request $request, ?Space $active = null)
     {
-        $spaces = $request->user()->spaces()->orderBy('spaces.id')->get(['spaces.id', 'name', 'slug']);
+        $visual = ['id', 'name', 'slug', 'movie_slot', 'series_slot', 'places_slot', 'reading_slot', 'wish_slot'];
+        $spaces = ShelfPreferences::ordered($request->user())->get(array_map(fn ($column) => 'spaces.'.$column, $visual));
         $isOwner = $active && $active->owner_id === $request->user()->id;
 
         return Inertia::render('Dashboard/Dashboard', [
             'pageMeta' => Inertia::always(PageMetadata::make($active ? 'shelf' : 'home', ['space' => $active?->only(['id', 'name'])])),
-            'spaces' => $spaces->map->only(['id', 'name', 'slug']),
+            'spaces' => $spaces->map->only($visual),
             'activeSpace' => $active?->only(['id', 'name', 'slug', 'movie_slot', 'series_slot', 'places_slot', 'reading_slot', 'wish_slot']),
             'isOwner' => (bool) $isOwner,
             'editing' => $isOwner && $request->boolean('editar'),
@@ -50,8 +90,9 @@ class SpaceController extends Controller
     {
         $data = $request->validate(['name' => 'required|string|max:50']);
         $space = retry(3, fn () => DB::transaction(function () use ($request, $data) {
+            ShelfPreferences::lockUsers([$request->user()->id]);
             $space = Space::create($data + ['owner_id' => $request->user()->id]);
-            $space->members()->attach($request->user()->id);
+            ShelfPreferences::append($request->user()->id, $space->id);
 
             return $space;
         }, 3), 0, fn ($error) => $error instanceof UniqueConstraintViolationException);
@@ -71,7 +112,16 @@ class SpaceController extends Controller
     {
         abort_unless($space->owner_id === $request->user()->id, 403);
         $request->validate(['confirmed' => 'accepted']);
-        $space->delete();
+        DB::transaction(function () use ($request, $space) {
+            $expected = $space->members()->pluck('users.id')->map(fn ($id) => (int) $id)->all();
+            ShelfPreferences::lockUsers($expected);
+            $locked = Space::whereKey($space->id)->lockForUpdate()->firstOrFail();
+            abort_unless($locked->owner_id === $request->user()->id, 403);
+            $current = $locked->members()->pluck('users.id')->map(fn ($id) => (int) $id)->all();
+            sort($expected); sort($current);
+            abort_unless($current === $expected, 409, 'Los miembros han cambiado. Revisa la estantería antes de borrarla.');
+            $locked->delete();
+        }, 3);
         $this->flashShelfAction($space, 'deleted');
 
         return to_route('dashboard');
@@ -192,7 +242,11 @@ class SpaceController extends Controller
         abort_unless($space->owner_id === $request->user()->id, 403);
         abort_if($member === (string) $space->owner_id, 403);
         $username = $space->members()->whereKey($member)->value('username');
-        $removed = $space->members()->wherePivot('user_id', '!=', $space->owner_id)->detach($member);
+        $removed = DB::transaction(function () use ($request, $space, $member) {
+            ShelfPreferences::lockUsers([$request->user()->id, (int) $member]);
+            abort_unless($space->fresh()?->owner_id === $request->user()->id, 403);
+            return $space->members()->wherePivot('user_id', '!=', $space->owner_id)->detach($member);
+        }, 3);
         $this->flashShelfAction($space, 'member_removed', [
             'memberId' => (int) $member,
             'username' => $username,
@@ -205,7 +259,11 @@ class SpaceController extends Controller
     public function leave(Request $request, Space $space)
     {
         abort_if($space->owner_id === $request->user()->id, 403);
-        $space->members()->detach($request->user()->id);
+        DB::transaction(function () use ($request, $space) {
+            ShelfPreferences::lockUsers([$request->user()->id]);
+            abort_if($space->fresh()?->owner_id === $request->user()->id, 403);
+            $space->members()->detach($request->user()->id);
+        }, 3);
         $this->flashShelfAction($space, 'left');
 
         if ($request->session()->get('active_space') === $space->id) {
@@ -265,6 +323,7 @@ class SpaceController extends Controller
         }
 
         $handled = DB::transaction(function () use ($pending, $data) {
+            ShelfPreferences::lockUsers([$pending->user_id]);
             $space = Space::whereKey($pending->space_id)->lockForUpdate()->first();
             if (! $space) {
                 return false;
@@ -273,7 +332,7 @@ class SpaceController extends Controller
             $invitation = $space->invitations()->whereKey($pending->id);
             $changed = (clone $invitation)->where('status', 'pending')->update(['status' => $data['response']]);
             if ($changed && $data['response'] === 'accepted') {
-                DB::table('space_user')->insertOrIgnore(['space_id' => $space->id, 'user_id' => $pending->user_id]);
+                ShelfPreferences::append($pending->user_id, $space->id);
             }
 
             return $changed || $invitation->where('status', $data['response'])->exists();
