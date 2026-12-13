@@ -2,6 +2,20 @@
 
 ## Foco actual
 
+Spec053 completada con validación humana y revisión final PASS. Ángel autoriza
+sus dos commits, publicación de `feat/selector-estanterias-ajustes`, integración
+en dev y sincronización documental. Pendiente externo: Ángel comprueba el CI de
+dev y comunica el resultado; el agente no lo consulta. La rama de trabajo se
+conserva hasta autorización de borrado. No se ha desplegado main.
+Local Laravel8000 con SQLite y Vite5173 siguen activos, sin cambiar .env.
+
+Auditoría048–052 publicada e integrada en origin/dev d5dcb824; documentos en
+origin/documentation0dd98610, branding conservado. Ángel confirmó CI verde,
+sin consulta del agente; rama auditoría borrada local/remota por autorización
+y registro anterior retirado. Pendientes humanos de specs se conservan; CI
+verde no reemplaza sus verificaciones. Los siguientes párrafos de auditoría describen
+el contexto histórico y no autorizan nuevas acciones Git.
+
 Spec052 aprobada: menú ordenado Mi cuenta, Invitaciones con aviso, Contacto y
 ayuda a elkiostudio@gmail.com y salida roja separada al final. Diseño revisado;
 Ángel concreta fila sin estado cuando0, solo número cuandoN y pop-up de

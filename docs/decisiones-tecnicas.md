@@ -197,6 +197,22 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   publicar ni garantizar acceso offline. Play es una evolución futura.
 - Evidencias y alternativas: [spec047](specs/ep-08-investigacion-viabilidad-alpha/047-investigacion-apk-android/spec.md).
 
+### DT-011 — Preferencias personales y navegación de estanterías
+
+- Fecha de aprobación: 2026-12-12; implementación iniciada/reanudada el13/12.
+- Estado: spec053 completada el13/12/2026, con validación humana de los
+  recorridos por Ángel y revisión final PASS, sin navegador del agente.
+- Decisión: última estantería en users.last_space_id y posición personal en
+  space_user.position; permisos se validan en servidor. Previews visuales
+  estáticas, sin montar la funcionalidad de Shelf. Cambio solicitado tras
+ 0ms desde último clic por ajuste posterior de Ángel; cancelación de destinos
+ anteriores y preferencia confirmada después de abrir.
+- Concurrencia: orden y membresías comparten bloqueo/transacción por usuario;
+  confirmaciones de preferencia serializadas por cuenta entre remontes.
+- Límites: no cambia permisos ni implementa personalización o secciones046.
+  Sin dependencias nuevas, capturas guardadas ni despliegue. Contratos y
+  evidencias en [spec053](specs/ep-07-acabado-presentacion-mvp/053-selector-estanterias-ajustes/spec.md).
+
 Cuando se apruebe una decisión relevante, se añadirá aquí de forma concisa con:
 
 - identificador y título;
