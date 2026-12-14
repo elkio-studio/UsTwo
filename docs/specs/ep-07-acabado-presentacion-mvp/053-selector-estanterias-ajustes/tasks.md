@@ -226,3 +226,24 @@ Hora, tramos, exclusiones y valor para Projects centralizados en spec.md.
 Al registrar el cierre documental todavía no se habían creado commits ni
 publicado o integrado la rama. Ángel autoriza posteriormente esas operaciones
 y la sincronización de documentation, con dos commits separados.
+
+## Corrección posterior: selector móvil recortado
+
+El14/12/2026 Ángel aporta captura del despliegue con el panel del selector
+recortado por la izquierda. Regresión del contrato responsive CA06/CA09/CA15:
+el ancho se limitaba al viewport pero right0 lo anclaba al botón central.
+Rama autorizada `fix/selector-estanterias-movil`. Corrección mínima: details sin
+posicionamiento relativo, panel absoluto referido al header existente, top
+explícito debajo de sus filas y ancho min(22rem,100%) de esa cabecera.
+No modifica interacción, permisos, selector desktop ni modelos. Revisión previa
+y posterior de diseño sin bloqueos de código. Build793 correcto y diff check0;
+auditoría test_reviewer sin bloqueos de código, cierre de esta corrección
+pendiente exclusivamente de confirmación visual humana.
+Validación de la corrección en móvil pendiente de nueva captura de Ángel.
+El cierre y tiempo originales de053 se conservan; este apartado registra la
+regresión posterior sin presentarla como verificada en el cierre anterior.
+
+Ángel pide después indicador + cerrado y − abierto en «Añadir estantería».
+Implementado en AddShelf con spans decorativos aria-hidden y CSS details[open],
+sin estado JavaScript adicional; conserva texto accesible, teclado y apertura
+por errores. Build793 y diff check correctos. Pendiente confirmación visual.

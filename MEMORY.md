@@ -2,12 +2,15 @@
 
 ## Foco actual
 
-Spec053 completada con validación humana y revisión final PASS. Ángel autoriza
-sus dos commits, publicación de `feat/selector-estanterias-ajustes`, integración
-en dev y sincronización documental. Pendiente externo: Ángel comprueba el CI de
-dev y comunica el resultado; el agente no lo consulta. La rama de trabajo se
-conserva hasta autorización de borrado. No se ha desplegado main.
-Local Laravel8000 con SQLite y Vite5173 siguen activos, sin cambiar .env.
+Regresión móvil del selector de estanterías tras053: rama autorizada y registrada
+`fix/selector-estanterias-movil`, base dev4ca98bdf. Panel anclado a cabecera en vez
+del botón, ancho limitado al header y top explícito para cabecera con varias filas.
+Corrección CSS acotada al contrato responsive aprobado; captura humana pendiente.
+Sin navegador del agente, consulta CI, cambios de datos ni .env.
+
+Ángel confirmó CI verde de053, autorizó y se borró su rama local/remota.
+Después autorizó pasar dev a main: ambos publicados en4ca98bdf; confirma CI y
+despliegue correctos. No volver a consultar CI ni tratarlo como pendiente.
 
 Auditoría048–052 publicada e integrada en origin/dev d5dcb824; documentos en
 origin/documentation0dd98610, branding conservado. Ángel confirmó CI verde,

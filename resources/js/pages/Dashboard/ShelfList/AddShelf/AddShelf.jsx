@@ -11,7 +11,11 @@ export default function AddShelf() {
 
   return (
     <details open={create.hasErrors || undefined}>
-      <summary className={styles.summary}>+ Añadir estantería</summary>
+      <summary className={styles.summary}>
+        <span className={styles.collapsed} aria-hidden="true">+</span>
+        <span className={styles.expanded} aria-hidden="true">−</span>
+        {" Añadir estantería"}
+      </summary>
       <form
         className={styles.form}
         onSubmit={(event) => {

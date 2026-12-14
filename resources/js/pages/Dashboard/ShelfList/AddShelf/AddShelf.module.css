@@ -17,6 +17,24 @@
   padding-inline: 0.75rem;
 }
 
+.collapsed {
+  display: inline-block;
+  width: 0.75em;
+}
+
+.expanded {
+  display: none;
+  width: 0.75em;
+}
+
+details[open] > .summary .collapsed {
+  display: none;
+}
+
+details[open] > .summary .expanded {
+  display: inline-block;
+}
+
 .summary:hover {
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
