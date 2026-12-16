@@ -7,9 +7,49 @@ export function noticeDuration(kind, mobile) {
   return kind === "error" ? (mobile ? 8000 : 10000) : mobile ? 4000 : 6000;
 }
 
-export function discardPreviousMobileNotices(notices, stack, mobile) {
-  if (!mobile) return;
-  for (const notice of notices.slice(0, -1)) stack.close(notice.id);
+export function noticePresentation(notices, mobile, expanded) {
+  const ordered = [...notices].sort((a, b) => a.arrival - b.arrival);
+  if (mobile) ordered.reverse();
+  return ordered.map((notice, index) => {
+    const depth = mobile ? index : ordered.length - index - 1;
+    return { notice, depth, covered: !expanded && depth > 0 };
+  });
+}
+
+export function noticeReadingPause({
+  mobile,
+  pointer,
+  focused,
+  keyboard,
+  opened,
+  suppressed,
+}) {
+  return mobile
+    ? focused && keyboard
+    : pointer || focused || (opened && !suppressed);
+}
+
+export function syncNoticePauses(
+  previous,
+  notices,
+  stack,
+  { expanded, reading },
+) {
+  const current = new Set(notices.map(({ notice }) => notice.id));
+  for (const id of previous) {
+    if (!current.has(id)) {
+      stack.pause(id, "stack-reading", false);
+      stack.pause(id, "stack-covered", false);
+    }
+  }
+  for (const { notice, covered } of notices) {
+    // Añadir causas antes de retirarlas evita un arranque entre dos pausas.
+    if (covered) stack.pause(notice.id, "stack-covered", true);
+    if (reading || expanded) stack.pause(notice.id, "stack-reading", true);
+    if (!covered) stack.pause(notice.id, "stack-covered", false);
+    if (!reading && !expanded) stack.pause(notice.id, "stack-reading", false);
+  }
+  return current;
 }
 
 // Combina presentación; los relojes y callbacks siguen perteneciendo al origen.

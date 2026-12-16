@@ -185,8 +185,19 @@ dentro del diálogo activo cuando corresponda, sin afirmar éxito.
 Los avisos aparecen abajo a la derecha en escritorio y arriba en móvil, con
 cruz de cierre, foco visible y pausas al leerlos con puntero o teclado, o al
 ocultar la pestaña. Éxito: 6/4 segundos; fallo: 10/8 segundos, respectivamente.
-Se apilan antiguos arriba y nuevos abajo, con reloj/cierre independientes y
-scroll si no caben, sin descartar ni repetir mensajes por historial o render.
+Se presentan como una pila plegada de hasta tres avisos: reciente delante y
+hasta dos fragmentos anteriores, sin descartar el resto. En escritorio asoman
+por arriba y el hover o teclado despliega la lista, antiguos arriba y reciente
+abajo. En móvil asoman hacia abajo; tocar la pila despliega la lista con el
+reciente arriba y tocar fuera la pliega. No hay botones de mostrar/plegar en
+ningún dispositivo. Con teclado se enfoca la propia pila y se pulsa Intro o
+Espacio para alternar su estado, o Escape para plegarla.
+En móvil abierto por toque los avisos consumen sus tiempos; los cubiertos en
+plegado y la lectura por teclado mantienen pausa. En escritorio se pausa la
+lectura por puntero/foco y apertura explícita. Los fondos combinan marrón con
+una capa verde/roja semitransparente. Hay reloj/cierre independientes y scroll
+si no caben, sin repetir mensajes por historial o render. Ángel validó el
+resultado final en móvil y escritorio; spec054 completada con revisión final PASS.
 Los errores generales de búsqueda usan el mismo sistema; los estados sin
 coincidencias y la orientación durante el movimiento se conservan. Acceso,
 registro y cierre de sesión quedan fuera de esta migración. No cambian permisos,

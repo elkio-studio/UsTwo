@@ -4,7 +4,9 @@ import {
   createNoticeStack,
   noticeDuration,
   updateNoticeSource,
-  discardPreviousMobileNotices,
+  noticePresentation,
+  noticeReadingPause,
+  syncNoticePauses,
 } from "../../resources/js/utils/noticeStack.js";
 
 function clock() {
@@ -47,74 +49,6 @@ function clock() {
     },
   };
 }
-
-test("en móvil el nuevo aviso descarta incluso un error anterior pausado y cancela su reloj", () => {
-  const c = clock();
-  c.stack.resize(true);
-  const first = c.stack.push("error", "Primero");
-  c.stack.pause(first, "focus", true);
-  c.tick(1000);
-  const second = c.stack.push("success", "Segundo");
-  discardPreviousMobileNotices(c.notices, c.stack, true);
-  assert.deepEqual(
-    c.notices.map((notice) => notice.id),
-    [second],
-  );
-  assert.equal(c.timerCount, 1);
-  c.tick(3999);
-  assert.equal(c.notices.length, 1);
-  c.tick(1);
-  assert.equal(c.notices.length, 0);
-  c.stack.resize(false);
-  c.stack.pause(first, "focus", false);
-  c.tick(20000);
-  assert.equal(c.notices.length, 0);
-  assert.equal(c.timerCount, 0);
-});
-
-test("la sustitución móvil retira el origen correcto aunque coincidan sus ids locales", () => {
-  const a = clock();
-  const b = clock();
-  a.stack.resize(true);
-  b.stack.resize(true);
-  a.stack.push("success", "Invitación");
-  b.stack.push("error", "Último resultado");
-  let entries = updateNoticeSource([], "invitation", a.notices, a.stack, {});
-  entries = updateNoticeSource(entries, "operation", b.notices, b.stack, {});
-  discardPreviousMobileNotices(
-    entries.map((entry) => entry.notice),
-    {
-      close(id) {
-        const entry = entries.find((item) => item.notice.id === id);
-        entry.stack.close(entry.localId);
-      },
-    },
-    true,
-  );
-  assert.equal(a.notices.length, 0);
-  assert.equal(a.timerCount, 0);
-  assert.equal(b.notices[0].message, "Último resultado");
-  b.tick(7999);
-  assert.equal(b.notices.length, 1);
-  b.tick(1);
-  assert.equal(b.notices.length, 0);
-});
-
-test("en escritorio la misma política mantiene avisos simultáneos y sus tiempos independientes", () => {
-  const c = clock();
-  c.stack.push("success", "Primero");
-  c.stack.push("error", "Segundo");
-  discardPreviousMobileNotices(c.notices, c.stack, false);
-  assert.equal(c.notices.length, 2);
-  assert.equal(c.timerCount, 2);
-  c.tick(6000);
-  assert.deepEqual(
-    c.notices.map((notice) => notice.message),
-    ["Segundo"],
-  );
-  c.tick(4000);
-  assert.equal(c.notices.length, 0);
-});
 
 test("una sola presentación intercala orígenes con ids locales coincidentes", () => {
   const a = clock();
@@ -378,4 +312,235 @@ test("limpiar cancela todos los relojes y operaciones tardías sobre ids retirad
   c.tick(6000);
   assert.deepEqual(c.notices, []);
   assert.equal(c.timerCount, 0);
+});
+
+test("la presentación retiene todos los avisos y solo cubre los antiguos al plegar", () => {
+  for (const mobile of [false, true]) {
+    for (const count of [0, 1, 2, 3, 20]) {
+      const c = clock();
+      c.stack.resize(mobile);
+      for (let i = 0; i < count; i++) c.stack.push("success", "Igual");
+      for (const expanded of [false, true]) {
+        const items = noticePresentation(c.notices, mobile, expanded);
+        assert.equal(items.length, count);
+        assert.deepEqual(
+          items.map(({ notice }) => notice.id),
+          mobile
+            ? c.notices.map((n) => n.id).reverse()
+            : c.notices.map((n) => n.id),
+        );
+        assert.equal(
+          items.filter((item) => !item.covered).length,
+          expanded ? count : Math.min(count, 1),
+        );
+        assert.equal(
+          items.filter((item) => item.depth < 3).length,
+          Math.min(3, count),
+        );
+      }
+      assert.equal(c.notices.length, count);
+    }
+  }
+});
+
+test("la cobertura conserva restante y expone el anterior al vencer el frente", () => {
+  const c = clock();
+  const first = c.stack.push("success", "Primero");
+  c.tick(1000);
+  const last = c.stack.push("success", "Último");
+  let paused = syncNoticePauses(
+    new Set(),
+    noticePresentation(c.notices, true, false),
+    c.stack,
+    { expanded: false, reading: false },
+  );
+  c.tick(6000);
+  assert.deepEqual(
+    c.notices.map((n) => n.id),
+    [first],
+  );
+  paused = syncNoticePauses(
+    paused,
+    noticePresentation(c.notices, true, false),
+    c.stack,
+    { expanded: false, reading: false },
+  );
+  c.tick(4999);
+  assert.equal(c.notices.length, 1);
+  c.tick(1);
+  assert.equal(c.notices.length, 0);
+  assert.equal(c.timerCount, 0);
+  assert.ok(paused.has(first));
+  assert.ok(!paused.has(last));
+});
+
+test("lectura de grupo, cobertura, foco y pestaña oculta no liberan causas ajenas", () => {
+  const c = clock();
+  const id = c.stack.push("error", "Fallo");
+  c.tick(2000);
+  c.stack.pause(id, "focus", true);
+  let paused = syncNoticePauses(
+    new Set(),
+    noticePresentation(c.notices, false, true),
+    c.stack,
+    { expanded: true, reading: true },
+  );
+  c.stack.setHidden(true);
+  const next = c.stack.push("success", "Nuevo durante lectura");
+  paused = syncNoticePauses(
+    paused,
+    noticePresentation(c.notices, false, true),
+    c.stack,
+    { expanded: true, reading: true },
+  );
+  c.tick(20000);
+  assert.equal(c.notices.length, 2);
+  c.stack.setHidden(false);
+  paused = syncNoticePauses(
+    paused,
+    noticePresentation(c.notices, false, false),
+    c.stack,
+    { expanded: false, reading: false },
+  );
+  c.tick(6000);
+  assert.deepEqual(
+    c.notices.map((n) => n.id),
+    [id],
+  );
+  paused = syncNoticePauses(
+    paused,
+    noticePresentation(c.notices, false, false),
+    c.stack,
+    { expanded: false, reading: false },
+  );
+  c.tick(20000);
+  assert.equal(c.notices.length, 1);
+  c.stack.pause(id, "focus", false);
+  c.tick(7999);
+  assert.equal(c.notices.length, 1);
+  c.tick(1);
+  assert.equal(c.notices.length, 0);
+  assert.ok(!paused.has(next));
+});
+
+test("la política usa IDs compuestos sin pausar ni cerrar el origen equivocado", () => {
+  const a = clock(),
+    b = clock();
+  a.stack.push("error", "A");
+  b.stack.push("success", "B");
+  let entries = updateNoticeSource([], "a", a.notices, a.stack, null);
+  entries = updateNoticeSource(entries, "b", b.notices, b.stack, null);
+  const proxy = {
+    pause(id, reason, value) {
+      const entry = entries.find((item) => item.notice.id === id);
+      entry?.stack.pause(entry.localId, reason, value);
+    },
+  };
+  syncNoticePauses(
+    new Set(),
+    noticePresentation(
+      entries.map((item) => item.notice),
+      true,
+      false,
+    ),
+    proxy,
+    { expanded: false, reading: false },
+  );
+  a.tick(20000);
+  b.tick(6000);
+  assert.equal(a.notices.length, 1);
+  assert.equal(b.notices.length, 0);
+  syncNoticePauses(new Set(entries.map((item) => item.notice.id)), [], proxy, {
+    expanded: false,
+    reading: false,
+  });
+  a.tick(10000);
+  assert.equal(a.notices.length, 0);
+});
+
+test("la apertura táctil móvil consume cooldown sin heredar la pausa explícita de escritorio", () => {
+  const state = {
+    pointer: false,
+    focused: false,
+    keyboard: false,
+    opened: true,
+    suppressed: false,
+  };
+  assert.equal(noticeReadingPause({ ...state, mobile: false }), true);
+  assert.equal(noticeReadingPause({ ...state, mobile: true }), false);
+  assert.equal(
+    noticeReadingPause({
+      ...state,
+      mobile: true,
+      focused: true,
+      keyboard: true,
+    }),
+    true,
+  );
+  assert.equal(
+    noticeReadingPause({
+      ...state,
+      mobile: true,
+      focused: true,
+      keyboard: false,
+    }),
+    false,
+  );
+  const c = clock();
+  c.stack.resize(true);
+  const success = c.stack.push("success", "Guardado");
+  const error = c.stack.push("error", "Fallo");
+  syncNoticePauses(
+    new Set(),
+    noticePresentation(c.notices, true, true),
+    c.stack,
+    {
+      expanded: false,
+      reading: noticeReadingPause({ ...state, mobile: true }),
+    },
+  );
+  c.tick(4000);
+  assert.deepEqual(
+    c.notices.map((n) => n.id),
+    [error],
+  );
+  c.tick(4000);
+  assert.equal(c.notices.length, 0);
+  assert.equal(c.timerCount, 0);
+  assert.notEqual(success, error);
+});
+
+test("plegar móvil tras consumir parte del tiempo conserva pausas cubiertas y el restante", () => {
+  const c = clock();
+  c.stack.resize(true);
+  const first = c.stack.push("success", "Primero");
+  c.stack.push("success", "Último");
+  let paused = syncNoticePauses(
+    new Set(),
+    noticePresentation(c.notices, true, true),
+    c.stack,
+    { expanded: false, reading: false },
+  );
+  c.tick(1000);
+  paused = syncNoticePauses(
+    paused,
+    noticePresentation(c.notices, true, false),
+    c.stack,
+    { expanded: false, reading: false },
+  );
+  c.tick(3000);
+  assert.deepEqual(
+    c.notices.map((n) => n.id),
+    [first],
+  );
+  syncNoticePauses(
+    paused,
+    noticePresentation(c.notices, true, false),
+    c.stack,
+    { expanded: false, reading: false },
+  );
+  c.tick(2999);
+  assert.equal(c.notices.length, 1);
+  c.tick(1);
+  assert.equal(c.notices.length, 0);
 });

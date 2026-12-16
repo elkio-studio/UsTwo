@@ -37,6 +37,8 @@ export const destructiveActions = new Set([
   "member_removed",
 ]);
 export const feedbackText = {
+  stackKeyboard:
+    "Pulsa Intro o Espacio para desplegar o plegar la pila; Escape para plegarla.",
   close: "Cerrar notificación",
   cancel: "Cancelar",
   processing: "Procesando…",

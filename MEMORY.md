@@ -2,6 +2,24 @@
 
 ## Foco actual
 
+Spec054 completada: Ángel valida globalmente el resultado final en móvil y
+escritorio y solicita revisión final. Diseño APTO y test_reviewer PASS, sin
+bloqueos de cierre funcional; 60/60 Node, build y diff check correctos.
+Spec/tasks completed y plan approved; README actualizado. Límites específicos
+de evidencia y tramos/estimación se conservan en la spec, no son pruebas
+individuales de lector/zoom/movimiento reducido ni fidelidad al vídeo.
+
+Ángel autoriza posteriormente el commit `feat: presentar las notificaciones en
+una pila desplegable`, push de `feat/pila-notificaciones` e integración en dev,
+con sincronización documental según proceso. Base123932a6. Confirmar referencias
+Git al continuar; el CI queda exclusivamente a cargo de Ángel, sin consultarlo.
+Conservar la rama hasta permiso específico de borrado. No repetir pruebas de UI.
+No abrir ni manejar navegador: Ángel conserva esa validación. Servidor de
+fixture detenido y sin referencias al puerto de pruebas en el código. Laravel
+y Vite locales se arrancaron a petición de Ángel; no confundirlos con despliegue.
+
+## Contexto previo conservado
+
 Regresión móvil del selector de estanterías tras053: rama autorizada y registrada
 `fix/selector-estanterias-movil`, base dev4ca98bdf. Panel anclado a cabecera en vez
 del botón, ancho limitado al header y top explícito para cabecera con varias filas.
@@ -98,7 +116,8 @@ Build correcto; verificación final todavía pendiente.
 Ángel devolvió control tras login; se identificó LCP como fondo vertical de
 la escena en build de producción local. Tras una pausa larga la sesión caducó;
 no eludir autenticación ni usar Brave/copiar cookies. Pruebas aisladas sin datos
-de usuario disponibles temporalmente en localhost8001 bajo public/build ignorado.
+de usuario se usaron temporalmente bajo public/build ignorado; no hay servidor
+de pruebas activo ni se conserva la fixture de notificaciones.
 IAB solo ofrece viewport; no DPR/red/CPU/caché. El perfil aprobado390×844/DPR3/
 4G/CPU×4 no está reproducido: no certificar LCP<2,5s ni cerrar CA-01/CA-07.
 Registrar impedimentos y validación pendiente, sin presentar DPR1 sin throttling
