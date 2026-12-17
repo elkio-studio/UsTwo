@@ -10,9 +10,9 @@ chat. En UsTwo, cada cosa tiene su cajón.
 
 ## UsTwo en acción
 
-https://github.com/user-attachments/assets/bbd105c6-511e-4267-bd4b-781a5b0efe00
+https://github.com/user-attachments/assets/1d11c034-b531-4af8-992d-cd035287b876
 
-[Ver en YouTube](https://youtu.be/QkCuwjZWmDw)
+[Ver el vídeo completo en YouTube](https://youtu.be/QkCuwjZWmDw)
 
 - **Películas y series.** Recordad qué visteis y qué os pareció.
 - **Sitios.** Guardad en un mapa los lugares que habéis visitado juntos.
