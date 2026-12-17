@@ -120,8 +120,26 @@ export default function ShelfNavigation({ spaces, activeSpace, navigation, visib
                 onPointerUp={finish} onPointerCancel={(event) => finish(event, true)} onLostPointerCapture={(event) => finish(event, true)}>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/></svg>
               </span>
-              <button type="button" disabled={saving || index === 0} onClick={() => move(space.id, index - 1)} aria-label={`Subir ${space.name}`}>Subir</button>
-              <button type="button" disabled={saving || index === ordered.length - 1} onClick={() => move(space.id, index + 1)} aria-label={`Bajar ${space.name}`}>Bajar</button>
+              {index > 0 && (
+                <button key="up" className={styles.moveUp} type="button" disabled={saving} onClick={(event) => {
+                  if (index === 1 && document.activeElement === event.currentTarget) {
+                    event.currentTarget.closest("li")?.querySelector("a")?.focus({ preventScroll: true });
+                  }
+                  move(space.id, index - 1);
+                }} aria-label={`Subir ${space.name}`}>
+                  <span aria-hidden="true">↑</span> Subir
+                </button>
+              )}
+              {index < ordered.length - 1 && (
+                <button key="down" className={styles.moveDown} type="button" disabled={saving} onClick={(event) => {
+                  if (index === ordered.length - 2 && document.activeElement === event.currentTarget) {
+                    event.currentTarget.closest("li")?.querySelector("a")?.focus({ preventScroll: true });
+                  }
+                  move(space.id, index + 1);
+                }} aria-label={`Bajar ${space.name}`}>
+                  <span aria-hidden="true">↓</span> Bajar
+                </button>
+              )}
             </div>
           </li>
         ))}

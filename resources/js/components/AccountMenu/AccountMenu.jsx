@@ -8,6 +8,24 @@ import FormDialog from "../FormDialog/FormDialog";
 import ActionButton from "../ActionButton/ActionButton";
 import styles from "./AccountMenu.module.css";
 
+function AccountPlaceholderIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      focusable="false"
+    >
+      <circle cx="12" cy="8" r="3" />
+      <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+    </svg>
+  );
+}
+
 export default function AccountMenu() {
   const { sessionUsername, invitations = [], errors } = usePage().props;
   const feedback = useActionFeedback();
@@ -55,7 +73,10 @@ export default function AccountMenu() {
     invitationButton.current?.focus();
   }
   useEffect(() => {
-    if (errors?.invitation && !document.querySelector("dialog[data-shelf-action-dialog][open]")) {
+    if (
+      errors?.invitation &&
+      !document.querySelector("dialog[data-shelf-action-dialog][open]")
+    ) {
       if (menu.current) menu.current.open = false;
       if (dialog.current && !dialog.current.open) dialog.current.showModal();
     }
@@ -107,8 +128,12 @@ export default function AccountMenu() {
           }
         }}
       >
-        <summary>
-          <span aria-hidden="true">☰</span> @{sessionUsername}
+        <summary aria-label={`Menú de cuenta de ${sessionUsername}`}>
+          <span aria-hidden="true">☰</span>
+          <span className={styles.placeholder} aria-hidden="true">
+            <AccountPlaceholderIcon />
+          </span>
+          <span>{sessionUsername}</span>
           <span className={styles.label} aria-live="polite" aria-atomic="true">
             {invitations.length} invitaciones pendientes
           </span>
@@ -119,12 +144,33 @@ export default function AccountMenu() {
           )}
         </summary>
         <div className={styles.panel}>
+          <div className={styles.identity}>
+            <span className={styles.placeholder} aria-hidden="true">
+              <AccountPlaceholderIcon />
+            </span>
+            <strong className={styles.identityText}>{sessionUsername}</strong>
+          </div>
+          <hr className={styles.separator} />
           <div className={styles.accountActions}>
-            <Link href="/mi/cuenta">Mi perfil</Link>
+            <Link href="/mi/cuenta" onClick={closeMenu}>
+              <svg
+                className={styles.icon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="8" r="3" />
+                <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+              </svg>
+              Mi perfil
+            </Link>
             <Link href="/mi/configuracion" onClick={closeMenu}>
               <svg
-                width="20"
-                height="20"
+                className={styles.icon}
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -137,13 +183,68 @@ export default function AccountMenu() {
               </svg>
               Configuración
             </Link>
-            <button ref={invitationButton} type="button" onClick={openInvitations} aria-haspopup="dialog">
+            <button
+              ref={invitationButton}
+              type="button"
+              onClick={openInvitations}
+              aria-haspopup="dialog"
+            >
+              <svg
+                className={styles.icon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
               Invitaciones
-              {invitations.length > 0 && <span className={styles.badge}>{invitations.length}</span>}
+              {invitations.length > 0 && (
+                <span className={styles.badge}>{invitations.length}</span>
+              )}
             </button>
-            <a href="mailto:elkiostudio@gmail.com">Contacto y ayuda</a>
             <hr className={styles.separator} />
-            <Link href="/salir" method="post" as="button" className={styles.signOut}>
+            <Link href="/ayuda-e-informacion" onClick={closeMenu}>
+              <svg
+                className={styles.icon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.2.7-1.7 1.2-1.7 2.7M12 17h.01" />
+              </svg>
+              Ayuda e información
+            </Link>
+            <hr className={styles.separator} />
+            <Link
+              href="/salir"
+              method="post"
+              as="button"
+              className={styles.signOut}
+              onClick={closeMenu}
+            >
+              <svg
+                className={styles.icon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M9 4H4v16h5M9 12h12m-5-5 5 5-5 5" />
+              </svg>
               Cerrar sesión
             </Link>
           </div>
@@ -169,7 +270,11 @@ export default function AccountMenu() {
           disabled={processing}
         />
         <div className={styles.dialogActions}>
-          <ActionButton ref={closeButton} onClick={closeInvitations} aria-disabled={processing}>
+          <ActionButton
+            ref={closeButton}
+            onClick={closeInvitations}
+            aria-disabled={processing}
+          >
             Cerrar
           </ActionButton>
         </div>

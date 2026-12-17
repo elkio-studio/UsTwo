@@ -12,8 +12,12 @@ export default function AddShelf() {
   return (
     <details open={create.hasErrors || undefined}>
       <summary className={styles.summary}>
-        <span className={styles.collapsed} aria-hidden="true">+</span>
-        <span className={styles.expanded} aria-hidden="true">−</span>
+        <span className={styles.collapsed} aria-hidden="true">
+          +
+        </span>
+        <span className={styles.expanded} aria-hidden="true">
+          −
+        </span>
         {" Añadir estantería"}
       </summary>
       <form
@@ -31,7 +35,12 @@ export default function AddShelf() {
           onChange={(event) => create.setData("name", event.target.value)}
           error={create.errors.name}
         />
-        <ActionButton type="submit" tone="primary" disabled={create.processing}>
+        <ActionButton
+          className={styles.createButton}
+          type="submit"
+          tone="primary"
+          disabled={create.processing}
+        >
           Crear estantería
         </ActionButton>
       </form>

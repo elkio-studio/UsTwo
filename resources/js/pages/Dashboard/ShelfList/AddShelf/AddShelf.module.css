@@ -17,6 +17,15 @@
   padding-inline: 0.75rem;
 }
 
+.form > [data-field] {
+  margin-block: 0.35rem 0.25rem;
+}
+
+.form .createButton {
+  min-width: var(--control-min-height);
+  padding: 0;
+}
+
 .collapsed {
   display: inline-block;
   width: 0.75em;

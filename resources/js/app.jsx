@@ -14,6 +14,8 @@ const pages = {
     import("./pages/Account/ShelfSettings/ShelfSettings"),
   "Credits/Credits": () => import("./pages/Credits/Credits"),
   "Errors/NotFound": () => import("./pages/Errors/NotFound/NotFound"),
+  "HelpInformation/HelpInformation": () =>
+    import("./pages/HelpInformation/HelpInformation"),
   "Dashboard/Dashboard": () =>
     import("./pages/Dashboard/ShelfDashboard/ShelfDashboard"),
   "Login/Login": () => import("./pages/Login/LoginAccessForm/LoginAccessForm"),

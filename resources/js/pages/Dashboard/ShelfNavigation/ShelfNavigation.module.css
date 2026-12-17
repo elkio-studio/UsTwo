@@ -79,16 +79,31 @@
 
 .controls {
   display: grid;
-  grid-template-columns: 2.75rem minmax(2.75rem, 1fr);
+  grid-template-columns: 2.75rem repeat(2, minmax(2.75rem, 1fr));
   gap: 0.15rem;
 }
 
 .controls button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem 0.4rem;
+  grid-row: 1;
   min-height: var(--control-min-height);
   padding: 0.25rem;
   border: 0;
   background: transparent;
   color: inherit;
+}
+
+/* Las dos acciones reservan su columna aunque una no esté disponible. */
+.moveUp {
+  grid-column: 2;
+}
+
+.moveDown {
+  grid-column: 3;
 }
 
 .controls button:hover:not(:disabled) {
@@ -101,7 +116,7 @@
 
 .handle {
   grid-column: 1;
-  grid-row: 1 / 3;
+  grid-row: 1;
   min-height: var(--control-min-height);
   display: grid;
   place-items: center;
@@ -144,14 +159,4 @@
     color: var(--color-warm-linen);
   }
 
-}
-
-@media (min-width: 72rem) and (orientation: landscape) {
-  .controls {
-    grid-template-columns: 2.75rem repeat(2, minmax(2.75rem, 1fr));
-  }
-  .handle {
-    grid-column: auto;
-    grid-row: auto;
-  }
 }

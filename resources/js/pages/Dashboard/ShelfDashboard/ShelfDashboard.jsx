@@ -46,6 +46,13 @@ export default function ShelfDashboard({
     if (panelOpen) toggle.current?.focus();
     setPanelOpen((open) => !open);
   }
+  function closePanelFromStage(event) {
+    if (!panelVisible || !event.currentTarget.contains(event.target)) return;
+    if (panel.current?.contains(document.activeElement)) {
+      toggle.current?.focus({ preventScroll: true });
+    }
+    setPanelOpen(false);
+  }
   return (
     <div className={styles.workspace} data-panel-open={panelVisible}>
       <ShelfNavigation {...{ spaces, activeSpace, navigation }} visible={panelVisible} panelId={panelId} panelRef={panel} />
@@ -55,7 +62,7 @@ export default function ShelfDashboard({
         onClick={togglePanel}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
       </button>
-      <div className={styles.stage}>
+      <div className={styles.stage} onClickCapture={closePanelFromStage}>
         <JournalLayout
           className={`${styles.dashboard} ${!activeSpace ? styles.index : ""}`}
           theme={activeSpace ? "shelf" : "shelf-index"}

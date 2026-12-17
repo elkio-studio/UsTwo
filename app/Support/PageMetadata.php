@@ -36,6 +36,10 @@ final class PageMetadata
             'title' => 'Créditos · UsTwo',
             'description' => 'Consulta la atribución a TMDB y la información sobre el catálogo de películas y series utilizado por UsTwo.',
         ],
+        'helpInformation' => [
+            'title' => 'Ayuda e información · UsTwo',
+            'description' => 'Página de ayuda e información de UsTwo, actualmente en preparación.',
+        ],
         'movies' => [
             'title' => 'Películas · UsTwo',
             'description' => 'Consulta las películas de {estantería}, sus portadas y las puntuaciones de quienes comparten la colección.',

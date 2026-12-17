@@ -32,11 +32,45 @@
   --color-error: var(--palette-warm-error);
 }
 
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  padding: 0.25rem 0.75rem;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-min-height);
+  height: var(--control-min-height);
+  border-radius: 50%;
+  background: var(--palette-space-panel-surface);
+}
+
+.identityText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.accountMenu > summary .placeholder {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 .accountActions a,
 .accountActions button {
   display: flex;
   align-items: center;
   min-height: var(--control-min-height);
+  min-width: var(--control-min-height);
   padding: 0.45rem 0.75rem;
   border: 0;
   background: transparent;
@@ -44,6 +78,7 @@
   text-decoration: none;
   gap: var(--space-small);
   text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .accountActions :is(a, button):hover {

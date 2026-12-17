@@ -2,6 +2,34 @@
 
 ## Foco actual
 
+Spec 056 completada con revisión final PASS, diseño APTO y validación global
+de Ángel en móvil y escritorio. Mi cuenta se dedica a credenciales y
+Configuración gestiona estanterías propias y compartidas por rol. 60 pruebas
+Node, 50 de PHPUnit y build correctos. Commit aislado 5330a327 publicado
+en fix/ajustes-visuales e integrado en dev. Documentación publicada en
+6acaee97. CI de dev a cargo de Ángel. El resto de los cambios sigue local
+en la rama activa, incluida la 055, cuya validación continúa por separado.
+
+Spec055 approved por Ángel, incluidas P-01/P-02/P-03, en
+`docs/specs/ep-07-acabado-presentacion-mvp/055-menu-perfil-ayuda-alta-compacta/spec.md`.
+Propuesta de menú de perfil, Ayuda e información provisional y alta de
+estanterías compacta. Rama `fix/ajustes-visuales` creada/registrada desde
+dev a6cea936 con permiso explícito para conservar el cambio previo de MEMORY.
+Ángel aprueba plan/tareas y solicita implementación sin navegador, commits,
+push ni merge. Plan approved; seis tareas in_progress, código implementado.
+Node60/60, PHPUnit acotado48pruebas/1153aserciones, build y diff check correctos.
+Diseño del resultado APTO por lectura y detector Impeccable sin hallazgos.
+Pendientes pruebas visuales reservadas a Ángel (incluida densidad≥8px a390/1280)
+y auditoría test_reviewer BLOCKED por falta de esas evidencias, sin fallos
+deterministas nuevos. Sin staging ni operaciones de publicación.
+Segunda revisión spec_reviewer PASS tras aprobación
+humana. Mi perfil a cuenta actual,
+Configuración aplazada, Invitaciones+contador conservados y ayuda con título,
+vuelta y mensaje de construcción. Detalles propuestos y aceptación final en
+spec055. Mantener prohibición de navegador/CI del agente.
+
+## Contexto de cierre anterior
+
 Spec054 completada: Ángel valida globalmente el resultado final en móvil y
 escritorio y solicita revisión final. Diseño APTO y test_reviewer PASS, sin
 bloqueos de cierre funcional; 60/60 Node, build y diff check correctos.
@@ -9,11 +37,11 @@ Spec/tasks completed y plan approved; README actualizado. Límites específicos
 de evidencia y tramos/estimación se conservan en la spec, no son pruebas
 individuales de lector/zoom/movimiento reducido ni fidelidad al vídeo.
 
-Ángel autoriza posteriormente el commit `feat: presentar las notificaciones en
-una pila desplegable`, push de `feat/pila-notificaciones` e integración en dev,
-con sincronización documental según proceso. Base123932a6. Confirmar referencias
-Git al continuar; el CI queda exclusivamente a cargo de Ángel, sin consultarlo.
-Conservar la rama hasta permiso específico de borrado. No repetir pruebas de UI.
+Spec054 integrada y publicada en dev a6cea936; documentación publicada en
+d15877c8 y coincidente con dev. Ángel confirma CI de dev verde; no lo consultó
+el agente. Por petición expresa posterior, feat/pila-notificaciones borrada
+en local y origin, comprobada previamente integrada en dev. Sin tarea Git activa.
+No quedan pendientes externos de054. No repetir pruebas de UI ni consultar CI.
 No abrir ni manejar navegador: Ángel conserva esa validación. Servidor de
 fixture detenido y sin referencias al puerto de pruebas en el código. Laravel
 y Vite locales se arrancaron a petición de Ángel; no confundirlos con despliegue.

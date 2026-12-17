@@ -203,10 +203,17 @@ coincidencias y la orientación durante el movimiento se conservan. Acceso,
 registro y cierre de sesión quedan fuera de esta migración. No cambian permisos,
 cascadas ni reglas de edición de las colecciones.
 Los invitados pueden salir de ella. La persona invitada responde desde el
-desplegable de su `@usuario` en el header, junto a las acciones de cuenta. El menú de tu `@usuario`
-ofrece **Mi perfil**, que abre **Mi cuenta** para cambiar credenciales.
-**Configuración** reúne las estanterías propias y compartidas y sus acciones
-según el rol. El botón `+` permite colocar o mover Películas y
+menú de cuenta de la cabecera. **Mi perfil** abre **Mi cuenta** para cambiar
+el nombre de usuario y la contraseña. Debajo, **Configuración** reúne las
+estanterías propias y compartidas. En cada fila se puede entrar y, según
+el rol, editar la estantería o salir de ella. El menú conserva Invitaciones
+y su contador.
+Ayuda e información abre una página privada provisional con el mensaje
+«Estamos trabajando en esta página.» y vuelta a tus estanterías. El marcador
+de usuario es común, sin avatar personalizable. El contenido legal y de
+contacto queda para futuras specs. El alta de estanterías reduce sus
+espaciados locales; la validación visual y de densidad de055 está pendiente
+de Ángel. El botón `+` permite colocar o mover Películas y
 Series, Sitios, Lecturas y Deseos según disponibilidad. El movimiento de
 cajones conserva sus colecciones; la ampliación a dos secciones y la papelera
 con borrado de contenido pertenecen a la investigación046, aún sin implementar.

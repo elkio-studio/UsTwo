@@ -34,6 +34,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/creditos', fn () => Inertia::render('Credits/Credits', [
         'pageMeta' => Inertia::always(PageMetadata::make('credits')),
     ]));
+    Route::get('/ayuda-e-informacion', fn () => Inertia::render('HelpInformation/HelpInformation', [
+        'pageMeta' => Inertia::always(PageMetadata::make('helpInformation')),
+    ]));
     Route::get('/peliculas/{legacy?}', [MovieController::class, 'legacy'])->where('legacy', 'nueva|[0-9]+');
 
     Route::post('/espacios', [SpaceController::class, 'store']);

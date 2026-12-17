@@ -192,6 +192,12 @@
     box-shadow 220ms ease;
 }
 
+@media (orientation: landscape) {
+  .slots > .slot:nth-child(4n) > .drawer {
+    inset-inline-end: 6%;
+  }
+}
+
 .drawerFront {
   position: absolute;
   inset: 0;

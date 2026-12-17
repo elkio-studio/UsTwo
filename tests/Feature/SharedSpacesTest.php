@@ -13,6 +13,28 @@ class SharedSpacesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_help_information_is_available_without_shelves_and_does_not_change_account_or_credits(): void
+    {
+        $this->withoutVite();
+        $user = $this->account('help-reader');
+
+        $this->actingAs($user)->get('/ayuda-e-informacion')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('HelpInformation/HelpInformation')
+                ->where('sessionUsername', 'help-reader')
+                ->where('pageMeta.title', 'Ayuda e información · UsTwo')
+                ->where('pageMeta.description', 'Página de ayuda e información de UsTwo, actualmente en preparación.')
+            );
+        $this->get('/mi/cuenta')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Account/Account')->where('pageMeta.title', 'Mi cuenta · UsTwo'));
+        $this->get('/creditos')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Credits/Credits')->where('pageMeta.title', 'Créditos · UsTwo'));
+        $this->assertDatabaseCount('spaces', 0);
+        $this->assertDatabaseCount('space_user', 0);
+        $this->assertDatabaseCount('users', 1);
+    }
+
     public function test_shelf_deletion_requires_confirmation_and_reports_ephemeral_result(): void
     {
         $this->withoutVite();
