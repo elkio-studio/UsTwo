@@ -204,8 +204,9 @@ registro y cierre de sesión quedan fuera de esta migración. No cambian permiso
 cascadas ni reglas de edición de las colecciones.
 Los invitados pueden salir de ella. La persona invitada responde desde el
 desplegable de su `@usuario` en el header, junto a las acciones de cuenta. El menú de tu `@usuario`
-abre **Mi cuenta**, donde puedes cambiar tus credenciales y consultar tu rol
-en cada estantería. El botón `+` permite colocar o mover Películas y
+ofrece **Mi perfil**, que abre **Mi cuenta** para cambiar credenciales.
+**Configuración** reúne las estanterías propias y compartidas y sus acciones
+según el rol. El botón `+` permite colocar o mover Películas y
 Series, Sitios, Lecturas y Deseos según disponibilidad. El movimiento de
 cajones conserva sus colecciones; la ampliación a dos secciones y la papelera
 con borrado de contenido pertenecen a la investigación046, aún sin implementar.

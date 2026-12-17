@@ -270,6 +270,10 @@ class SpaceController extends Controller
             $request->session()->forget('active_space');
         }
 
+        if ($request->boolean('from_settings')) {
+            return to_route('settings.show');
+        }
+
         return to_route($request->boolean('from_account') ? 'account.show' : 'dashboard');
     }
 

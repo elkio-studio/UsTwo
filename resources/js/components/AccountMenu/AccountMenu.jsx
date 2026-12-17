@@ -43,6 +43,10 @@ export default function AccountMenu() {
     dialog.current.showModal();
     closeButton.current?.focus();
   }
+  function closeMenu() {
+    menu.current.querySelector("summary")?.focus({ preventScroll: true });
+    menu.current.open = false;
+  }
   function closeInvitations() {
     if (busy.current) return;
     focusWait.current?.disconnect();
@@ -116,7 +120,23 @@ export default function AccountMenu() {
         </summary>
         <div className={styles.panel}>
           <div className={styles.accountActions}>
-            <Link href="/mi/cuenta">Mi cuenta</Link>
+            <Link href="/mi/cuenta">Mi perfil</Link>
+            <Link href="/mi/configuracion" onClick={closeMenu}>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4" />
+              </svg>
+              Configuración
+            </Link>
             <button ref={invitationButton} type="button" onClick={openInvitations} aria-haspopup="dialog">
               Invitaciones
               {invitations.length > 0 && <span className={styles.badge}>{invitations.length}</span>}

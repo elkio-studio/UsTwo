@@ -1,12 +1,11 @@
-// Página de cuenta con las credenciales y las estanterías de la sesión.
+// Página de cuenta con la edición de las credenciales.
 
-import AccountShelves from "../AccountShelves/AccountShelves";
 import CredentialsForm from "../CredentialsForm/CredentialsForm";
 import JournalLayout from "../../../layouts/JournalLayout/JournalLayout";
 import "../../../../css/global.css";
 import styles from "./AccountSettings.module.css";
 
-export default function AccountSettings({ spaces }) {
+export default function AccountSettings() {
   return (
     <JournalLayout
       theme="cinema"
@@ -15,7 +14,6 @@ export default function AccountSettings({ spaces }) {
       back={{ href: "/", label: "Volver a tus estanterías" }}
     >
       <CredentialsForm className={styles.section} />
-      <AccountShelves spaces={spaces} className={styles.section} />
     </JournalLayout>
   );
 }

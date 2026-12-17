@@ -13,14 +13,21 @@ use Inertia\Inertia;
 
 class AccountController extends Controller
 {
-    public function show(Request $request)
+    public function show()
+    {
+        return Inertia::render('Account/Account', [
+            'pageMeta' => Inertia::always(PageMetadata::make('account')),
+        ]);
+    }
+
+    public function settings(Request $request)
     {
         $user = $request->user();
         $spaces = $user->spaces()->orderBy('name')->get(['spaces.id', 'name', 'slug', 'owner_id'])
             ->map(fn ($space) => $space->only(['id', 'name', 'slug']) + ['isOwner' => $space->owner_id === $user->id]);
 
-        return Inertia::render('Account/Account', [
-            'pageMeta' => Inertia::always(PageMetadata::make('account')),
+        return Inertia::render('Account/ShelfSettings/ShelfSettings', [
+            'pageMeta' => Inertia::always(PageMetadata::make('settings')),
             'spaces' => $spaces,
         ]);
     }

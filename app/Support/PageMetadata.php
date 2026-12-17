@@ -28,6 +28,10 @@ final class PageMetadata
             'title' => 'Mi cuenta · UsTwo',
             'description' => 'Gestiona los datos de tu cuenta y tu participación en las estanterías compartidas de UsTwo.',
         ],
+        'settings' => [
+            'title' => 'Configuración · UsTwo',
+            'description' => 'Gestiona tus estanterías propias y compartidas en UsTwo.',
+        ],
         'credits' => [
             'title' => 'Créditos · UsTwo',
             'description' => 'Consulta la atribución a TMDB y la información sobre el catálogo de películas y series utilizado por UsTwo.',

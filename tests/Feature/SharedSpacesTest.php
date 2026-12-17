@@ -319,7 +319,7 @@ class SharedSpacesTest extends TestCase
         $space->members()->attach($member->id);
         $this->get('/mi/cuenta')->assertRedirect('/acceso');
         $this->actingAs($member)->get('/mi/cuenta')->assertInertia(fn (Assert $page) => $page
-            ->component('Account/Account')->where('spaces.0.isOwner', false));
+            ->component('Account/Account')->missing('spaces'));
         $this->patch('/mi/cuenta', ['username' => 'Nuevo', 'current_password' => 'incorrecta'])
             ->assertSessionHasErrors('current_password');
         $this->patch('/mi/cuenta', ['username' => 'OWNER', 'current_password' => 'local-test-fixture'])
@@ -332,6 +332,42 @@ class SharedSpacesTest extends TestCase
         $this->post('/salir');
         $this->post('/acceso', ['email' => $member->email, 'password' => 'new-test-fixture'])->assertRedirect('/');
         $this->delete('/espacios/'.$space->id.'/pertenencia', ['from_account' => true])->assertRedirect('/mi/cuenta');
+    }
+
+    public function test_settings_lists_owned_and_shared_shelves_and_returns_after_leaving(): void
+    {
+        $this->withoutVite();
+        $user = $this->account('reader');
+        $other = $this->account('other');
+        $empty = $this->account('empty');
+        $owned = $this->space($user, 'A propia');
+        $shared = $this->space($other, 'B compartida');
+        $this->space($other, 'C ajena');
+        $shared->members()->attach($user);
+
+        $this->actingAs($empty)->get('/mi/configuracion')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->has('spaces', 0));
+        $this->actingAs($user)->get('/mi/configuracion')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Account/ShelfSettings/ShelfSettings')
+                ->where('pageMeta.title', 'Configuración · UsTwo')
+                ->has('spaces', 2)
+                ->where('spaces.0.id', $owned->id)
+                ->where('spaces.0.isOwner', true)
+                ->where('spaces.1.id', $shared->id)
+                ->where('spaces.1.isOwner', false));
+
+        $this->delete('/espacios/'.$owned->id.'/pertenencia', ['from_settings' => true])
+            ->assertForbidden()->assertInertiaFlashMissing('actionResult');
+        $this->withSession(['active_space' => $shared->id])
+            ->delete('/espacios/'.$shared->id.'/pertenencia', ['from_settings' => true])
+            ->assertRedirect('/mi/configuracion')
+            ->assertSessionMissing('active_space')
+            ->assertInertiaFlash('actionResult.action', 'left')
+            ->assertInertiaFlash('actionResult.label', 'B compartida');
+        $this->get('/mi/configuracion')->assertInertia(fn (Assert $page) => $page
+            ->has('spaces', 1)->where('spaces.0.id', $owned->id)
+            ->hasFlash('actionResult.id'));
     }
 
     private function account(string $username): User

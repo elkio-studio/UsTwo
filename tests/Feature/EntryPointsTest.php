@@ -55,7 +55,7 @@ class EntryPointsTest extends TestCase
     public function test_custom_404_does_not_replace_authentication_other_errors_or_mutations(): void
     {
         $this->withoutVite();
-        foreach (['/mi/cuenta', '/creditos', '/estanteria-privada'] as $url) {
+        foreach (['/mi/cuenta', '/mi/configuracion', '/creditos', '/estanteria-privada'] as $url) {
             $this->get($url)->assertRedirect('/acceso');
         }
 

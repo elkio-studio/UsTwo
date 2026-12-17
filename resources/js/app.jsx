@@ -10,6 +10,8 @@ import { shelfPreference } from "./utils/shelfPreference";
 const pages = {
   "Account/Account": () =>
     import("./pages/Account/AccountSettings/AccountSettings"),
+  "Account/ShelfSettings/ShelfSettings": () =>
+    import("./pages/Account/ShelfSettings/ShelfSettings"),
   "Credits/Credits": () => import("./pages/Credits/Credits"),
   "Errors/NotFound": () => import("./pages/Errors/NotFound/NotFound"),
   "Dashboard/Dashboard": () =>

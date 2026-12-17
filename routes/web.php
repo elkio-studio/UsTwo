@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/mi/estanteria-activa', [SpaceController::class, 'remember'])->middleware('throttle:60,1');
     Route::put('/mi/estanterias/orden', [SpaceController::class, 'reorder'])->middleware('throttle:60,1');
     Route::get('/mi/cuenta', [AccountController::class, 'show'])->name('account.show');
+    Route::get('/mi/configuracion', [AccountController::class, 'settings'])->name('settings.show');
     Route::patch('/mi/cuenta', [AccountController::class, 'update'])->middleware('throttle:10,1');
     Route::get('/creditos', fn () => Inertia::render('Credits/Credits', [
         'pageMeta' => Inertia::always(PageMetadata::make('credits')),

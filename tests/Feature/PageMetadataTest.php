@@ -24,6 +24,7 @@ class PageMetadataTest extends TestCase
             'home' => ['home', 'Tus estanterías · UsTwo', 'Reúne tus películas, series, lecturas, sitios y deseos en estanterías compartidas y elige cuál quieres abrir.'],
             'shelf' => ['shelf', 'Casa · UsTwo', 'Abre los cajones de Casa para consultar películas, series, lecturas, sitios y deseos de este espacio.'],
             'account' => ['account', 'Mi cuenta · UsTwo', 'Gestiona los datos de tu cuenta y tu participación en las estanterías compartidas de UsTwo.'],
+            'settings' => ['settings', 'Configuración · UsTwo', 'Gestiona tus estanterías propias y compartidas en UsTwo.'],
             'credits' => ['credits', 'Créditos · UsTwo', 'Consulta la atribución a TMDB y la información sobre el catálogo de películas y series utilizado por UsTwo.'],
             'movies' => ['movies', 'Películas · UsTwo', 'Consulta las películas de Casa, sus portadas y las puntuaciones de quienes comparten la colección.'],
             'movieCreate' => ['movieCreate', 'Añadir película · UsTwo', 'Busca una película en el catálogo o añádela manualmente a Casa para guardar cuándo la viste.'],
