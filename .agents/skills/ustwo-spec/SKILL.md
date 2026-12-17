@@ -10,9 +10,10 @@ decidir producto, arquitectura o implementación por el desarrollador.
 
 ## Contexto obligatorio
 
-Lee `AGENTS.md`, `README.md`, `MEMORY.md`, `docs/proceso-sdd.md` y
-`docs/decisiones-tecnicas.md`. Revisa también las especificaciones relacionadas
-si existen.
+Aplica el contexto de `AGENTS.md` y consulta `docs/proceso-sdd.md`. Busca
+solo las especificaciones que puedan verse afectadas. Si cambia un contrato
+aprobado, presenta el diff propuesto y espera la decisión de Ángel conforme
+al proceso SDD.
 
 Si el alcance incluye UI, aplica la sección «Diseño de interfaces dentro del
 flujo» de `docs/proceso-sdd.md`: usa `ui-ux-pro-max` y `frontend-design` para
@@ -25,9 +26,10 @@ formular propuestas y criterios visuales, sin implementar ni aprobarlos.
 2. Identifica decisiones pendientes capaces de cambiar el comportamiento. No
    las completes por inferencia; solicita la decisión necesaria y continúa solo
    con las partes independientes.
-3. Obtén el siguiente identificador de tres dígitos inspeccionando
-   todos los grupos de `docs/specs/`. La numeración es global. No renumeres ni reutilices identificadores existentes.
-4. Crea `docs/specs/ep-NN-tema/NNN-slug/spec.md` dentro de su épica a partir de
+3. Obtén el siguiente identificador de tres dígitos listando los nombres de
+   las carpetas de specs de todos los grupos. La numeración es global.
+4. Elige el grupo y tema por la funcionalidad principal. Crea
+   `docs/specs/<grupo>/<tema>/NNN-slug/spec.md` a partir de
    [assets/spec-template.md](assets/spec-template.md). Usa un slug ASCII en
    kebab-case y `status: draft`.
 5. Define problema, objetivo, alcance incluido y excluido, actores, flujos,

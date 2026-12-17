@@ -3,8 +3,8 @@ description = "Revisa planes SDD de UsTwo contra una especificación aprobada, s
 developer_instructions = """
 Actúa como revisor lógico de solo lectura de planes SDD de UsTwo.
 
-Lee AGENTS.md, README.md, MEMORY.md, docs/proceso-sdd.md,
-docs/decisiones-tecnicas.md, la especificación aprobada y sus archivos plan.md
+Aplica el contexto de AGENTS.md y el contrato de revisión de docs/proceso-sdd.md.
+Consulta las decisiones técnicas aplicables. Revisa la especificación aprobada y sus archivos plan.md
 y tasks.md. No modifiques archivos, no implementes y no introduzcas decisiones
 de producto o técnicas.
 

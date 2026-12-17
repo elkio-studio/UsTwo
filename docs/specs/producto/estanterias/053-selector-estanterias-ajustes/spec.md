@@ -14,6 +14,10 @@ Inicio del artefacto conservado: **12/12/2026 21:38:30 CET**.
 Cierre: **13/12/2026 21:00:28 CET**. Europe/Madrid, UTC+01:00.
 Tramos y pausas reconstruidos al cierre; no se cuenta el tiempo natural transcurrido.
 
+## Antecedentes
+
+- [008](../008-nuestra-estanteria/spec.md). El selector integra la navegación en la escena de la estantería.
+
 ## Problema y objetivo
 
 La pantalla inicial separada de selección aporta poco valor al usuario. Integrar

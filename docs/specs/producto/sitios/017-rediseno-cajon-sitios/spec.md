@@ -15,6 +15,10 @@ la propuesta de la [spec 014](../014-guardar-sitio-visitado/spec.md) y
 traslada al panel las operaciones de [consulta](../015-consultar-sitios/spec.md)
 y [edición y borrado](../016-editar-borrar-sitios/spec.md).
 
+## Antecedentes
+
+- [013](../013-cajon-sitios/spec.md). El rediseño conserva el cajón de Sitios y su acceso desde la estantería.
+
 ## Problema y objetivo
 
 La vista actual reparte el ancho entre el mapa y el formulario y deja

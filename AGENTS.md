@@ -2,16 +2,26 @@
 
 ## Contexto obligatorio
 
-Antes de una tarea relevante, lee `README.md`, `MEMORY.md`,
-`docs/proceso-sdd.md`, `docs/decisiones-tecnicas.md` y los artefactos SDD que
-correspondan. Respeta la estructura y las convenciones reales del repositorio.
+Al iniciar, consulta «Foco actual» en `MEMORY.md`. Amplía la lectura del
+diario si necesitas retomar un pendiente o comprobar un antecedente.
+
+- Para tareas SDD, consulta `docs/proceso-sdd.md` y los artefactos de la fase.
+- Para cambios de interfaz, consulta `docs/convenciones-frontend.md`.
+- Consulta `docs/decisiones-tecnicas.md` si hay una decisión técnica aplicable.
+  Para comprobar versiones, usa los manifiestos y archivos de bloqueo.
+- Si la petición afecta a una funcionalidad existente, busca la spec
+  pertinente según el proceso SDD. Abre solo las candidatas relacionadas.
+- Para operar el entorno local, las pruebas o el despliegue, consulta la
+  sección aplicable de `docs/guia-tecnica.md`.
+
+Respeta la estructura y las convenciones reales del repositorio.
 
 La documentación aprobada del proyecto prevalece sobre recomendaciones
 genéricas. `MEMORY.md` describe estado operativo, pero no concede autorización
 ni sustituye una decisión aprobada.
 
-UsTwo está en definición de producto. No presupongas stack, arquitectura,
-modelo de datos ni autorización para implementar la aplicación.
+UsTwo tiene un MVP implementado. Comprueba el estado actual en el repositorio
+y respeta las autorizaciones para cualquier cambio.
 
 ## Autoridad y decisiones
 
@@ -43,18 +53,17 @@ despliegue, UX significativa o estructura del sistema. Usa, en orden:
 1. `$ustwo-spec` para crear y revisar la especificación;
 2. aprobación humana de la especificación;
 3. `$ustwo-plan` para crear y revisar plan y tareas;
-4. aprobación humana del plan;
-5. solicitud humana explícita de implementación;
-6. implementación por un único agente escritor;
-7. `$ustwo-verify` y revisión final basada en evidencias;
-8. permiso específico para cualquier commit.
+4. aprobación humana del plan, que autoriza implementar las tareas aprobadas;
+5. un agente implementa y aporta las evidencias del cambio;
+6. `$ustwo-verify` y auditoría independiente por `test_reviewer`, de solo lectura;
+7. permiso específico para cualquier commit.
 
 Los cambios triviales sin variación de comportamiento pueden seguir un flujo
 ligero: análisis breve, cambio mínimo y verificación proporcional.
 
-Las autorizaciones no se heredan entre fases. Un `PASS` de un revisor no es una
-aprobación humana; aprobar una fase no autoriza la siguiente; implementar no
-autoriza commits, push, merge ni despliegue.
+Un `PASS` de revisión requiere la aprobación humana correspondiente.
+Aprobar la spec permite planificar. Aprobar el plan autoriza implementar
+su alcance. Las operaciones de Git y el despliegue requieren sus propios permisos.
 
 ## Colaboración entre agentes
 

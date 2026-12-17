@@ -35,7 +35,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   autenticación, librerías adicionales ni despliegue; tampoco autoriza
   instalaciones o implementación. La estructura concreta de páginas se
   precisará en el plan correspondiente.
-- Especificación: [001-stack-tecnologico/spec.md](specs/ep-00-base-proyecto/001-stack-tecnologico/spec.md).
+- Especificación: [001-stack-tecnologico/spec.md](specs/base-tecnica/entorno-y-stack/001-stack-tecnologico/spec.md).
 
 ### DT-002 — Herramientas y configuración mínima
 
@@ -52,7 +52,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   de compatibilidad; no autoriza instalar herramientas, actualizar el entorno,
   generar código, implementar autenticación ni elegir persistencia.
 - Relación: complementa DT-001 y
-  [001-stack-tecnologico/spec.md](specs/ep-00-base-proyecto/001-stack-tecnologico/spec.md).
+  [001-stack-tecnologico/spec.md](specs/base-tecnica/entorno-y-stack/001-stack-tecnologico/spec.md).
   No cambia el alcance documental de la especificación aprobada.
 
 ### DT-003 — Laravel 13 y actualización de PHP
@@ -69,7 +69,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
 - Relación: complementa DT-001 y DT-002; no amplía el alcance documental de
   la especificación 001 ni autoriza implementar la aplicación.
 - Fuente: [requisitos de Laravel 13](https://laravel.com/framework/docs/13.x/releases).
-- Preparación del entorno: [002-entorno-php/spec.md](specs/ep-00-base-proyecto/002-entorno-php/spec.md),
+- Preparación del entorno: [002-entorno-php/spec.md](specs/base-tecnica/entorno-y-stack/002-entorno-php/spec.md),
   completada con revisión final `PASS`; plan aprobado y evidencias en sus tareas.
 
 ### DT-004 — Composer independiente para PHP 8.5
@@ -87,7 +87,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   por ruta explícita, conservando la instalación global existente.
 - Límites: no modificar Composer global, XAMPP, PHP ni PATH persistente; no
   instalar la aplicación o sus dependencias ni ocultar avisos.
-- Especificación: [003-composer-local/spec.md](specs/ep-00-base-proyecto/003-composer-local/spec.md).
+- Especificación: [003-composer-local/spec.md](specs/base-tecnica/entorno-y-stack/003-composer-local/spec.md).
 - Fuente: [descarga oficial de Composer](https://getcomposer.org/download/).
 
 ### DT-005 — Base mínima para instalar la aplicación
@@ -111,7 +111,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
 - Límites: parches y comprobaciones de compatibilidad se concretan en el plan.
   La configuración local temporal
   no decide persistencia, sesiones o arquitectura de producción.
-- Especificación: [004-instalacion-stack/spec.md](specs/ep-00-base-proyecto/004-instalacion-stack/spec.md).
+- Especificación: [004-instalacion-stack/spec.md](specs/base-tecnica/entorno-y-stack/004-instalacion-stack/spec.md).
 
 ### DT-006 — Render y GitHub Actions para el despliegue
 
@@ -127,8 +127,8 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   `dev` o `main`. Tras CI en `main`, GitHub Actions migra con una credencial
   separada y solicita el despliegue del mismo commit. El seeder inicial se
   ejecuta desde un equipo autorizado.
-- Despliegue: [007-despliegue-render/spec.md](specs/ep-00-base-proyecto/007-despliegue-render/spec.md).
-- Especificación: [005-mvp-ustwo/spec.md](specs/ep-00-base-proyecto/005-mvp-ustwo/spec.md).
+- Despliegue: [007-despliegue-render/spec.md](specs/base-tecnica/despliegue/007-despliegue-render/spec.md).
+- Especificación: [005-mvp-ustwo/spec.md](specs/producto/mvp/005-mvp-ustwo/spec.md).
 
 ### DT-007 — Edición según procedencia de los metadatos
 
@@ -151,7 +151,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   de persistencia de la procedencia por campo. El código actual aún no
   aplica toda esta política.
 - Inventario, excepciones y casos:
-  [spec 025](specs/ep-06-gestion-contenido-metadatos/025-edicion-metadatos/spec.md).
+  [spec 025](specs/producto/fichas-y-metadatos/025-edicion-metadatos/spec.md).
 
 ### DT-008 — Catálogos de videojuegos y música para Alpha
 
@@ -164,7 +164,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
 - Límites: presupuesto 0 EUR; la selección no autoriza implementación ni
   despliegue. La decisión de usar portadas no concede derechos de terceros.
   Evidencias, condiciones, riesgos y decisiones de implementación pendientes
-  se concentran en la [spec 044](specs/ep-08-investigacion-viabilidad-alpha/044-investigacion-apis-videojuegos-musica/spec.md)
+  se concentran en la [spec 044](specs/investigacion/videojuegos-y-musica/044-investigacion-apis-videojuegos-musica/spec.md)
   y su informe vinculado.
 
 ### DT-009 — Sinopsis localizadas y reutilizables entre estanterías
@@ -178,7 +178,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
 - Límites: mantener fichas por estantería y aislamiento de notas, datos manuales
   y valoraciones. No se aprueban aún esquema físico, migraciones, dependencias,
   facturación, credenciales ni implementación. Riesgos y alternativas en la
-  [spec 045](specs/ep-08-investigacion-viabilidad-alpha/045-investigacion-internacionalizacion/spec.md)
+  [spec 045](specs/investigacion/internacionalizacion/045-investigacion-internacionalizacion/spec.md)
   y su informe; investigación cerrada el 10/12/2026 con aprobación de Ángel
   y auditoría final PASS, sin implementación.
 
@@ -195,7 +195,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   SDK, firma, DAL, audiencia/requisitos de distribución y dispositivos deben
   concretarse en implementación; no se autoriza instalar, crear credenciales,
   publicar ni garantizar acceso offline. Play es una evolución futura.
-- Evidencias y alternativas: [spec047](specs/ep-08-investigacion-viabilidad-alpha/047-investigacion-apk-android/spec.md).
+- Evidencias y alternativas: [spec047](specs/investigacion/android/047-investigacion-apk-android/spec.md).
 
 ### DT-011 — Preferencias personales y navegación de estanterías
 
@@ -211,7 +211,7 @@ presentar alternativas, pero no elegir ni implementar una de ellas.
   confirmaciones de preferencia serializadas por cuenta entre remontes.
 - Límites: no cambia permisos ni implementa personalización o secciones046.
   Sin dependencias nuevas, capturas guardadas ni despliegue. Contratos y
-  evidencias en [spec053](specs/ep-07-acabado-presentacion-mvp/053-selector-estanterias-ajustes/spec.md).
+  evidencias en [spec053](specs/producto/estanterias/053-selector-estanterias-ajustes/spec.md).
 
 Cuando se apruebe una decisión relevante, se añadirá aquí de forma concisa con:
 

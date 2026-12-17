@@ -15,6 +15,10 @@ asumida. Referencias: [alta 031](../031-alta-deseos/spec.md),
 [edición/borrado 033](../033-editar-borrar-deseos/spec.md) y
 [listas y ajustes 034](../034-categorias-deseos/spec.md).
 
+## Antecedentes
+
+- [030](../030-cajon-deseos/spec.md). El rediseño parte del cajón de Deseos existente.
+
 ## Problema y objetivo
 
 Rediseñar Deseos con una presentación compacta, datos alineados, acciones

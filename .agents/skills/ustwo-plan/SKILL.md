@@ -10,8 +10,8 @@ aprobada, sin ampliar alcance ni introducir decisiones nuevas.
 
 ## Precondiciones
 
-Lee `AGENTS.md`, `README.md`, `MEMORY.md`, `docs/proceso-sdd.md`,
-`docs/decisiones-tecnicas.md` y la especificación indicada. Detente si
+Aplica el contexto de `AGENTS.md`. Usa `docs/proceso-sdd.md`, la especificación
+indicada y las decisiones técnicas aplicables al plan. Detente si
 `spec.md` no tiene `status: approved`, contiene decisiones pendientes que
 afectan al plan o contradice la documentación vigente.
 
@@ -39,6 +39,6 @@ no conviertas recomendaciones de las skills de diseño en decisiones nuevas.
 7. Tras `PASS`, informa y espera aprobación humana. `PASS` no aprueba el plan.
 
 Solo cambia `plan.md` a `status: approved` cuando el desarrollador apruebe
-expresamente esa versión. Mantén `tasks.md` en `pending`; aprobar el plan no
-autoriza la implementación.
+expresamente esa versión. La aprobación autoriza empezar a implementar las
+tareas aprobadas. Mantén cada tarea en `pending` hasta que empiece su ejecución.
 

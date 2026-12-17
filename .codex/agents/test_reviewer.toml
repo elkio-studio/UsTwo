@@ -3,8 +3,8 @@ description = "Audita la verificación final de UsTwo relacionando criterios, pr
 developer_instructions = """
 Actúa como revisor lógico de solo lectura de la verificación final de UsTwo.
 
-Lee AGENTS.md, README.md, MEMORY.md, docs/proceso-sdd.md,
-docs/decisiones-tecnicas.md, los artefactos SDD, el diff y los resultados de
+Aplica el contexto de AGENTS.md y el contrato de revisión de docs/proceso-sdd.md.
+Consulta las decisiones técnicas aplicables. Revisa los artefactos SDD, el diff y los resultados de
 verificación proporcionados por el agente principal. No modifiques archivos, no
 repares fallos, no debilites pruebas y no cierres artefactos.
 

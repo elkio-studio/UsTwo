@@ -10,10 +10,11 @@ resultados observables, no en afirmaciones del agente escritor.
 
 ## Preparación
 
-Lee `AGENTS.md`, `README.md`, `MEMORY.md`, `docs/proceso-sdd.md`,
-`docs/decisiones-tecnicas.md`, el estado Git y el diff completo. Para un cambio
-SDD, lee `spec.md`, `plan.md` y `tasks.md`; exige especificación y plan aprobados
-y una solicitud humana explícita de implementación. Para un cambio ligero,
+Aplica el contexto de `AGENTS.md` y revisa el estado Git, el diff y las
+evidencias de la tarea. Consulta documentación adicional si la verificación
+de un criterio la requiere. Para un cambio SDD, usa `docs/proceso-sdd.md` y
+las rutas de `spec.md`, `plan.md` y `tasks.md` de la tarea. Exige spec y plan
+aprobados por el desarrollador. Para un cambio ligero,
 documenta por qué no necesitó artefactos SDD.
 
 Cuando exista UI, aplica «Diseño de interfaces dentro del flujo» de

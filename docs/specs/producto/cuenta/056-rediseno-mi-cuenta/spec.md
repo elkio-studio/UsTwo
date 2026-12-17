@@ -11,6 +11,10 @@ status: completed
 Inicio registrado el 17/12/2026 a las 01:21:42 CET, Europe/Madrid, UTC+01:00.
 Rama de trabajo `fix/ajustes-visuales`. La revisión de [055](../055-menu-perfil-ayuda-alta-compacta/spec.md) continúa por separado.
 
+## Antecedentes
+
+- [053](../../estanterias/053-selector-estanterias-ajustes/spec.md). La configuración de estanterías parte de la gestión integrada anterior.
+
 ## Objetivo y decisión confirmada
 
 Mi cuenta reúne hoy el formulario de credenciales y la gestión de estanterías.

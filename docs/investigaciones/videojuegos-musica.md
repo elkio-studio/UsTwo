@@ -3,7 +3,7 @@
 Fecha: 9 de diciembre de 2026. [Task #132](https://github.com/elkio-studio/UsTwo/issues/132),
 [US #111](https://github.com/elkio-studio/UsTwo/issues/111),
 [épica #98](https://github.com/elkio-studio/UsTwo/issues/98).
-Contrato documental: [spec 044](../specs/ep-08-investigacion-viabilidad-alpha/044-investigacion-apis-videojuegos-musica/spec.md).
+Contrato documental: [spec 044](../specs/investigacion/videojuegos-y-musica/044-investigacion-apis-videojuegos-musica/spec.md).
 
 Estado: informe aprobado por Ángel y cierre documental completado el
 10/12/2026 tras verificación final test_reviewer PASS. Proveedores seleccionados por él. Presupuesto: **0 EUR**, sin suscripciones ni

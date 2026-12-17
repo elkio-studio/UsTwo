@@ -2,7 +2,7 @@
 
 10/12/2026. Épica [#98](https://github.com/elkio-studio/UsTwo/issues/98),
 historia [#120](https://github.com/elkio-studio/UsTwo/issues/120).
-Contrato: [spec 045](../specs/ep-08-investigacion-viabilidad-alpha/045-investigacion-internacionalizacion/spec.md).
+Contrato: [spec 045](../specs/investigacion/internacionalizacion/045-investigacion-internacionalizacion/spec.md).
 Investigación aprobada por Ángel y cerrada documentalmente el 10/12/2026,
 con auditoría final test_reviewer PASS.
 Las recomendaciones de implementación se conservan como propuestas, salvo las

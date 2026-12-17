@@ -11,7 +11,10 @@ status: completed
 Inicio: 2026-12-16 17:03:33 CET, Europe/Madrid, UTC+01:00.
 Rama: `feat/pila-notificaciones`, desde `dev`
 `123932a6ac0d394a45c200b01cb1e3907b6aa71e`.
-Referencia: [041 — Avisos reutilizables](../041-avisos-reutilizables/spec.md).
+## Antecedentes
+
+- [041](../041-avisos-reutilizables/spec.md). La pila cambia la presentación del sistema compartido de avisos.
+- [039](../039-confirmar-invitaciones/spec.md). La primera entrega mostraba el resultado de enviar una invitación.
 
 ## Problema y objetivo
 
