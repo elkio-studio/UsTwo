@@ -21,18 +21,18 @@ Si la clasificación no está clara, se trata como relevante hasta aclararla.
 ## Flujo completo
 
 1. `$ustwo-git-flow` prepara o adopta una tarea Git con autorización.
-2. `$ustwo-spec` crea `docs/specs/ep-NN-tema/NNN-slug/spec.md` con `status: draft`.
+2. `$ustwo-spec` crea `docs/specs/<grupo>/<tema>/NNN-slug/spec.md` con `status: draft`.
 3. `spec_reviewer` emite `PASS` o `BLOCKED`.
 4. El desarrollador aprueba expresamente la especificación.
 5. `$ustwo-plan` crea `plan.md` y `tasks.md`.
 6. `plan_reviewer` emite `PASS` o `BLOCKED`.
-7. El desarrollador aprueba expresamente el plan.
-8. El desarrollador solicita expresamente implementar.
-9. Un único agente escritor implementa las tareas aprobadas.
-10. `$ustwo-verify` recopila verificaciones y evidencias reales.
-11. `test_reviewer` emite `PASS` o `BLOCKED`.
-12. Con todo correcto, se completan `spec.md`, `tasks.md` y `MEMORY.md`.
-13. Cualquier commit requiere una autorización específica posterior.
+7. El desarrollador aprueba expresamente el plan y se empieza a implementar.
+8. El agente escritor implementa las tareas aprobadas y aplica `$ustwo-verify`
+   para ejecutar controles y reunir evidencias.
+9. Un segundo agente, `test_reviewer`, contrasta el diff, los criterios de
+   aceptación y las evidencias en modo de solo lectura y emite `PASS` o `BLOCKED`.
+10. Con todo correcto, se completan `spec.md`, `tasks.md` y `MEMORY.md`.
+11. Cualquier commit requiere una autorización específica posterior.
 
 Cada `BLOCKED` devuelve el artefacto a su fase sin autorizar reparaciones o la
 fase siguiente. Las partes independientes pueden continuar si no dependen del
@@ -141,22 +141,26 @@ Las autorizaciones son independientes:
 - `PASS` del revisor de especificación no aprueba `spec.md`.
 - Aprobar `spec.md` solo permite planificar.
 - `PASS` del revisor de plan no aprueba el plan.
-- Aprobar el plan no permite implementar.
-- Solicitar implementación no autoriza ramas, staging, commits o publicación.
+- Aprobar el plan autoriza la implementación inmediata de su alcance.
+- Las ramas, el staging, los commits y la publicación requieren autorización propia.
 - `PASS` del revisor final no autoriza el commit.
 - Un commit no autoriza push, merge, despliegue ni integración.
 
 ## Artefactos y estados
 
-Agrupa las specs por épica dentro de `docs/specs/`. La numeración de tres
-dígitos es global. Antes de asignar el siguiente número, revisa todos los
-grupos y las specs en curso en la copia de desarrollo.
+Agrupa las specs por funcionalidad. El primer nivel de `docs/specs/` contiene
+[producto](specs/producto/), [base técnica](specs/base-tecnica/) e
+[investigación](specs/investigacion/). Dentro, elige el tema principal del
+cambio, como `producto/notificaciones`. Usa un tema existente si encaja y
+enlaza las specs pertinentes cuando un cambio cruce varios temas. Cada spec
+tiene una única ubicación. Las épicas pueden seguir agrupando entregas en
+la planificación del proyecto.
 
-- [EP-00 · Base del proyecto](specs/ep-00-base-proyecto/) reúne las specs 001–011.
-- [EP-01 · Sitios y mapas](specs/ep-01-sitios-y-mapas/) reúne las specs 012–017.
-- [EP-02 · Libros y mangas](specs/ep-02-libros-y-mangas/) reúne las specs 018–019.
+La numeración de tres dígitos es global. Para asignar un ID, lista los
+nombres de las carpetas `NNN-slug` en los tres grupos de la copia de desarrollo.
+Conserva los IDs existentes y los estados de sus artefactos.
 
-Cada cambio relevante vive en `docs/specs/ep-NN-tema/NNN-slug/`:
+Cada cambio relevante vive en `docs/specs/<grupo>/<tema>/NNN-slug/`:
 
 - `spec.md`: `draft`, `approved`, `completed` o `superseded`.
 - `plan.md`: `draft` o `approved`.
@@ -165,6 +169,30 @@ Cada cambio relevante vive en `docs/specs/ep-NN-tema/NNN-slug/`:
 Los criterios se identifican como `CA-NN` y las tareas como `T-NN`. Cada tarea
 debe referenciar criterios y la verificación final debe aportar evidencia por
 criterio.
+
+### Consultar y modificar una spec existente
+
+Si la petición describe algo que ya existe, busca primero por ID, nombre o
+funcionalidad. Empieza por el tema del cambio y amplía la búsqueda por nombres
+de carpetas o encabezados si hace falta. Abre las candidatas pertinentes y lee
+las secciones necesarias para entender el contrato y sus decisiones.
+Sigue un enlace a otra spec solo si necesitas ese antecedente para resolver
+la tarea. Evita recorrer toda la cadena de referencias por defecto.
+
+Si la petición modifica un comportamiento aprobado, presenta a Ángel un diff
+propuesto de la spec antes de editar. Indica el comportamiento vigente, el
+motivo original si consta y los criterios de aceptación o pruebas afectados.
+Espera su decisión para la parte que cambia el contrato. Continúa por las
+fases y aprobaciones que correspondan.
+
+Si una spec amplía o sustituye otra, añade un apartado breve de antecedentes
+con el enlace y la relación concreta entre ambas. Cuando una funcionalidad
+cruce temas, enlaza también los antecedentes pertinentes.
+Por ejemplo, la [043](specs/producto/lecturas/043-alta-manga-edicion-fichas/spec.md)
+también afecta a fichas y metadatos. Las specs
+[055](specs/producto/cuenta/055-menu-perfil-ayuda-alta-compacta/spec.md) y
+[056](specs/producto/cuenta/056-rediseno-mi-cuenta/spec.md) también afectan a
+la gestión de estanterías.
 
 ### Migraciones locales
 
@@ -253,8 +281,15 @@ Las autorizaciones de Git se gestionan según la sección Git de
 `AGENTS.md`. Si falta una comprobación o una acción de cierre, se registra
 el pendiente.
 
-`MEMORY.md` solo mantiene trabajo incompleto, decisiones pendientes, contexto
-para continuar y el estado inmediato. No es backlog, historial ni autorización.
+`MEMORY.md` es un diario operativo. En «Foco actual», resume el alcance de la
+spec activa, qué está hecho, qué falta y quién da el siguiente paso. Incluye
+las evidencias clave y enlaza la spec y sus tareas para retomar el trabajo.
+En «Último cierre», resume qué se entregó y cómo se verificó la última spec
+completada.
+En «Pendientes e ideas», dedica una línea a cada pendiente o idea que convenga
+recordar, con un enlace a la spec o tarea correspondiente. Retira cada entrada
+cuando se resuelva. Las specs y tareas conservan los detalles, decisiones y
+evidencias. El diario no concede autorizaciones.
 
 Si el cierre depende de publicación o CI externo, la verificación local deja el
 pendiente en `MEMORY.md`. El agente puede comprobar las referencias publicadas;
