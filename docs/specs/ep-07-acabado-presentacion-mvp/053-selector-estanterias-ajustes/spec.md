@@ -81,6 +81,10 @@ integración y despliegue siguen sujetos a las autorizaciones del flujo Git.
   esa persona sin cambiar el orden de otros miembros.
 - Nuevas estanterías se añaden al final del orden personal. Alternativa al
   arrastre: controles Subir/Bajar separados del enlace de navegación.
+  Ajuste posterior solicitado por Ángel: flechas separadas del texto y
+  posiciones fijas, Subir a la izquierda y Bajar a la derecha del grupo.
+  Solo aparecen las acciones con destino disponible. Al pulsar la zona de
+  la estantería se cierra el panel izquierdo abierto y se ejecuta la acción pulsada.
 - El panel de miniaturas se limita a la vista de estantería en esta entrega;
   no se incorpora a fichas ni páginas de colecciones.
 - Preview frontend visual simplificada aprobada, con fondo/elementos estáticos
